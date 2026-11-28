@@ -1,0 +1,11 @@
+const brief = $('Load Brief').item.json.brief || {};
+const p = brief.portfolio || {};
+const rows = [['⛔ Проєкти стоять', p.blocked], ['💰 Субпідрядник блокує роботу', p.sub_blocked], ['🔴 Прострочені акти', p.acts_overdue], ['🟡 ПМ передав питання власнику', p.pm_escalations], ['💰 Клієнт не оплатив виконане', p.client_unpaid], ['🔴 ETC_прогноз більший за ETC_факт', p.etc_red], ['🔴 Рентабельність прогнозу нижче плану', p.rent_below], ['🔴 Немає прогнозу ПМа', p.no_forecast], ['❓ Немає звіту за минулий закритий тиждень', p.no_report], ['🟡 Акти в найближчі 7 днів', p.acts_soon]];
+const lines = ['• Проєктів у роботі: ' + (brief.projects_total == null ? '—' : brief.projects_total)];
+rows.filter(function (r) { return Number(r[1]) > 0; }).forEach(function (r) { lines.push('• ' + r[0] + ': ' + r[1]); });
+const block = '📊 <b>Стан портфеля</b>\n' + lines.join('\n');
+const marker = '<b>План дій на день</b>';
+let text = String($json.text || '');
+const next = text.indexOf(marker) >= 0 ? text.replace(marker, block + '\n\n' + marker) : text;
+if (next.length <= 4000) text = next;
+return { json: Object.assign({}, $json, { text: text, portfolio_block: next.length <= 4000 }) };
