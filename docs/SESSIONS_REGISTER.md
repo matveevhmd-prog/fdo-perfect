@@ -5,5 +5,13 @@
 
 | Вузол | Сесія | Гілка | Статус | Дата | Результат |
 |---|---|---|---|---|---|
-| W0.3, W15.4 | `session_01RSwaMTHcewiLaNjBdHbRnQ` | `claude/cto-checkpoint-27-11-2026` | на перевірці (PR #173, merge — за «так») | 27–29.11.2026 | `CTO_CHECKPOINT_27.11.2026.md`, `…28.11.2026.md`, промпт checkpoint v2.0; `RELEASE_PLAN` §228; n8n Morning Brief `7be5da7d`; `START_PROMPT_HQ` v4.1 |
-| W15.4, W6.5 | не відомий | `claude/phase3-line-conclusion` | закрито (PR #174 злито) | 28.11.2026 | `RELEASE_PLAN` §226, §227; n8n Morning Brief `c6737c47`; `CLAUDE.md` п. 53 |
+| W0.3, W15.4 | `session_01RSwaMTHcewiLaNjBdHbRnQ` | `claude/cto-checkpoint-27-11-2026` | закрито (PR #173 злито 29.11.2026; сама сесія ще `RUNNING`) | 27–29.11.2026 | `CTO_CHECKPOINT_27.11.2026.md`, `…28.11.2026.md`, промпт checkpoint v2.0; `RELEASE_PLAN` §228; n8n Morning Brief `7be5da7d`; `START_PROMPT_HQ` v4.1 |
+| W15.4, W6.5 | не відомий | `claude/phase3-line-conclusion` | закрито (PR #174 злито 28.11.2026, `list_pull_requests`) | 28.11.2026 | `RELEASE_PLAN` §226, §227; n8n Morning Brief `c6737c47`; `CLAUDE.md` п. 53 |
+| W0.1, W0.2 | `session_01RSwaMSMKNeeN3jGpMz4jQZ` | `node/W0.1-hq-register` | в роботі (пілот керування сесіями, варіант А) | 29.11.2026 | реєстр відновлено; теги `node:<ID>` проставлено через `set_session_tags` |
+| W15.4 | `session_01RSwaMPne3f16NVdy7Un6Ni` | не відомий | на перевірці (`review_ready`) | 29.11.2026 | SQL-рушій брифінгу v3 застосовано; крок 3 (рендер у n8n, відкат `c6737c47`) — стан не перевірено |
+| W6.5 | `session_01RSwaMUVV4XCuZGpkttX2tN` | не відомий | в роботі (чекає відповіді власника: порядок блоків картки проєкту) | 27–28.11.2026 | Портфель погоджено (п. 53) |
+| W2.4, W2.7 | `session_01RSwaMSbi3nXhwBQe25gTJw`, `session_01RSwaMTAHsQgWpsz6x1okwg` | `claude/phase3-line-conclusion` | закрито (PR #172 злито 27.11.2026) | 21–25.11.2026 | M5a/M5b/M6, парсер K6sm, K6sm через чернетку версії; `RELEASE_PLAN` §215–§219; не перевірено наживо: затвердження через n8n, шлях нагляду, Telegram |
+
+Не відображено (потребує окремої звірки, `START_PROMPT_HQ` «Звірка з живим станом»):
+- `session_01RSwaMPiLpJWCgLwo3rzBkb` (W2, «продовження після вкладки в Owner View»; питання власнику «Архівувати 11 сесій?»), `session_01RSwaMRKArRtN22nRCXt8cR` (відео), `session_01RSwaMThbnTPb5nenAdYGFa` (Фаза 3) — вузол карти не підтверджено.
+- У `origin` 149 віддалених гілок (`git branch -r`, 29.11.2026); у реєстрі гілок виконавців немає. Розбір — окремий крок W0.2.
