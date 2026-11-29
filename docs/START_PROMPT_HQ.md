@@ -34,7 +34,7 @@
 5. Необов'язково: `docs/ARCHI_Obraz_Idealnoho_Rezultatu.md`, `docs/FEATURE_IDEAS.md`.
 
 ## Звірка з живим станом (лише читання)
-- n8n: core `CKwCsGIwyw9feCY5` `activeVersionId` проти `workflows/DEMO_Archi_Agent_Core.json` (на 29.11.2026: `1e4459ea`, 199 вузлів); Morning Brief `J3Oqcaa2YBEsVSng` (на 29.11.2026: `7f0fdeb7`; відкат `fe1f6c7e`; раніше `c6737c47`); Error Alert `JZ5htUtbMaWTagoC`. Розбіжність файлу з живою системою — довіряй живій, запиши. Актуальні версії — у рядку «Живий стан» перехідного промпту.
+- n8n: core `CKwCsGIwyw9feCY5` `activeVersionId` проти `workflows/DEMO_Archi_Agent_Core.json` (на 29.11.2026: `1e4459ea`, 199 вузлів); Morning Brief `J3Oqcaa2YBEsVSng` (на 29.11.2026: `5ce3435d`, 12 вузлів; відкат `7f0fdeb7`; раніше `c6737c47`); Error Alert `JZ5htUtbMaWTagoC`. Розбіжність файлу з живою системою — довіряй живій, запиши. Актуальні версії — у рядку «Живий стан» перехідного промпту.
 - Supabase: схема проти `sql/schema/schema_dump_*.json` (`python3 scripts/gen_db_schema.py --check`).
 - Скрипти: `check_docs.py`, `check_handover.py`, `gen_wbs.py --check`, `gen_db_schema.py --check`, `check_tenant_filter.py`, `node tests/wr_parse_agent_output/run.js` — очікується 0 помилок.
 - Сесії: `list_sessions` (`mine: true`) проти `docs/SESSIONS_REGISTER.md`: що завершено, що зависло, чий PR не злито; `git branch -r` — гілки без запису в реєстрі.
