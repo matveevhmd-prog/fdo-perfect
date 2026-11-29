@@ -73,12 +73,17 @@ const fallback = function (a, fa) {
 };
 
 let fb = 0;
+const withComment = function (it, fa) {
+  const c = fa.facts && fa.facts.comment ? String(fa.facts.comment) : '';
+  if (!c || String(it.message).toLowerCase().indexOf(c.toLowerCase()) >= 0) return it;
+  return { headline: it.headline, insight: it.insight, impact: it.impact, message: it.message + ' ' + c.charAt(0).toUpperCase() + c.slice(1) + '.' };
+};
 const out = actions.map(function (a, i) {
   const fa = itemsFmt[i] || { facts: {} };
   const cand = llmItems.find(function (x) { return x && x.rank === a.rank; });
-  if (itemOk(cand, a, fa)) return { a: a, it: { headline: cand.headline, insight: cand.insight, impact: cand.impact, message: cand.message } };
+  if (itemOk(cand, a, fa)) return { a: a, it: withComment({ headline: cand.headline, insight: cand.insight, impact: cand.impact, message: cand.message }, fa) };
   fb += 1;
-  return { a: a, it: fallback(a, fa) };
+  return { a: a, it: withComment(fallback(a, fa), fa) };
 });
 
 const emoji = function (a) {

@@ -14,7 +14,8 @@ const devBlock = function (withFlags) {
     const id = esc(d.project_id);
     if (d.group === 'in_plan') return '🟢 ' + id + ' · в межах плану';
     if (d.group === 'no_forecast') return '🔴 ' + id + ' · без прогнозу';
-    const parts = ['🔴 ' + id];
+    const dn = Math.round(Number(d.profit_diff));
+    const parts = [(d.profit_diff !== null && d.profit_diff !== undefined && dn >= 0 ? '🟢 ' : '🔴 ') + id];
     if (d.profit_diff !== null && d.profit_diff !== undefined) parts.push('різниця ' + money(d.profit_diff) + ' грн');
     if (Number(d.overdue_acts) > 0) parts.push('акт прострочено ' + d.overdue_days + ' дн.');
     const fl = (Array.isArray(d.flags) ? d.flags : []).map(function (f) { return FLAG[f]; }).filter(Boolean);
