@@ -5,6 +5,8 @@
 
 ## 1. Живий стан (02.11.2026)
 
+**Доповнення 11 29.11.2026 (`RELEASE_PLAN` §229):** Supabase — функція `archi_morning_brief(uuid,date)` замінена на v3 (нові ключі `deviations[].rows`, `rework[]`, `portfolio.rework`, `facts.comment`); попередня збережена як `archi_morning_brief_pre_v3`; схема таблиць без змін; n8n без змін.
+
 **Доповнення 10 28.11.2026 (`RELEASE_PLAN` §225, §226):** n8n `ARCHI: Morning Brief` `J3Oqcaa2YBEsVSng` — `activeVersionId c6737c47-00eb-4822-abb8-fba77fda752e` (відкат `9606e98e-a014-4c54-ac8f-8b0808be5059`), 11 вузлів; Supabase — `company_thresholds` DEMO: `plan_year_hours` 67 200, `plan_year_projects` 56, `plan_year_contract` 37 800 000, `plan_year_profit` 7 560 000 (міграція `wd12_capacity_legend`); core без змін. Відкрито: credential `Anthropic account` недійсний (`invalid x-api-key`, виконання 9778).
 
 **Доповнення 11 28.11.2026 (`RELEASE_PLAN` §228):** n8n `ARCHI: Morning Brief` `J3Oqcaa2YBEsVSng` — `activeVersionId 7be5da7d-b963-4153-be89-11c9d33c19f3` (відкат `c6737c47-00eb-4822-abb8-fba77fda752e`; змінено вузол `Add Portfolio Block`: блок «Усі проєкти», п. 48); Supabase: міграція `morning_brief_deviations_p48` — ключ `deviations[]` у `archi_morning_brief` (відкат `sql/2026-11-28_morning_brief_deviations_rollback.sql`); core `1e4459ea` без змін. Telegram-вигляд не перевірено; credential `Anthropic account` недійсний (§226).
