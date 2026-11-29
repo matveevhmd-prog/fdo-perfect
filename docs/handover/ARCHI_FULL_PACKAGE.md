@@ -4133,7 +4133,7 @@ WBS = `docs/ROADMAP_TO_RELEASE.md` (з 02.11.2026) — головна карта
 
 ---
 
-<!-- SOURCE docs/ROADMAP_TO_RELEASE.md sha256=6fffd286d4cbeb152faa1f2d277bde0c248be11b43c6488da55d8d4735c80850 bytes=91529 -->
+<!-- SOURCE docs/ROADMAP_TO_RELEASE.md sha256=489fbd22bc868343e80d62e42630ec12dfa12a420b7c9dfd6896406fc7efa9e5 bytes=91585 -->
 **Джерело: `docs/ROADMAP_TO_RELEASE.md` — Єдина карта розробки до релізу**
 
 # ARCHI — ROADMAP_TO_RELEASE (WBS, єдина карта)
@@ -4390,7 +4390,7 @@ DATA TOTAL    Postgres/Supabase: company_id у кожній таблиці; RLS-
 | W15.1 Стенд оцінки | `scripts/eval/`: фікстури, автоперевірки, базова лінія | ✅ 18.11.2026 (автоперевірки C1–C15, базова лінія 9 з 15; відповіді моделей з тестового workflow — W15.1б ✅ 19.11.2026 probe `IjaLbSxFozcL5zj7`, не опублікований) |
 | W15.2 Правила картки B-28 | код вузлів чату + SQL (кілька дій на проєкт) | ⬜ ⛔ «так» на міграцію |
 | W15.3 Промпти: чат Q1–Q10 | переписати за шаблоном §4; пари площин, чотири ситуації, rework (п. 45) | ⬜ |
-| W15.4 Промпти: ранковий брифінг | те саме; еталон `BRIEF_ETALON_2026-11-23.md`; Н-1 P-10 rework | 🟡 28.11.2026: крок 1 (текстові правки n8n, Н-6) опубліковано, `RELEASE_PLAN` §226; 29.11.2026: дизайн кроку 2 — `PROMPT_COO_ANALYST_DESIGN` §11, `RELEASE_PLAN` §228; 29.11.2026: SQL v3 застосовано (`deviations[].rows`, `rework[]`, коментар п. 49), `RELEASE_PLAN` §229; не зроблено: рендер n8n, ситуації P-10 (після годин), пакет сценаріїв; 28.11.2026 (інша сесія): перелік усіх проєктів за п. 48, `RELEASE_PLAN` §230; 29.11.2026: виправлено колір рядка (п. 15) і коментар п. 49 у n8n, `RELEASE_PLAN` §231 |
+| W15.4 Промпти: ранковий брифінг | те саме; еталон `BRIEF_ETALON_2026-11-23.md`; Н-1 P-10 rework | 🟡 28.11.2026: крок 1 (текстові правки n8n, Н-6) опубліковано, `RELEASE_PLAN` §226; 29.11.2026: дизайн кроку 2 — `PROMPT_COO_ANALYST_DESIGN` §11, `RELEASE_PLAN` §228; 29.11.2026: SQL v3 застосовано (`deviations[].rows`, `rework[]`, коментар п. 49), `RELEASE_PLAN` §229; не зроблено: рендер n8n, ситуації P-10 (після годин), пакет сценаріїв; 28.11.2026 (інша сесія): перелік усіх проєктів за п. 48, `RELEASE_PLAN` §230; 29.11.2026: виправлено колір рядка (п. 15) і коментар п. 49 у n8n, `RELEASE_PLAN` §231; 29.11.2026: блок Rework у брифінгу, §232 |
 | W15.5 Промпти: звіт ПМа, імпорт, наради, скрін, договір | те саме | ⬜ |
 | W15.6 Токени й незалежність від моделі | метрики, налаштування моделі окремо від тексту, Ollama | ⬜ |
 
@@ -7694,7 +7694,7 @@ release-плані).
 
 ---
 
-<!-- SOURCE docs/RELEASE_PLAN.md sha256=361478d1efaa8b306b4c9f960a6164eb48d7514c39e7e585a31f04a85b7a35cd bytes=751617 -->
+<!-- SOURCE docs/RELEASE_PLAN.md sha256=be7dd553aa4b1531a2b785d99ab5a83d876e8227909f65c9f97a15ab946b4780 bytes=754076 -->
 **Джерело: `docs/RELEASE_PLAN.md` — Журнал усіх робіт і перевірок (розділи 1–199, найновіше в кінці)**
 
 # ARCHI — план від релізу назад до сьогодні (13.09.2026)
@@ -10770,10 +10770,19 @@ P0 1 · P1 5 · P2 11; інваріанти 3/5. Живий `27350d38` = реп�
 **Виконання n8n:** розклад не змінено — ≈ 30 на місяць (рахунок виправлено з 22), правило 14.
 **Checkpoint:** Р1, Р3 — опубліковано, Telegram — відкрито. W15.4: крок 3 частково; Р2, Р4, Р5 — відкриті.
 
+## 232. W15.4 (крок 3, частина 2): блок Rework у брифінгу (Р2), 29.11.2026
+
+**Тест правила 17:** технічно — рендер читає готовий `brief.rework[]`, жодних обчислень у n8n; технологічно — нічого нового; методологічно — п. 45, 48, 41, RW-01 (назви «Оплачує замовник», «За гроші власника», «Ще не звірено»), п. 15 (🔴); концептуально — п. 19, п. 48: переробка видна власнику окремою сутністю.
+**Зроблено (за «так» власника 29.11.2026):** n8n `ARCHI: Morning Brief` (`J3Oqcaa2YBEsVSng`): `activeVersionId` `fe1f6c7e-05f3-4b05-b799-fae393f759eb` → `7f0fdeb7-8655-44b7-bf0e-f4c67ebc9ba0` (відкат — на `fe1f6c7e`). Змінено 1 вузол з 11: `Add Portfolio Block` — блок «Rework» після «Усі проєкти»: стадія, готовність було / зараз, години після повернення, вартість, «Хто платить». Якщо текст > 4 000 символів — спершу без позначок відхилень, потім без переліку проєктів (Rework лишається). Код — `workflows/archi_morning_brief_nodes/portfolio.js`.
+**Перевірка:** (а) `jsCode` чернетки `==` файлу (Python), відрізняється від активної версії лише цей вузол, `connections`, `settings`, credentials і розклад без змін; (б) live SQL: `brief.rework` = рівно DEMO-06, стадія П, 100 → 98%, 46,5 год, 27 389 грн, `payer = undetermined`; (в) офлайн-прогін вузла на цих даних: блок виведено стовпчиком, «Хто платить: Ще не звірено».
+**Не перевірено:** вигляд у Telegram (перший реальний тест — брифінг пн 30.11.2026 08:30); дія по Rework в «Плані дій» (адресат — правила в SQL немає, п. 32: «пропозиція»), ліміт 5 дій і `advices` (Р4) — відкриті.
+**Виконання n8n:** розклад не змінено, ≈ 30 на місяць.
+**Checkpoint:** Р2 (рендер) — опубліковано, Telegram — відкрито.
+
 
 ---
 
-<!-- SOURCE docs/TRANSITION_PROMPT_2026-11-02.md sha256=84c5ab6a6245d639293c9edd024c7ec2e8764547e0960b4cd51a3bcdfa7f698a bytes=16077 -->
+<!-- SOURCE docs/TRANSITION_PROMPT_2026-11-02.md sha256=8898da94359e6459f94f071f297714f748626d01f1f278e18c39d62f39234a8f bytes=16343 -->
 **Джерело: `docs/TRANSITION_PROMPT_2026-11-02.md` — Перехідний промпт v5: живий стан**
 
 # ARCHI — перехідний промпт v5
@@ -10787,6 +10796,7 @@ P0 1 · P1 5 · P2 11; інваріанти 3/5. Живий `27350d38` = реп�
 
 **Доповнення 10 28.11.2026 (`RELEASE_PLAN` §225, §226):** n8n `ARCHI: Morning Brief` `J3Oqcaa2YBEsVSng` — `activeVersionId c6737c47-00eb-4822-abb8-fba77fda752e` (відкат `9606e98e-a014-4c54-ac8f-8b0808be5059`), 11 вузлів; Supabase — `company_thresholds` DEMO: `plan_year_hours` 67 200, `plan_year_projects` 56, `plan_year_contract` 37 800 000, `plan_year_profit` 7 560 000 (міграція `wd12_capacity_legend`); core без змін. Відкрито: credential `Anthropic account` недійсний (`invalid x-api-key`, виконання 9778).
 
+**Доповнення 13 29.11.2026 (`RELEASE_PLAN` §232):** Morning Brief `activeVersionId 7f0fdeb7-8655-44b7-bf0e-f4c67ebc9ba0` (відкат `fe1f6c7e-05f3-4b05-b799-fae393f759eb`); `Add Portfolio Block` — блок Rework; Telegram не перевірено.
 **Доповнення 12 29.11.2026 (`RELEASE_PLAN` §231):** Morning Brief `activeVersionId fe1f6c7e-05f3-4b05-b799-fae393f759eb` (відкат `7be5da7d-b963-4153-be89-11c9d33c19f3`); змінено `Add Portfolio Block` (колір за знаком, п. 15) і `Validate And Render` (коментар п. 49); Telegram не перевірено.
 **Доповнення 11 28.11.2026 (`RELEASE_PLAN` §228):** n8n `ARCHI: Morning Brief` `J3Oqcaa2YBEsVSng` — `activeVersionId 7be5da7d-b963-4153-be89-11c9d33c19f3` (відкат `c6737c47-00eb-4822-abb8-fba77fda752e`; змінено вузол `Add Portfolio Block`: блок «Усі проєкти», п. 48); Supabase: міграція `morning_brief_deviations_p48` — ключ `deviations[]` у `archi_morning_brief` (відкат `sql/2026-11-28_morning_brief_deviations_rollback.sql`); core `1e4459ea` без змін. Telegram-вигляд не перевірено; credential `Anthropic account` недійсний (§226).
 
@@ -11468,7 +11478,7 @@ D-1…D-5 (беклог §4; рекомендації: D-1 А, D-2 так, D-3 �
 
 ---
 
-<!-- SOURCE docs/START_PROMPT_HQ.md sha256=711e6b30a8ed7342310f2fc2efa2d40f4464ad7f37bea7afcc8cb081d047fa80 bytes=16978 -->
+<!-- SOURCE docs/START_PROMPT_HQ.md sha256=16d9d0e3313c0290829d7fe9a02ce959bcad5428a88e0852e04174bf5c763cac bytes=16978 -->
 **Джерело: `docs/START_PROMPT_HQ.md` — Стартовий промпт сесії-штабу**
 
 # ARCHI — стартовий промпт сесії CTO Senior (штаб)
@@ -11507,7 +11517,7 @@ D-1…D-5 (беклог §4; рекомендації: D-1 А, D-2 так, D-3 �
 5. Необов'язково: `docs/ARCHI_Obraz_Idealnoho_Rezultatu.md`, `docs/FEATURE_IDEAS.md`.
 
 ## Звірка з живим станом (лише читання)
-- n8n: core `CKwCsGIwyw9feCY5` `activeVersionId` проти `workflows/DEMO_Archi_Agent_Core.json` (на 29.11.2026: `1e4459ea`, 199 вузлів); Morning Brief `J3Oqcaa2YBEsVSng` (на 29.11.2026: `fe1f6c7e`; відкат `7be5da7d`; раніше `c6737c47`); Error Alert `JZ5htUtbMaWTagoC`. Розбіжність файлу з живою системою — довіряй живій, запиши. Актуальні версії — у рядку «Живий стан» перехідного промпту.
+- n8n: core `CKwCsGIwyw9feCY5` `activeVersionId` проти `workflows/DEMO_Archi_Agent_Core.json` (на 29.11.2026: `1e4459ea`, 199 вузлів); Morning Brief `J3Oqcaa2YBEsVSng` (на 29.11.2026: `7f0fdeb7`; відкат `fe1f6c7e`; раніше `c6737c47`); Error Alert `JZ5htUtbMaWTagoC`. Розбіжність файлу з живою системою — довіряй живій, запиши. Актуальні версії — у рядку «Живий стан» перехідного промпту.
 - Supabase: схема проти `sql/schema/schema_dump_*.json` (`python3 scripts/gen_db_schema.py --check`).
 - Скрипти: `check_docs.py`, `check_handover.py`, `gen_wbs.py --check`, `gen_db_schema.py --check`, `check_tenant_filter.py`, `node tests/wr_parse_agent_output/run.js` — очікується 0 помилок.
 - Сесії: `list_sessions` (`mine: true`) проти `docs/SESSIONS_REGISTER.md`: що завершено, що зависло, чий PR не злито; `git branch -r` — гілки без запису в реєстрі.
