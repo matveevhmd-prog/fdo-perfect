@@ -127,6 +127,21 @@ all_ids = re.findall(r"^\| (W\d+\.\d+) ", rm, re.M)
 for w in sorted({x for x in all_ids if all_ids.count(x) > 1}):
     err(f"ROADMAP_TO_RELEASE.md: дубль пункту {w}")
 
+# ---------- 7б. Реєстр сесій: вузли — лише індекси карти; один вузол «в роботі» — один рядок
+if (ROOT / "docs/SESSIONS_REGISTER.md").exists():
+    reg_s = read("docs/SESSIONS_REGISTER.md")
+    busy = {}
+    for row in re.findall(r"^\| (W\d+\.\d+(?:, W\d+\.\d+)*) \|(.*)$", reg_s, re.M):
+        ids, rest = row
+        for w in ids.split(", "):
+            if w not in defd_w:
+                err(f"SESSIONS_REGISTER.md: вузла {w} немає на карті")
+            if "в роботі" in rest:
+                busy[w] = busy.get(w, 0) + 1
+    for w, n in sorted(busy.items()):
+        if n > 1:
+            err(f"SESSIONS_REGISTER.md: вузол {w} «в роботі» в {n} рядках")
+
 # ---------- 8. Токен
 TOKEN = re.compile(r"[0-9]{8,}:AA[A-Za-z0-9_-]{30,}")
 tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split("\n")
