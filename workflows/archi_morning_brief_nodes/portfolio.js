@@ -4,8 +4,32 @@ const rows = [['⛔ Проєкти стоять', p.blocked], ['💰 Субпі�
 const lines = ['• Проєктів у роботі: ' + (brief.projects_total == null ? '—' : brief.projects_total)];
 rows.filter(function (r) { return Number(r[1]) > 0; }).forEach(function (r) { lines.push('• ' + r[0] + ': ' + r[1]); });
 const block = '📊 <b>Стан портфеля</b>\n' + lines.join('\n');
+const esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+const MINUS = String.fromCharCode(8722);
+const money = function (v) { const n = Math.round(Number(v)); return (n < 0 ? MINUS : '+') + String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
+const FLAG = { blocker: 'блокер', sub_blocked: 'субпідрядник', etc_red: 'ETC', rent_below: 'рентабельність', client_unpaid: 'не оплачено' };
+const dev = Array.isArray(brief.deviations) ? brief.deviations : [];
+const devBlock = function (withFlags) {
+  const ls = dev.map(function (d) {
+    const id = esc(d.project_id);
+    if (d.group === 'in_plan') return '🟢 ' + id + ' · в межах плану';
+    if (d.group === 'no_forecast') return '🔴 ' + id + ' · без прогнозу';
+    const parts = ['🔴 ' + id];
+    if (d.profit_diff !== null && d.profit_diff !== undefined) parts.push('різниця ' + money(d.profit_diff) + ' грн');
+    if (Number(d.overdue_acts) > 0) parts.push('акт прострочено ' + d.overdue_days + ' дн.');
+    const fl = (Array.isArray(d.flags) ? d.flags : []).map(function (f) { return FLAG[f]; }).filter(Boolean);
+    if (withFlags && fl.length) parts.push(fl.join(', '));
+    return parts.join(' · ');
+  });
+  return ls.length ? '📋 <b>Усі проєкти</b> (різниця прибутку з планом)\n' + ls.join('\n') : '';
+};
 const marker = '<b>План дій на день</b>';
 let text = String($json.text || '');
-const next = text.indexOf(marker) >= 0 ? text.replace(marker, block + '\n\n' + marker) : text;
+const build = function (dv) { return text.indexOf(marker) >= 0 ? text.replace(marker, block + (dv ? '\n\n' + dv : '') + '\n\n' + marker) : text; };
+let next = build(devBlock(true));
+let withDev = dev.length > 0;
+if (next.length > 4000) { next = build(devBlock(false)); }
+if (next.length > 4000) { next = build(''); withDev = false; }
+if (next.length > 4000) { next = text.indexOf(marker) >= 0 ? text.replace(marker, block + '\n\n' + marker) : text; withDev = false; }
 if (next.length <= 4000) text = next;
-return { json: Object.assign({}, $json, { text: text, portfolio_block: next.length <= 4000 }) };
+return { json: Object.assign({}, $json, { text: text, portfolio_block: next.length <= 4000, deviations_block: withDev && next.length <= 4000 }) };
