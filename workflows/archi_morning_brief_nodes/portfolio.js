@@ -24,13 +24,25 @@ const devBlock = function (withFlags) {
   });
   return ls.length ? '📋 <b>Усі проєкти</b> (різниця прибутку з планом)\n' + ls.join('\n') : '';
 };
+const PAYER = { customer: 'Оплачує замовник', owner_funded: 'За гроші власника', undetermined: 'Ще не звірено' };
+const fmtN = function (v) { return String(Math.round(Number(v) * 10) / 10).replace('.', ','); };
+const rwList = Array.isArray(brief.rework) ? brief.rework : [];
+const reworkBlock = function () {
+  if (!rwList.length) return '';
+  const ls = rwList.map(function (r) {
+    return '🔴 ' + esc(r.project_id) + ' · стадія ' + esc(r.stage) + '\n• Готовність: було ' + fmtN(r.ready_before) + '%, зараз ' + fmtN(r.ready_now) + '%\n• Години після повернення: ' + fmtN(r.hours_after) + '\n• Вартість: ' + String(Math.round(Number(r.cost_uah))).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' грн\n• Хто платить: ' + (PAYER[r.payer] || PAYER.undetermined);
+  });
+  return '🔁 <b>Rework</b> (стадія була 100%, пізніший звіт нижче)\n' + ls.join('\n\n');
+};
+const joinB = function (a, b) { return [a, b].filter(Boolean).join('\n\n'); };
 const marker = '<b>План дій на день</b>';
 let text = String($json.text || '');
 const build = function (dv) { return text.indexOf(marker) >= 0 ? text.replace(marker, block + (dv ? '\n\n' + dv : '') + '\n\n' + marker) : text; };
-let next = build(devBlock(true));
+let next = build(joinB(devBlock(true), reworkBlock()));
 let withDev = dev.length > 0;
-if (next.length > 4000) { next = build(devBlock(false)); }
+if (next.length > 4000) { next = build(joinB(devBlock(false), reworkBlock())); }
+if (next.length > 4000) { next = build(reworkBlock()); withDev = false; }
 if (next.length > 4000) { next = build(''); withDev = false; }
 if (next.length > 4000) { next = text.indexOf(marker) >= 0 ? text.replace(marker, block + '\n\n' + marker) : text; withDev = false; }
 if (next.length <= 4000) text = next;
-return { json: Object.assign({}, $json, { text: text, portfolio_block: next.length <= 4000, deviations_block: withDev && next.length <= 4000 }) };
+return { json: Object.assign({}, $json, { text: text, portfolio_block: next.length <= 4000, rework_block: rwList.length > 0 && next.indexOf('Rework') >= 0, deviations_block: withDev && next.length <= 4000 }) };

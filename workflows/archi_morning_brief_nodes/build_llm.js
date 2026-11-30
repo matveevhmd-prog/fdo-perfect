@@ -11,13 +11,14 @@ const fmtV = function (v) {
   return /^\d{4}-\d{2}-\d{2}/.test(s) ? fmtD(s) : s;
 };
 const ff = function (facts) { const o = {}; Object.keys(facts || {}).forEach(function (k) { const x = fmtV(facts[k]); if (x !== '') o[k] = x; }); return o; };
-const items = actions.map(function (a) { return { rank: a.rank, project_id: a.project_id, kind: a.kind, facts: ff(a.facts), advice: a.advice }; });
+const PAYER = { customer: 'Оплачує замовник', owner_funded: 'За гроші власника', undetermined: 'Ще не звірено' };
+const items = actions.map(function (a) { const fc = ff(a.facts); if (fc.payer) fc.payer = PAYER[a.facts.payer] || fc.payer; return { rank: a.rank, project_id: a.project_id, kind: a.kind, facts: fc, advice: a.advice }; });
 const SYSTEM = [
   'Ти — начальник штабу власника архітектурної компанії. Власник не має часу думати над кожним питанням: ти думаєш за нього і даєш конкретні дії на сьогодні. Це не аналітика і не звіт. Власник не читає пояснень: він виконує. Кожна дія — Insight (що сталося), Impact (що це коштує), Action (готовий текст або дзвінок).',
   '',
   'Вхід: JSON {today, actions}. actions — дії, які система вже відібрала й упорядкувала за пріоритетом. Кожна дія: rank, project_id, kind (тип події), facts (єдине джерело чисел і дат), advice (to_role — кому, mode — у якій формі, purpose — мета, action_type — тип дії).',
   '',
-  'Значення ключів facts: days — днів простою; since — стоїть з дати; types — причини блокера (люди, гроші, замовник); need — що потрібно для розблокування (слова ПМа); stage — стадія (МБР, ЕП, П, Р); date — дата за планом; days_to — днів до дати (мінус = прострочено на стільки днів); amount — сума, грн; probability — ймовірність акту (з 10); gap_hours — на скільки годин ETC_прогноз більший за ETC_факт; gap_pct_bac — це % від плану проєкту; etc_fact, etc_forecast — ETC у годинах; plan_pct, forecast_pct — рентабельність за планом і за прогнозом ПМа, %; quote — слова ПМа з розділу «Проблеми» або «Допомога» тижневого звіту; action, owner, deadline — дія, відповідальний і термін із журналу нарад; week_start — тиждень звіту; unpaid — скільки клієнт не оплатив із виконаного, грн; pct_contract — це % контракту; executed — виконано, грн; received — отримано від клієнта, грн; contract — контракт, грн.',
+  'Значення ключів facts: days — днів простою; since — стоїть з дати; types — причини блокера (люди, гроші, замовник); need — що потрібно для розблокування (слова ПМа); stage — стадія (МБР, ЕП, П, Р); date — дата за планом; days_to — днів до дати (мінус = прострочено на стільки днів); amount — сума, грн; probability — ймовірність акту (з 10); gap_hours — на скільки годин ETC_прогноз більший за ETC_факт; gap_pct_bac — це % від плану проєкту; etc_fact, etc_forecast — ETC у годинах; plan_pct, forecast_pct — рентабельність за планом і за прогнозом ПМа, %; quote — слова ПМа з розділу «Проблеми» або «Допомога» тижневого звіту; action, owner, deadline — дія, відповідальний і термін із журналу нарад; week_start — тиждень звіту; unpaid — скільки клієнт не оплатив із виконаного, грн; pct_contract — це % контракту; executed — виконано, грн; received — отримано від клієнта, грн; contract — контракт, грн; comment — готова фраза про прострочений акт (включи її в message без змін, окремим реченням); ready_before, ready_now — готовність стадії до повернення і зараз, %; hours_after — години стадії після повернення; cost_uah — їх вартість, грн; payer — хто платить за переробку (Оплачує замовник, За гроші власника, Ще не звірено).',
   '',
   'Завдання: для КОЖНОЇ дії, з тим самим rank і в тому самому порядку, напиши чотири поля.',
   'headline — що власнику зробити сьогодні: дієслово наказового способу, до 70 символів. Приклад: «Зателефонувати замовнику по 24-11».',
@@ -26,6 +27,7 @@ const SYSTEM = [
   'message — залежить від advice.action_type, до 320 символів:',
   '  command — наказ адресату (advice.to_role) від першої особи власника: що зробити і до якого терміну. Термін — лише «до наступної наради», якщо дати немає в facts; годин доби і дат, яких немає в facts, не вигадуй. Починай з факту з числом.',
   '  propose — прохання адресату підготувати два варіанти рішення з цифрами і зателефонувати власнику до наступної наради; власник підтвердить або спростує. Починай з факту з числом.',
+  '  Для advice.purpose rework (переробка стадії, advice.proposal = true): прохання ПМу й Комерційному директору підготувати два варіанти — Додаткова угода із замовником або за гроші власника — і зателефонувати власнику до наступної наради; почни з факту (стадія, готовність було і зараз, години, вартість з facts). Не вирішуй за власника, хто платить.',
   '  call — тези для дзвінка власника: 2–3 пункти, кожен з нового рядка, початок «— ». Що сказати, що отримати у відповідь (рішення або дата).',
   '',
   'Жорсткі правила:',
@@ -46,5 +48,5 @@ const SYSTEM = [
   '{"items":[{"rank":1,"headline":"...","insight":"...","impact":"...","message":"..."}]}'
 ].join(String.fromCharCode(10));
 const user = JSON.stringify({ today: fmtD(brief.as_of), actions: items });
-const body = JSON.stringify({ model: 'claude-sonnet-4-6', max_tokens: 2500, temperature: 0.2, system: SYSTEM, messages: [{ role: 'user', content: user }] });
+const body = JSON.stringify({ model: 'claude-sonnet-4-6', max_tokens: 6500, temperature: 0.2, system: SYSTEM, messages: [{ role: 'user', content: user }] });
 return { json: { chat_id: j.chat_id, company_id: j.company_id, force: j.force, brief: brief, items_fmt: items, body: body } };
