@@ -14,8 +14,9 @@ try {
 } catch (e) { parsed = null; }
 const llmItems = parsed && Array.isArray(parsed.items) ? parsed.items : [];
 
+const GROUPK = { acts_group: 1, reports_group: 1 };
 const ids = {};
-actions.forEach(function (a) { ids[a.project_id] = 1; });
+actions.forEach(function (a) { if (a.project_id) ids[a.project_id] = 1; });
 const SPS = ' ' + String.fromCharCode(160, 8239);
 const NUM = new RegExp('\\d+(?:[' + SPS + ']\\d{3})*(?:[.,]\\d+)*', 'g');
 const norm = function (t) { return t.replace(new RegExp('[' + SPS + ']', 'g'), '').replace(/,/g, '.'); };
@@ -57,10 +58,10 @@ const itemOk = function (it, a, fa) {
 const fallback = function (a, fa) {
   const f = fa.facts || {}; const p = a.project_id; const pu = (a.advice && a.advice.purpose) || '';
   if (pu === 'blocker_customer') return { headline: 'Зателефонувати замовнику по ' + p, insight: 'Проєкт ' + p + ' стоїть ' + f.days + ' дн. (з ' + f.since + ')', impact: f.need ? ('Потрібно від замовника: ' + f.need) : 'Без рішення замовника роботи по проєкту не рухаються', message: '— Проєкт ' + p + ' стоїть ' + f.days + ' дн., очікуємо ваше рішення.\n— Прошу назвати дату рішення.' };
-  if (pu === 'blocker_money') return { headline: 'Фіндиректору: зняти блок по ' + p, insight: 'Проєкт ' + p + ' стоїть ' + f.days + ' дн. (з ' + f.since + '), причина: гроші', impact: f.need ? ('Потрібно для розблокування: ' + f.need) : 'Бракує грошей на аванс чи оплату: роботи по проєкту не рухаються', message: 'Проєкт ' + p + ' стоїть ' + f.days + ' дн. через гроші. Підготуй два варіанти рішення з цифрами і зателефонуй мені до наступної наради. Я підтверджу або спростую.' };
+  if (pu === 'blocker_money') return { headline: 'ПМу: зняти блок по ' + p, insight: 'Проєкт ' + p + ' стоїть ' + f.days + ' дн. (з ' + f.since + '), причина: гроші', impact: f.need ? ('Потрібно для розблокування: ' + f.need) : 'Бракує грошей на аванс чи оплату: роботи по проєкту не рухаються', message: 'Проєкт ' + p + ' стоїть ' + f.days + ' дн. через гроші. Підготуй два варіанти рішення з цифрами і зателефонуй мені до наступної наради. Я підтверджу або спростую.' };
   if (pu === 'blocker_people') return { headline: 'ПМу: запропонувати рішення по ресурсу для ' + p, insight: 'Проєкт ' + p + ' стоїть ' + f.days + ' дн. (з ' + f.since + '), причина: люди', impact: f.need ? ('Потрібно для розблокування: ' + f.need) : 'Бракує ресурсу: роботи по проєкту не рухаються', message: 'Проєкт ' + p + ' стоїть ' + f.days + ' дн. через ресурс. Підготуй два варіанти рішення і зателефонуй мені до наступної наради. Я підтверджу або спростую.' };
-  if (pu === 'sub_payment') return { headline: 'Фіндиректору: розібрати оплату підряднику по ' + p, insight: 'ПМ у звіті: ' + String(f.quote || '').slice(0, 90), impact: f.case === 'wait_advance' ? 'Субпідрядник не почав роботи: чекає аванс' : (f.case === 'unpaid_no_delivery' ? 'Субпідрядник не передає роботи без оплати' : 'Роботи субпідрядника по ' + p + ' під загрозою'), message: 'У звіті ПМа по ' + p + ' проблема з підрядником. З’ясуй причину і назви дату оплати. Відповідь до наступної наради.' };
-  if (pu === 'act_overdue') return { headline: 'Фіндиректору: з’ясувати прострочений акт по ' + p, insight: 'Акт ' + f.stage + ' по ' + p + ' на ' + f.amount + ' грн, дата за планом ' + f.date, impact: f.amount + ' грн не надійшли за планом', message: 'Акт ' + f.stage + ' по ' + p + ' на ' + f.amount + ' грн має дату ' + f.date + '. З’ясуй причину і назви дату оплати. Відповідь до наступної наради.' };
+  if (pu === 'sub_payment') return { headline: 'ПМу: розібрати оплату підряднику по ' + p, insight: 'ПМ у звіті: ' + String(f.quote || '').slice(0, 90), impact: f.case === 'wait_advance' ? 'Субпідрядник не почав роботи: чекає аванс' : (f.case === 'unpaid_no_delivery' ? 'Субпідрядник не передає роботи без оплати' : 'Роботи субпідрядника по ' + p + ' під загрозою'), message: 'У звіті ПМа по ' + p + ' проблема з підрядником. З’ясуй причину і назви дату оплати. Відповідь до наступної наради.' };
+  if (pu === 'act_overdue') return { headline: 'ПМу: з’ясувати прострочений акт по ' + p, insight: 'Акт ' + f.stage + ' по ' + p + ' на ' + f.amount + ' грн, дата за планом ' + f.date, impact: f.amount + ' грн не надійшли за планом', message: 'Акт ' + f.stage + ' по ' + p + ' на ' + f.amount + ' грн має дату ' + f.date + '. З’ясуй причину і назви дату оплати. Відповідь до наступної наради.' };
   if (pu === 'act_soon') return { headline: 'ПМу: підтвердити готовність акта по ' + p, insight: 'Акт ' + f.stage + ' по ' + p + ' за планом ' + f.date, impact: 'Акт на ' + f.amount + ' грн за планом ' + f.date, message: 'Акт ' + f.stage + ' по ' + p + ' за планом ' + f.date + '. Підтверди готовність до підписання. Відповідь до наступної наради.' };
   if (pu === 'rework') return { headline: 'ПМу й Комдиректору: розібрати переробку стадії ' + f.stage + ' по ' + p, insight: 'Стадія ' + f.stage + ' по ' + p + ': було ' + f.ready_before + '%, зараз ' + f.ready_now + '%', impact: 'Після повернення ' + f.hours_after + ' год, ' + f.cost_uah + ' грн; хто платить: ' + (f.payer || 'Ще не звірено'), message: 'По ' + p + ' стадію ' + f.stage + ' повернено: було ' + f.ready_before + '%, зараз ' + f.ready_now + '%, після повернення ' + f.hours_after + ' год на ' + f.cost_uah + ' грн. Підготуйте два варіанти: Додаткова угода із замовником або за гроші власника. Зателефонуйте мені до наступної наради.' };
   if (pu === 'doc_deadline') return { headline: 'ПМу: підтвердити видачу документації по ' + p, insight: 'Дедлайн ' + f.stage + ' по ' + p + ': ' + f.date, impact: 'Строк видачі ' + f.stage + ' — ' + f.date, message: 'Дедлайн документації ' + f.stage + ' по ' + p + ' — ' + f.date + '. Підтверди, що встигаємо. Відповідь до наступної наради.' };
@@ -69,7 +70,7 @@ const fallback = function (a, fa) {
   if (pu === 'rent_below_plan') return { headline: 'ПМу: розібрати рентабельність по ' + p, insight: 'Рентабельність: план ' + f.plan_pct + '%, прогноз ' + f.forecast_pct + '%', impact: 'Прогноз нижче плану', message: 'По ' + p + ' прогноз рентабельності ' + f.forecast_pct + '% при плані ' + f.plan_pct + '%. Підготуй причини і два варіанти дій та зателефонуй мені до наступної наради.' };
   if (pu === 'forecast_missing') return { headline: 'ПМу: подати прогноз по ' + p, insight: 'Прогнозу рентабельності по ' + p + ' немає', impact: 'Немає ETC_прогноз від ПМа', message: 'По ' + p + ' немає прогнозу. Подай ETC_прогноз у тижневому звіті до наступної наради.' };
   if (pu === 'pm_escalation') return { headline: 'Розібрати питання, передане ПМом по ' + p, insight: 'ПМ передає питання власнику: ' + String(f.quote || '').slice(0, 90), impact: 'Питання поза повноваженнями ПМа: без рішення власника воно не рухається', message: '— ПМ по ' + p + ' передав питання: ' + String(f.quote || '').slice(0, 120) + '\n— Рішення і дата?' };
-  if (pu === 'client_unpaid') return { headline: 'Фіндиректору: з’ясувати оплату клієнтом по ' + p, insight: 'Виконано ' + f.executed + ' грн, отримано ' + f.received + ' грн', impact: 'Не оплачено ' + f.unpaid + ' грн (' + f.pct_contract + '% контракту)', message: 'По ' + p + ' не оплачено ' + f.unpaid + ' грн (' + f.pct_contract + '% контракту). З’ясуй причину і назви дату оплати. Відповідь до наступної наради.' };
+  if (pu === 'client_unpaid') return { headline: 'ПМу: з’ясувати оплату клієнтом по ' + p, insight: 'Виконано ' + f.executed + ' грн, отримано ' + f.received + ' грн', impact: 'Не оплачено ' + f.unpaid + ' грн (' + f.pct_contract + '% контракту)', message: 'По ' + p + ' не оплачено ' + f.unpaid + ' грн (' + f.pct_contract + '% контракту). З’ясуй причину і назви дату оплати. Відповідь до наступної наради.' };
   return { headline: 'ПМу: подати звіт по ' + p, insight: 'За поточний тиждень звіту по ' + p + ' немає', impact: 'Немає даних тижня', message: 'По ' + p + ' немає тижневого звіту. Подай до наступної наради.' };
 };
 
@@ -79,7 +80,18 @@ const withComment = function (it, fa) {
   if (!c || String(it.message).toLowerCase().indexOf(c.toLowerCase()) >= 0) return it;
   return { headline: it.headline, insight: it.insight, impact: it.impact, message: it.message + ' ' + c.charAt(0).toUpperCase() + c.slice(1) + '.' };
 };
+const money = function (n) { return String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
+const renderGroup = function (a) {
+  const f = a.facts || {}; const its = Array.isArray(f.items) ? f.items : [];
+  if (a.kind === 'acts_group') {
+    const ls = its.map(function (x) { return '• ' + x.project_id + ' · ' + x.stage + ' · ' + money(x.amount) + ' грн · ' + x.days_over + ' дн.'; });
+    return { headline: 'ПМам: прострочені акти — ' + f.count, insight: 'Прострочено актів за графіком: ' + f.count + ' на ' + money(f.total_amount) + ' грн', impact: money(f.total_amount) + ' грн не надійшли; ' + f.comment, message: 'Колеги, до наступної наради по кожному акту: акт подано замовнику — так чи ні; якщо ні — чого бракує і хто відповідає.\n' + ls.join('\n') };
+  }
+  const ps = its.map(function (x) { return '• ' + x.project_id; });
+  return { headline: 'ПМам: здати тижневий звіт — ' + f.count + ' проєктів', insight: 'Немає звіту за тиждень ' + fmtD(f.week_start) + ' по ' + f.count + ' проєктах', impact: 'Немає даних для контролю стану проєктів', message: 'Колеги, до наступної наради здайте тижневий звіт за тиждень ' + fmtD(f.week_start) + ' по проєктах:\n' + ps.join('\n') };
+};
 const out = actions.map(function (a, i) {
+  if (GROUPK[a.kind]) return { a: a, it: renderGroup(a) };
   const fa = itemsFmt[i] || { facts: {} };
   const cand = llmItems.find(function (x) { return x && x.rank === a.rank; });
   if (itemOk(cand, a, fa)) return { a: a, it: withComment({ headline: cand.headline, insight: cand.insight, impact: cand.impact, message: cand.message }, fa) };
@@ -88,16 +100,19 @@ const out = actions.map(function (a, i) {
 });
 
 const emoji = function (a) {
+  if (a.kind === 'acts_group') return '💰';
+  if (a.kind === 'reports_group') return '❓';
   if (a.kind === 'blocker') return '⛔';
   if (a.kind === 'sub_blocked' || (a.advice && (a.advice.purpose === 'act_overdue' || a.advice.purpose === 'blocker_money' || a.advice.purpose === 'client_unpaid'))) return '💰';
   if (a.kind === 'rework') return '🔴';
   if (a.kind === 'etc_red' || a.kind === 'rent_below' || a.kind === 'no_forecast' || (a.advice && a.advice.purpose === 'forecast_missing')) return '🔴';
   if (a.kind === 'no_report') return '❓';
-  return '🟡';
+  return '▫️';
 };
 const DAT = { 'Фіндиректор': 'Фіндиректору', 'ПМ проєкту': 'ПМу проєкту', 'Власник': 'Власнику', 'Відповідальний з наради': 'Відповідальному з наради' };
 const actionLine = function (a) {
   const adv = a.advice || {}; const t = adv.action_type; const who = DAT[adv.to_role] || adv.to_role || '';
+  if (GROUPK[a.kind]) return '📨 <b>Action:</b> надішліть усім ПМам проєктів (натисніть на текст, щоб скопіювати):';
   if (t === 'call') return '📞 <b>Action:</b> зателефонуйте. Тези (натисніть, щоб скопіювати):';
   if (t === 'propose') return '🧭 <b>Action:</b> надішліть ' + esc(who) + ' — він пропонує варіанти й телефонує вам, ви підтверджуєте або спростовуєте:' + (adv.proposal ? '\nАдресат — пропозиція: підтвердіть або виправте (п. 32).' : '');
   return '📨 <b>Action:</b> надішліть ' + esc(who) + ' (натисніть на текст, щоб скопіювати):';

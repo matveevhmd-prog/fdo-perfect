@@ -12,6 +12,7 @@ const fmtV = function (v) {
 };
 const ff = function (facts) { const o = {}; Object.keys(facts || {}).forEach(function (k) { const x = fmtV(facts[k]); if (x !== '') o[k] = x; }); return o; };
 const PAYER = { customer: 'Оплачує замовник', owner_funded: 'За гроші власника', undetermined: 'Ще не звірено' };
+const GROUPK = { acts_group: 1, reports_group: 1 };
 const items = actions.map(function (a) { const fc = ff(a.facts); if (fc.payer) fc.payer = PAYER[a.facts.payer] || fc.payer; return { rank: a.rank, project_id: a.project_id, kind: a.kind, facts: fc, advice: a.advice }; });
 const SYSTEM = [
   'Ти — начальник штабу власника архітектурної компанії. Власник не має часу думати над кожним питанням: ти думаєш за нього і даєш конкретні дії на сьогодні. Це не аналітика і не звіт. Власник не читає пояснень: він виконує. Кожна дія — Insight (що сталося), Impact (що це коштує), Action (готовий текст або дзвінок).',
@@ -38,15 +39,16 @@ const SYSTEM = [
   '5. Один рядок — одна думка. Без markdown, HTML і емодзі.',
   '6. Для kind sub_blocked: facts.quote — слова ПМа; передай суть, не додавай сум і дат, яких немає в facts.',
   '7. Якщо даних для повідомлення замало, message починається з «Уточнити:» і містить питання адресату.',
+  '9. Адресат дії — лише advice.to_role. Фіндиректору дій не давай: він лише фіксує те, що сталося, і не спілкується із замовниками. advice.proposal = true означає, що адресат — пропозиція системи; у тексті це не пиши.',
   '8. Для kind pm_escalation: ПМ передав питання власнику; facts.quote — його слова. Передай лише суть слів ПМа. Не оцінюй повноважень ПМа, не додавай причин, сум і дат, яких немає в quote; у тезах дзвінка — що власник має вирішити.',
   '',
   'Приклад (числа умовні, лише для стилю):',
-  'Вхід: rank 1, project_id Х-01, kind act_due, facts {stage: П, date: 01.10.2026, days_to: -5, amount: 100 000}, advice {to_role: Фіндиректор, mode: повідомлення, action_type: command}',
-  'Вихід: {"rank":1,"headline":"Фіндиректору: з’ясувати прострочений акт по Х-01","insight":"Акт П по Х-01 прострочений на 5 днів (план 01.10.2026)","impact":"100 000 грн не надійшли вчасно","message":"Акт П по Х-01 на 100 000 грн прострочений на 5 днів. З’ясуй причину і назви дату оплати. Відповідь до наступної наради."}',
+  'Вхід: rank 1, project_id Х-01, kind act_due, facts {stage: П, date: 01.10.2026, days_to: -5, amount: 100 000}, advice {to_role: ПМ проєкту, mode: повідомлення, action_type: command}',
+  'Вихід: {"rank":1,"headline":"ПМу: з’ясувати прострочений акт по Х-01","insight":"Акт П по Х-01 прострочений на 5 днів (план 01.10.2026)","impact":"100 000 грн не надійшли вчасно","message":"Акт П по Х-01 на 100 000 грн прострочений на 5 днів. З’ясуй причину і назви дату оплати. Відповідь до наступної наради."}',
   '',
   'Вихід: лише JSON без пояснень і без ```:',
   '{"items":[{"rank":1,"headline":"...","insight":"...","impact":"...","message":"..."}]}'
 ].join(String.fromCharCode(10));
-const user = JSON.stringify({ today: fmtD(brief.as_of), actions: items });
+const user = JSON.stringify({ today: fmtD(brief.as_of), actions: items.filter(function (x) { return !GROUPK[x.kind]; }) });
 const body = JSON.stringify({ model: 'claude-sonnet-4-6', max_tokens: 6500, temperature: 0.2, system: SYSTEM, messages: [{ role: 'user', content: user }] });
 return { json: { chat_id: j.chat_id, company_id: j.company_id, force: j.force, brief: brief, items_fmt: items, body: body } };
