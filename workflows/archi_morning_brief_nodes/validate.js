@@ -1,9 +1,15 @@
 const src = $('Build LLM Request').item.json;
 const brief = src.brief || {};
-const actions = Array.isArray(brief.actions) ? brief.actions : [];
-const itemsFmt = src.items_fmt || [];
+const stories = Array.isArray(src.stories) ? src.stories : [];
 const esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
 const fmtD = function (s) { const m = String(s).slice(0, 10).split('-'); return m.length === 3 ? m[2] + '.' + m[1] + '.' + m[0] : String(s); };
+const MINUS = String.fromCharCode(8722);
+const sp = function (n) { return String(Math.abs(Math.round(Number(n)))).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
+const money = function (n) { return (Number(n) < 0 ? MINUS : '') + sp(n); };
+const sgn = function (n) { return (Number(n) < 0 ? '🔴 ' + MINUS : '🟢 +') + sp(n); };
+const num1 = function (v) { return String(Math.round(Number(v) * 10) / 10).replace('.', ','); };
+const PAYER = { customer: 'Оплачує замовник', owner_funded: 'За гроші власника', undetermined: 'Ще не звірено' };
+const ROLE = { 'ПМ проєкту': 'ПМ проєкту', 'Власник': 'власник', 'Фіндиректор': 'ПМ проєкту' };
 
 let parsed = null;
 try {
@@ -14,27 +20,22 @@ try {
 } catch (e) { parsed = null; }
 const llmItems = parsed && Array.isArray(parsed.items) ? parsed.items : [];
 
-const GROUPK = { acts_group: 1, reports_group: 1 };
 const ids = {};
-actions.forEach(function (a) { if (a.project_id) ids[a.project_id] = 1; });
+(Array.isArray(brief.by_project) ? brief.by_project : []).forEach(function (p) { ids[p.project_id] = 1; });
 const SPS = ' ' + String.fromCharCode(160, 8239);
 const NUM = new RegExp('\\d+(?:[' + SPS + ']\\d{3})*(?:[.,]\\d+)*', 'g');
-const norm = function (t) { return t.replace(new RegExp('[' + SPS + ']', 'g'), '').replace(/,/g, '.'); };
+const norm = function (t) { return t.replace(new RegExp('[' + SPS + ']', 'g'), '').replace(/,/g, '.').replace(new RegExp(MINUS, 'g'), ''); };
 const tokens = function (s) { return (String(s).match(NUM) || []).map(norm); };
 const strip = function (s) {
   let t = String(s);
   Object.keys(ids).forEach(function (id) { t = t.split(id).join(' '); });
   return t.replace(/\b\d{1,2}:\d{2}\b/g, ' ').replace(/1×1/g, ' ').replace(/(^|\s)\d\)/g, ' ');
 };
-const allowedFor = function (fa) {
+const allowedFrom = function (text) {
   const set = {}; const nums = {};
   const add = function (tk) { set[tk] = 1; if ((tk.match(/\./g) || []).length <= 1 && isFinite(parseFloat(tk))) nums[parseFloat(tk)] = 1; };
-  tokens(JSON.stringify(fa.facts)).forEach(function (tk) {
-    add(tk);
-    const m = /^(\d{2})\.(\d{2})\.\d{4}$/.exec(tk);
-    if (m) { add(m[1] + '.' + m[2]); }
-  });
-  add('10');
+  tokens(text).forEach(function (tk) { add(tk); const m = /^(\d{2})\.(\d{2})\.\d{4}$/.exec(tk); if (m) add(m[1] + '.' + m[2]); });
+  add('10'); add('2');
   return { set: set, nums: nums };
 };
 const numbersOk = function (text, al) {
@@ -43,93 +44,124 @@ const numbersOk = function (text, al) {
     return (tk.match(/\./g) || []).length <= 1 && isFinite(parseFloat(tk)) && al.nums[parseFloat(tk)] === 1;
   });
 };
-const itemOk = function (it, a, fa) {
-  if (!it || it.rank !== a.rank) return false;
-  const keys = ['headline', 'insight', 'impact', 'message'];
-  if (keys.some(function (k) { return typeof it[k] !== 'string' || !it[k].trim(); })) return false;
-  if (it.headline.length > 90 || it.insight.length > 140 || it.impact.length > 140 || it.message.length > 380) return false;
-  const all = keys.map(function (k) { return it[k]; }).join(' | ');
-  if (/залишок/i.test(all)) return false;
-  const bad = Object.keys(ids).some(function (id) { return id !== a.project_id && all.indexOf(id) >= 0; });
-  if (bad) return false;
-  return numbersOk(all, allowedFor(fa));
-};
 
-const fallback = function (a, fa) {
-  const f = fa.facts || {}; const p = a.project_id; const pu = (a.advice && a.advice.purpose) || '';
-  if (pu === 'blocker_customer') return { headline: 'Зателефонувати замовнику по ' + p, insight: 'Проєкт ' + p + ' стоїть ' + f.days + ' дн. (з ' + f.since + ')', impact: f.need ? ('Потрібно від замовника: ' + f.need) : 'Без рішення замовника роботи по проєкту не рухаються', message: '— Проєкт ' + p + ' стоїть ' + f.days + ' дн., очікуємо ваше рішення.\n— Прошу назвати дату рішення.' };
-  if (pu === 'blocker_money') return { headline: 'ПМу: зняти блок по ' + p, insight: 'Проєкт ' + p + ' стоїть ' + f.days + ' дн. (з ' + f.since + '), причина: гроші', impact: f.need ? ('Потрібно для розблокування: ' + f.need) : 'Бракує грошей на аванс чи оплату: роботи по проєкту не рухаються', message: 'Проєкт ' + p + ' стоїть ' + f.days + ' дн. через гроші. Підготуй два варіанти рішення з цифрами і зателефонуй мені до наступної наради. Я підтверджу або спростую.' };
-  if (pu === 'blocker_people') return { headline: 'ПМу: запропонувати рішення по ресурсу для ' + p, insight: 'Проєкт ' + p + ' стоїть ' + f.days + ' дн. (з ' + f.since + '), причина: люди', impact: f.need ? ('Потрібно для розблокування: ' + f.need) : 'Бракує ресурсу: роботи по проєкту не рухаються', message: 'Проєкт ' + p + ' стоїть ' + f.days + ' дн. через ресурс. Підготуй два варіанти рішення і зателефонуй мені до наступної наради. Я підтверджу або спростую.' };
-  if (pu === 'sub_payment') return { headline: 'ПМу: розібрати оплату підряднику по ' + p, insight: 'ПМ у звіті: ' + String(f.quote || '').slice(0, 90), impact: f.case === 'wait_advance' ? 'Субпідрядник не почав роботи: чекає аванс' : (f.case === 'unpaid_no_delivery' ? 'Субпідрядник не передає роботи без оплати' : 'Роботи субпідрядника по ' + p + ' під загрозою'), message: 'У звіті ПМа по ' + p + ' проблема з підрядником. З’ясуй причину і назви дату оплати. Відповідь до наступної наради.' };
-  if (pu === 'act_overdue') return { headline: 'ПМу: з’ясувати прострочений акт по ' + p, insight: 'Акт ' + f.stage + ' по ' + p + ' на ' + f.amount + ' грн, дата за планом ' + f.date, impact: f.amount + ' грн не надійшли за планом', message: 'Акт ' + f.stage + ' по ' + p + ' на ' + f.amount + ' грн має дату ' + f.date + '. З’ясуй причину і назви дату оплати. Відповідь до наступної наради.' };
-  if (pu === 'act_soon') return { headline: 'ПМу: підтвердити готовність акта по ' + p, insight: 'Акт ' + f.stage + ' по ' + p + ' за планом ' + f.date, impact: 'Акт на ' + f.amount + ' грн за планом ' + f.date, message: 'Акт ' + f.stage + ' по ' + p + ' за планом ' + f.date + '. Підтверди готовність до підписання. Відповідь до наступної наради.' };
-  if (pu === 'rework') return { headline: 'ПМу й Комдиректору: розібрати переробку стадії ' + f.stage + ' по ' + p, insight: 'Стадія ' + f.stage + ' по ' + p + ': було ' + f.ready_before + '%, зараз ' + f.ready_now + '%', impact: 'Після повернення ' + f.hours_after + ' год, ' + f.cost_uah + ' грн; хто платить: ' + (f.payer || 'Ще не звірено'), message: 'По ' + p + ' стадію ' + f.stage + ' повернено: було ' + f.ready_before + '%, зараз ' + f.ready_now + '%, після повернення ' + f.hours_after + ' год на ' + f.cost_uah + ' грн. Підготуйте два варіанти: Додаткова угода із замовником або за гроші власника. Зателефонуйте мені до наступної наради.' };
-  if (pu === 'doc_deadline') return { headline: 'ПМу: підтвердити видачу документації по ' + p, insight: 'Дедлайн ' + f.stage + ' по ' + p + ': ' + f.date, impact: 'Строк видачі ' + f.stage + ' — ' + f.date, message: 'Дедлайн документації ' + f.stage + ' по ' + p + ' — ' + f.date + '. Підтверди, що встигаємо. Відповідь до наступної наради.' };
-  if (pu === 'meeting_action') return { headline: 'Нагадати про дію з наради по ' + p, insight: 'Дія з наради: ' + String(f.action || '').slice(0, 90), impact: 'Термін: ' + f.deadline, message: 'Дія з наради по ' + p + ': ' + String(f.action || '').slice(0, 120) + '. Термін ' + f.deadline + '. Підтверди виконання.' };
-  if (pu === 'etc_over') return { headline: 'ПМу: розібрати перевищення ETC по ' + p, insight: 'ETC_прогноз більший за ETC_факт на ' + f.gap_hours + ' год', impact: 'Це ' + f.gap_pct_bac + '% від плану проєкту', message: 'По ' + p + ' ETC_прогноз перевищує ETC_факт на ' + f.gap_hours + ' год. Підготуй причини і два варіанти, як повернути прогноз у межі, та зателефонуй мені до наступної наради.' };
-  if (pu === 'rent_below_plan') return { headline: 'ПМу: розібрати рентабельність по ' + p, insight: 'Рентабельність: план ' + f.plan_pct + '%, прогноз ' + f.forecast_pct + '%', impact: 'Прогноз нижче плану', message: 'По ' + p + ' прогноз рентабельності ' + f.forecast_pct + '% при плані ' + f.plan_pct + '%. Підготуй причини і два варіанти дій та зателефонуй мені до наступної наради.' };
-  if (pu === 'forecast_missing') return { headline: 'ПМу: подати прогноз по ' + p, insight: 'Прогнозу рентабельності по ' + p + ' немає', impact: 'Немає ETC_прогноз від ПМа', message: 'По ' + p + ' немає прогнозу. Подай ETC_прогноз у тижневому звіті до наступної наради.' };
-  if (pu === 'pm_escalation') return { headline: 'Розібрати питання, передане ПМом по ' + p, insight: 'ПМ передає питання власнику: ' + String(f.quote || '').slice(0, 90), impact: 'Питання поза повноваженнями ПМа: без рішення власника воно не рухається', message: '— ПМ по ' + p + ' передав питання: ' + String(f.quote || '').slice(0, 120) + '\n— Рішення і дата?' };
-  if (pu === 'client_unpaid') return { headline: 'ПМу: з’ясувати оплату клієнтом по ' + p, insight: 'Виконано ' + f.executed + ' грн, отримано ' + f.received + ' грн', impact: 'Не оплачено ' + f.unpaid + ' грн (' + f.pct_contract + '% контракту)', message: 'По ' + p + ' не оплачено ' + f.unpaid + ' грн (' + f.pct_contract + '% контракту). З’ясуй причину і назви дату оплати. Відповідь до наступної наради.' };
-  return { headline: 'ПМу: подати звіт по ' + p, insight: 'За поточний тиждень звіту по ' + p + ' немає', impact: 'Немає даних тижня', message: 'По ' + p + ' немає тижневого звіту. Подай до наступної наради.' };
+const HEAD = {
+  rework: function (s) { return 'переробка стадії ' + s.facts_raw.stage; },
+  burn: function () { return 'команда працює за ваші гроші'; },
+  blocker: function (s) { return 'проєкт стоїть ' + s.facts_raw.days + ' дн.'; },
+  sub_blocked: function () { return 'субпідрядник блокує роботу'; },
+  pm_escalation: function () { return 'ПМ передав питання вам'; },
+  client_unpaid: function (s) { return 'клієнт не оплатив ' + money(s.facts_raw.unpaid) + ' грн'; },
+  etc_red: function () { return 'ETC_прогноз більший за ETC_факт'; },
+  rent_below: function () { return 'прогноз прибутку нижче плану'; },
+  doc_deadline: function () { return 'дедлайн документації'; },
+  forecast_missing: function () { return 'немає прогнозу ПМа'; }
 };
-
-let fb = 0;
-const withComment = function (it, fa) {
-  const c = fa.facts && fa.facts.comment ? String(fa.facts.comment) : '';
-  if (!c || String(it.message).toLowerCase().indexOf(c.toLowerCase()) >= 0) return it;
-  return { headline: it.headline, insight: it.insight, impact: it.impact, message: it.message + ' ' + c.charAt(0).toUpperCase() + c.slice(1) + '.' };
-};
-const money = function (n) { return String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
-const renderGroup = function (a) {
-  const f = a.facts || {}; const its = Array.isArray(f.items) ? f.items : [];
-  if (a.kind === 'acts_group') {
-    const ls = its.map(function (x) { return '• ' + x.project_id + ' · ' + x.stage + ' · ' + money(x.amount) + ' грн · ' + x.days_over + ' дн.'; });
-    return { headline: 'ПМам: прострочені акти — ' + f.count, insight: 'Прострочено актів за графіком: ' + f.count + ' на ' + money(f.total_amount) + ' грн', impact: money(f.total_amount) + ' грн не надійшли; ' + f.comment, message: 'Колеги, до наступної наради по кожному акту: акт подано замовнику — так чи ні; якщо ні — чого бракує і хто відповідає.\n' + ls.join('\n') };
+const insightLines = function (s) {
+  const f = s.facts_raw || {}; const L = [];
+  if (s.primary === 'rework') {
+    L.push('Стадія ' + f.stage + ': готовність було ' + num1(f.ready_before) + '%, зараз ' + num1(f.ready_now) + '%');
+    L.push('Години після повернення: ' + num1(f.hours_after));
+    L.push('Вартість: ' + sp(f.cost_uah) + ' грн');
+    L.push('Хто платить: ' + (PAYER[f.payer] || PAYER.undetermined));
+  } else if (s.primary === 'burn') {
+    L.push('Між звітами ' + fmtD(f.prev_week) + ' і ' + fmtD(f.week_start) + ':');
+    L.push('Готовність: +' + num1(f.d_ready_pp) + ' п.п.');
+    L.push('Години команди: ' + num1(f.hours));
+    L.push('Бюджет приросту ÷ витрати: 🔴 ' + String(Number(f.idx).toFixed(2)).replace('.', ',') + ' (план = 1,00)');
+  } else if (s.primary === 'blocker') {
+    L.push('Стоїть з ' + fmtD(f.since) + ' (' + f.days + ' дн.)');
+    if (Array.isArray(f.types) && f.types.length) L.push('Причина: ' + f.types.join(', '));
+    if (f.need) L.push('Слова ПМа: «' + f.need + '»');
+  } else if (s.primary === 'pm_escalation' || s.primary === 'sub_blocked') {
+    L.push('Слова ПМа: «' + f.quote + '» (звіт ' + fmtD(f.week_start) + ')');
+  } else if (s.primary === 'client_unpaid') {
+    L.push('Виконано: ' + sp(f.executed) + ' грн');
+    L.push('Отримано: ' + sp(f.received) + ' грн');
+    L.push('Не оплачено: ' + sp(f.unpaid) + ' грн (' + f.pct_contract + '% ціни)');
+  } else if (s.primary === 'etc_red') {
+    L.push('ETC_факт: ' + num1(f.etc_fact) + ' год');
+    L.push('ETC_прогноз: ' + num1(f.etc_forecast) + ' год');
+  } else if (s.primary === 'rent_below') {
+    L.push('Рентабельність, план: ' + num1(f.plan_pct) + '%');
+    L.push('Рентабельність, прогноз: ' + num1(f.forecast_pct) + '%');
   }
-  const ps = its.map(function (x) { return '• ' + x.project_id; });
-  return { headline: 'ПМам: здати тижневий звіт — ' + f.count + ' проєктів', insight: 'Немає звіту за тиждень ' + fmtD(f.week_start) + ' по ' + f.count + ' проєктах', impact: 'Немає даних для контролю стану проєктів', message: 'Колеги, до наступної наради здайте тижневий звіт за тиждень ' + fmtD(f.week_start) + ' по проєктах:\n' + ps.join('\n') };
+  if (s.ev_quote && s.primary !== 'pm_escalation' && s.primary !== 'sub_blocked' && s.ev_quote.quote) L.push('Слова ПМа: «' + s.ev_quote.quote + '» (звіт ' + fmtD(s.ev_quote.week_start) + ')');
+  if (s.primary !== 'client_unpaid' && s.unpaid) L.push('Не оплачено клієнтом: ' + sp(s.unpaid.unpaid) + ' грн (' + s.unpaid.pct_contract + '% ціни)');
+  return L;
 };
-const out = actions.map(function (a, i) {
-  if (GROUPK[a.kind]) return { a: a, it: renderGroup(a) };
-  const fa = itemsFmt[i] || { facts: {} };
-  const cand = llmItems.find(function (x) { return x && x.rank === a.rank; });
-  if (itemOk(cand, a, fa)) return { a: a, it: withComment({ headline: cand.headline, insight: cand.insight, impact: cand.impact, message: cand.message }, fa) };
+const impactLines = function (s) {
+  const L = [];
+  if (s.s3 && s.s3.plan !== undefined) {
+    L.push('Прибуток, план: ' + money(s.s3.plan) + ' грн');
+    L.push('Прибуток, прогноз: ' + money(s.s3.forecast) + ' грн');
+    L.push('Різниця: ' + sgn(s.s3.diff) + ' грн');
+  }
+  if (s.primary === 'burn' && s.p10 && Number(s.p10.owner_money_uah) > 0) L.push('За ваші гроші за цей період: ' + sp(s.p10.owner_money_uah) + ' грн');
+  if (s.act) L.push('Акт ' + s.act.stage + ': ' + sp(s.act.amount) + ' грн, прострочено ' + Math.abs(Number(s.act.days_to)) + ' дн. — ' + s.act.comment);
+  return L;
+};
+const fallbackMsg = function (s) {
+  const p = s.project_id; const f = s.facts_raw || {}; const pu = s.advice.purpose || '';
+  if (s.primary === 'rework') return 'По ' + p + ' стадію ' + f.stage + ' повернено: було ' + num1(f.ready_before) + '%, зараз ' + num1(f.ready_now) + '%, після повернення ' + num1(f.hours_after) + ' год на ' + sp(f.cost_uah) + ' грн. Підготуйте два варіанти: Додаткова угода із замовником або за гроші власника. Зателефонуйте мені до наступної наради.';
+  if (s.primary === 'burn') return 'По ' + p + ' між звітами ' + fmtD(f.prev_week) + ' і ' + fmtD(f.week_start) + ' команда витратила ' + num1(f.hours) + ' год, готовність зросла на ' + num1(f.d_ready_pp) + ' п.п. Звірте зауваження з ТЗ: що було в ТЗ, що ні, з пунктом. Підготуйте два варіанти і зателефонуйте мені до наступної наради. Я підтверджу або спростую.';
+  if (s.primary === 'blocker') return pu === 'blocker_customer' ? '— Проєкт ' + p + ' стоїть ' + f.days + ' дн., очікуємо ваше рішення.\n— Прошу назвати дату рішення.' : 'Проєкт ' + p + ' стоїть ' + f.days + ' дн. Підготуй два варіанти розблокування з цифрами і зателефонуй мені до наступної наради. Я підтверджу або спростую.';
+  if (s.primary === 'pm_escalation') return '— ПМ по ' + p + ' передав питання: ' + String(f.quote || '').slice(0, 120) + '\n— Що саме потрібно від мене, рішення і дата?';
+  if (s.primary === 'sub_blocked') return 'У звіті ПМа по ' + p + ' проблема з підрядником. З’ясуй причину і назви дату рішення. Відповідь до наступної наради.';
+  if (s.primary === 'client_unpaid') return 'По ' + p + ' не оплачено ' + sp(f.unpaid) + ' грн. З’ясуй причину і назви дату оплати. Відповідь до наступної наради.';
+  if (s.primary === 'etc_red') return 'По ' + p + ' ETC_прогноз перевищує ETC_факт. Підготуй причини і два варіанти, як повернути прогноз у межі, та зателефонуй мені до наступної наради.';
+  return 'По ' + p + ' прогноз прибутку нижче плану. Підготуй причини і два варіанти дій та зателефонуй мені до наступної наради. Я підтверджу або спростую.';
+};
+let fb = 0;
+const msgOf = function (s) {
+  const c = llmItems.find(function (x) { return x && x.rank === s.rank; });
+  if (c && typeof c.message === 'string' && c.message.trim() && c.message.length <= 380 && !/залишок/i.test(c.message)) {
+    const foreign = Object.keys(ids).some(function (id) { return id !== s.project_id && c.message.indexOf(id) >= 0; });
+    const al = allowedFrom(JSON.stringify(s.facts) + ' ' + insightLines(s).concat(impactLines(s)).join(' '));
+    if (!foreign && numbersOk(c.message, al)) return c.message;
+  }
   fb += 1;
-  return { a: a, it: withComment(fallback(a, fa), fa) };
+  return fallbackMsg(s);
+};
+const actionLabel = function (s) {
+  const a = s.advice || {}; const who = ROLE[a.to_role] || a.to_role || 'ПМ проєкту';
+  if (a.action_type === 'call') return '📞 <b>Дзвінок · тези:</b>';
+  if (a.action_type === 'propose') return '🎯 <b>Пропозиція · ' + esc(who) + ' готує варіанти й телефонує вам:</b>' + (a.proposal ? '\n(адресат запропоновано системою — підтвердіть або виправте)' : '');
+  return '🎯 <b>Доручення · ' + esc(who) + ':</b>';
+};
+const bullets = function (L) { return L.map(function (x) { return '• ' + esc(x); }).join('\n'); };
+const blocks = stories.map(function (s) {
+  const em = s.primary === 'blocker' ? '⛔' : '🔴';
+  const h = (HEAD[s.primary] || HEAD.rent_below)(s);
+  return em + ' <b>' + s.rank + '. ' + esc(s.project_id) + ': ' + esc(h) + '</b>\n<b>Insight</b>\n' + bullets(insightLines(s)) + '\n<b>Impact</b>\n' + bullets(impactLines(s)) + '\n' + actionLabel(s) + '\n<pre>' + esc(msgOf(s)) + '</pre>';
 });
-
-const emoji = function (a) {
-  if (a.kind === 'acts_group') return '💰';
-  if (a.kind === 'reports_group') return '❓';
-  if (a.kind === 'blocker') return '⛔';
-  if (a.kind === 'sub_blocked' || (a.advice && (a.advice.purpose === 'act_overdue' || a.advice.purpose === 'blocker_money' || a.advice.purpose === 'client_unpaid'))) return '💰';
-  if (a.kind === 'rework') return '🔴';
-  if (a.kind === 'etc_red' || a.kind === 'rent_below' || a.kind === 'no_forecast' || (a.advice && a.advice.purpose === 'forecast_missing')) return '🔴';
-  if (a.kind === 'no_report') return '❓';
-  return '▫️';
-};
-const DAT = { 'Фіндиректор': 'Фіндиректору', 'ПМ проєкту': 'ПМу проєкту', 'Власник': 'Власнику', 'Відповідальний з наради': 'Відповідальному з наради' };
-const actionLine = function (a) {
-  const adv = a.advice || {}; const t = adv.action_type; const who = DAT[adv.to_role] || adv.to_role || '';
-  if (GROUPK[a.kind]) return '📨 <b>Action:</b> надішліть усім ПМам проєктів (натисніть на текст, щоб скопіювати):';
-  if (t === 'call') return '📞 <b>Action:</b> зателефонуйте. Тези (натисніть, щоб скопіювати):';
-  if (t === 'propose') return '🧭 <b>Action:</b> надішліть ' + esc(who) + ' — він пропонує варіанти й телефонує вам, ви підтверджуєте або спростовуєте:' + (adv.proposal ? '\nАдресат — пропозиція: підтвердіть або виправте (п. 32).' : '');
-  return '📨 <b>Action:</b> надішліть ' + esc(who) + ' (натисніть на текст, щоб скопіювати):';
-};
+const groups = Array.isArray(src.groups) ? src.groups : [];
+let rank = stories.length;
+groups.forEach(function (a) {
+  const f = a.facts || {}; const its = Array.isArray(f.items) ? f.items : [];
+  rank += 1;
+  if (a.kind === 'acts_group') {
+    const ls = its.map(function (x) { return '• ' + x.project_id + ' · ' + x.stage + ' · ' + sp(x.amount) + ' грн · ' + x.days_over + ' дн.'; });
+    blocks.push('🔴 <b>' + rank + '. ПМам: прострочені акти — ' + f.count + '</b>\n<b>Insight</b>\n• Прострочено актів за графіком: ' + f.count + '\n• Сума: ' + sp(f.total_amount) + ' грн\n<b>Impact</b>\n• ' + esc(f.comment) + '\n🎯 <b>Доручення · усім ПМам:</b>\n<pre>' + esc('Колеги, до наступної наради по кожному акту: акт подано замовнику — так чи ні; якщо ні — чого бракує і хто відповідає.\n' + ls.join('\n')) + '</pre>');
+  } else {
+    const ps = its.map(function (x) { return '• ' + x.project_id; });
+    blocks.push('❓ <b>' + rank + '. ПМам: здати тижневий звіт — ' + f.count + ' проєктів</b>\n<b>Insight</b>\n• Немає звіту за тиждень ' + fmtD(f.week_start) + '\n<b>Impact</b>\n• Немає свіжих даних для контролю стану проєктів\n🎯 <b>Доручення · усім ПМам:</b>\n<pre>' + esc('Колеги, до наступної наради здайте тижневий звіт за тиждень ' + fmtD(f.week_start) + ' по проєктах:\n' + ps.join('\n')) + '</pre>');
+  }
+});
+const waiting = Array.isArray(src.waiting) ? src.waiting : [];
+const other = Array.isArray(src.other) ? src.other : [];
+const tail = [];
+if (waiting.length) tail.push('<b>Чекає вашого рішення</b>\n' + waiting.map(function (w) { return '• ' + esc(w.project_id) + ': ПМ питає «' + esc(w.quote) + '» (звіт ' + fmtD(w.week_start) + ')'; }).join('\n'));
+if (other.length) tail.push('<b>Не потребує вашої участі</b>\n' + other.map(function (w) { return '• ' + esc(w.project_id) + ': «' + esc(w.quote) + '» — ' + esc(ROLE[w.to_role] || w.to_role) + ' (звіт ' + fmtD(w.week_start) + ')'; }).join('\n'));
 const asOf = brief.data_updated_at ? fmtD(String(brief.data_updated_at).slice(0, 10)) : fmtD(brief.as_of);
-const llmErr = ($json && $json.error) ? String($json.error.description || $json.error.message || '').slice(0, 140) : '';
-const llmNote = !parsed ? '\n\n⚠️ <b>Тексти за шаблонами:</b> модель недоступна' + (llmErr ? ' (' + esc(llmErr) + ')' : '') : (fb > 0 ? '\n\n⚠️ <b>Тексти за шаблонами:</b> ' + fb + ' з ' + actions.length + ' дій (відповідь моделі не пройшла перевірку)' : '');
-const head = 'Станом на ' + asOf + '\n\n📋 <b>Ранковий брифінг · ' + fmtD(brief.as_of) + '</b>' + llmNote + '\n\n<b>План дій на день</b>';
-const blocks = out.map(function (o, i) {
-  return '\n\n' + emoji(o.a) + ' <b>' + (i + 1) + '. ' + esc(o.it.headline) + '</b>\n• Insight: ' + esc(o.it.insight) + '\n• Impact: ' + esc(o.it.impact) + '\n' + actionLine(o.a) + '\n<pre>' + esc(o.it.message) + '</pre>';
-});
+const head = '📋 <b>Ранковий брифінг · ' + fmtD(brief.as_of) + '</b>\nДані оновлено: ' + asOf + '\n\n<b>План дій на день</b>';
+const all = blocks.concat(tail);
 const more = [];
 let cur = '';
-blocks.forEach(function (b) {
-  const piece = b.replace(/^\n+/, '');
-  if (cur && (cur.length + 2 + piece.length) > 3700) { more.push(cur); cur = piece; } else { cur = cur ? cur + '\n\n' + piece : piece; }
+all.forEach(function (b) {
+  if (cur && (cur.length + 2 + b.length) > 3700) { more.push(cur); cur = b; } else { cur = cur ? cur + '\n\n' + b : b; }
 });
 if (cur) more.push(cur);
-const text = out.length ? head : head + '\n\n• Критичних дій на сьогодні немає';
-return { json: { chat_id: src.chat_id, company_id: src.company_id, force: src.force, text: text, more: more, llm_ok: !!parsed, llm_error: llmErr, fallback_items: fb, actions_count: actions.length } };
+const llmErr = ($json && $json.error) ? String($json.error.description || $json.error.message || '').slice(0, 140) : '';
+const text = all.length ? head : head + '\n\n• Критичних дій на сьогодні немає';
+return { json: { chat_id: src.chat_id, company_id: src.company_id, force: src.force, text: text, more: more, llm_ok: !!parsed, llm_error: llmErr, fallback_items: fb, actions_count: blocks.length } };
