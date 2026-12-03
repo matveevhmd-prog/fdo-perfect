@@ -3,6 +3,7 @@
 -- ЩО РОБИТЬ (усе з позначкою demo_wd13): 1) нова версія плану актів (payment_schedule); 2) акти й оплати (money_log); 3) години (time_log, 35 виконавців);
 -- 4) тижневі звіти ПМа (wr_weekly_snapshots, session_id 'demo_wd13_<проєкт>_<дата>'). Усі числа ЗВ'ЯЗАНІ формулами, не підставлені:
 --    години = приріст готовності x планові години стадії x коефіцієнт; ETC = залишок готовності x планові години x коефіцієнт; оплата = акти після - надходження до.
+-- id у money_log і time_log — identity GENERATED ALWAYS (виявлено першою спробою репетиції 03.12.2026, відкат чистий): id не вказується.
 -- Тригери archi_recalc_* перераховують project_metrics. Не застосовувати до пакета A. Відкат: sql/2026-12-03_wd13_b_scenarios_rollback.sql
 DO $$
 BEGIN
@@ -18,20 +19,19 @@ END $$;
 -- 1) Нова версія плану актів (п. 41: зміна плану — «нова версія»; дедлайни й акти зсунуті в майбутнє; статус оплачених актів)
 UPDATE public.payment_schedule ps
    SET "дата_план" = v.new_d
-  FROM (VALUES ('DEMO-02','Р',date '2026-12-11',date '2027-01-15'),('DEMO-03','П',date '2026-10-16',date '2026-12-15'),('DEMO-03','Р',date '2026-11-27',date '2027-02-26'),('DEMO-06','П',date '2026-10-09',date '2026-12-18'),('DEMO-06','Р',date '2026-11-20',date '2027-01-29'),('DEMO-07','П',date '2026-11-06',date '2026-12-18'),('DEMO-07','Р',date '2026-12-25',date '2027-02-12'),('DEMO-09','П',date '2026-11-20',date '2026-12-18'),('DEMO-09','Р',date '2026-12-25',date '2027-02-12'),('DEMO-10','Р',date '2026-12-18',date '2027-01-29')) AS v(project_id, st, old_d, new_d)
- WHERE ps.company_id = '00000000-0000-4000-8000-000000000001' AND ps.project_id = v.project_id AND ps."стадія" = v.st AND ps."подія" = 'акт' AND ps."дата_план" = v.old_d;
+  FROM (VALUES ('DEMO-02','Р','акт',date '2026-12-11',date '2027-01-15'),('DEMO-03','П','акт',date '2026-10-16',date '2026-12-15'),('DEMO-03','Р','акт',date '2026-11-27',date '2027-02-26'),('DEMO-06','П','акт',date '2026-10-09',date '2026-12-18'),('DEMO-06','Р','акт',date '2026-11-20',date '2027-01-29'),('DEMO-07','П','акт',date '2026-11-06',date '2026-12-18'),('DEMO-07','Р','акт',date '2026-12-25',date '2027-02-12'),('DEMO-09','П','акт',date '2026-11-20',date '2026-12-18'),('DEMO-09','Р','акт',date '2026-12-25',date '2027-02-12'),('DEMO-10','Р','акт',date '2026-12-18',date '2027-01-29'),('DEMO-01','Р','документація',date '2026-12-04',date '2026-12-18'),('DEMO-02','Р','документація',date '2026-11-27',date '2027-01-15'),('DEMO-10','Р','документація',date '2026-12-04',date '2027-01-29')) AS v(project_id, st, ev, old_d, new_d)
+ WHERE ps.company_id = '00000000-0000-4000-8000-000000000001' AND ps.project_id = v.project_id AND ps."стадія" = v.st AND ps."подія" = v.ev AND ps."дата_план" = v.old_d;
 UPDATE public.payment_schedule ps SET "статус_план" = 'оплачено'
   FROM (VALUES ('DEMO-01','П',date '2026-11-06',date '2026-11-20'),('DEMO-02','П',date '2026-10-30',date '2026-11-13'),('DEMO-04','Р',date '2026-11-05',date '2026-11-25'),('DEMO-10','П',date '2026-10-30',date '2026-11-12')) AS v(project_id, st, d_sign, d_pay)
  WHERE ps.company_id = '00000000-0000-4000-8000-000000000001' AND ps.project_id = v.project_id AND ps."стадія" = v.st AND ps."подія" = 'акт';
 
 -- 2) Акти (без ПДВ = сума_план / 1,2, як у наявних актах) і оплати (до рівня підписаних актів, без переплати)
-INSERT INTO public.money_log (id, project_id, "дата", "стадія", "контрагент", "сума", "тип", "статус", source, raw_payload, company_id)
-SELECT (SELECT COALESCE(max(id),0) FROM public.money_log) + row_number() OVER (ORDER BY v.project_id, v.st),
-       v.project_id, v.d_sign, v.st, 'Замовник', round(ps."сума_план"/1.2), 'акт_підписаний', 'confirmed', 'demo_wd13', NULL, '00000000-0000-4000-8000-000000000001'
+INSERT INTO public.money_log (project_id, "дата", "стадія", "контрагент", "сума", "тип", "статус", source, raw_payload, company_id)
+SELECT v.project_id, v.d_sign, v.st, 'Замовник', round(ps."сума_план"/1.2), 'акт_підписаний', 'confirmed', 'demo_wd13', NULL, '00000000-0000-4000-8000-000000000001'
   FROM (VALUES ('DEMO-01','П',date '2026-11-06',date '2026-11-20'),('DEMO-02','П',date '2026-10-30',date '2026-11-13'),('DEMO-04','Р',date '2026-11-05',date '2026-11-25'),('DEMO-10','П',date '2026-10-30',date '2026-11-12')) AS v(project_id, st, d_sign, d_pay)
   JOIN public.payment_schedule ps ON ps.company_id='00000000-0000-4000-8000-000000000001' AND ps.project_id=v.project_id AND ps."стадія"=v.st AND ps."подія"='акт';
-INSERT INTO public.money_log (id, project_id, "дата", "стадія", "контрагент", "сума", "тип", "статус", source, raw_payload, company_id)
-SELECT (SELECT COALESCE(max(id),0) FROM public.money_log) + row_number() OVER (ORDER BY x.project_id), x.project_id, x.d_pay, NULL, 'Замовник', x.gap, 'надходження_від_замовника', 'confirmed', 'demo_wd13', NULL, '00000000-0000-4000-8000-000000000001'
+INSERT INTO public.money_log (project_id, "дата", "стадія", "контрагент", "сума", "тип", "статус", source, raw_payload, company_id)
+SELECT x.project_id, x.d_pay, NULL, 'Замовник', x.gap, 'надходження_від_замовника', 'confirmed', 'demo_wd13', NULL, '00000000-0000-4000-8000-000000000001'
   FROM (SELECT v.project_id, max(v.d_pay) AS d_pay,
                (SELECT COALESCE(sum("сума"),0) FROM public.money_log m WHERE m.company_id='00000000-0000-4000-8000-000000000001' AND m.project_id=v.project_id AND m."статус"='confirmed' AND m."тип"='акт_підписаний')
              - (SELECT COALESCE(sum("сума"),0) FROM public.money_log m WHERE m.company_id='00000000-0000-4000-8000-000000000001' AND m.project_id=v.project_id AND m."статус"='confirmed' AND m."тип"='надходження_від_замовника') AS gap
@@ -39,9 +39,9 @@ SELECT (SELECT COALESCE(max(id),0) FROM public.money_log) + row_number() OVER (O
  WHERE x.gap > 0;
 
 -- 3) Години: приріст готовності x планові години x коефіцієнт (виконавці — ролі + performer_code), два записи на тиждень
-INSERT INTO public.time_log (id, project_id, "дата", "стадія", "виконавець", "завдання_розділ", "години", "статус", source, raw_payload, company_id, performer_code)
+INSERT INTO public.time_log (project_id, "дата", "стадія", "виконавець", "завдання_розділ", "години", "статус", source, raw_payload, company_id, performer_code)
 WITH inp(project_id, rp, rr, rep, mh, me, ex, no_r, pa, pd, dl, blk, pl, pr, hp, pc, items, fix) AS (VALUES
-  ('DEMO-01',ARRAY[100,100,100,100,100]::int[],ARRAY[63,65,68,70,80]::int[],100,ARRAY[0.8,0.8,0.8,0.8,0.8]::numeric[],0.8,ARRAY[0,0,0,0,0]::numeric[],0,9,8,'{"Р":"2026-12-18"}'::jsonb,'{"types":[]}'::jsonb,'1) Закрити розділ ОВіК після виходу субпідрядника; 2) Продовжити стадію Р','Невелика затримка погодження з замовником, на терміни не впливає. Субпідрядник по ОВіК не починає роботу, чекає аванс.','Потрібен аванс субпідряднику по ОВіК','Стадія П закрита, акт підписано, стадія Р іде за планом.','[{"status":"done","item_number":1},{"status":"done","item_number":2}]',NULL::jsonb),
+  ('DEMO-01',ARRAY[100,100,100,100,100]::int[],ARRAY[63,65,68,70,80]::int[],100,ARRAY[0.8,0.8,0.8,0.8,0.8]::numeric[],0.8,ARRAY[0,0,0,0,0]::numeric[],0,9,8,'{"Р":"2026-12-18"}'::jsonb,'{"types":[]}'::jsonb,'1) Закрити розділ ОВіК після виходу субпідрядника; 2) Продовжити стадію Р','Невелика затримка погодження з замовником, на терміни не впливає. Субпідрядник по ОВіК не починає роботу, чекає аванс.','не потрібно','Стадія П закрита, акт підписано, стадія Р іде за планом.','[{"status":"done","item_number":1},{"status":"done","item_number":2}]',NULL::jsonb),
   ('DEMO-02',ARRAY[92,100,100,100,100]::int[],ARRAY[20,18,24,30,40]::int[],100,ARRAY[0.8,0.8,0.8,0.8,0.8]::numeric[],0.8,ARRAY[0,0,0,0,0]::numeric[],0,6,6,'{"Р":"2027-01-15"}'::jsonb,'{"types":[]}'::jsonb,'1) Узгодити склад аркушів Р із замовником; 2) Продовжити стадію Р','Проблем немає.','не потрібно','Стадія П закрита, акт підписано, працюємо по Р.','[{"status":"done","item_number":1},{"status":"done","item_number":2}]',NULL::jsonb),
   ('DEMO-03',ARRAY[69,71,72,74,75]::int[],ARRAY[17,18,20,22,24]::int[],100,ARRAY[1.9,1.9,1.9,1.9,1.9]::numeric[],1.6,ARRAY[0,0,0,0,0]::numeric[],0,3,3,'{"П":"2026-12-15","Р":"2027-02-26"}'::jsonb,'{"types":[]}'::jsonb,'1) Погодити із замовником нове планування; 2) Скласти перелік змін для додаткової угоди','Замовник повторно змінив планування, годин більше, ніж у Кошторисі.','Обговорити із замовником додаткову угоду на зміну планування','Годин іде більше плану, зміна ТЗ зафіксована.','[{"status":"done","item_number":1},{"status":"not_done","item_number":2}]',NULL::jsonb),
   ('DEMO-04',ARRAY[100,100,100,100,100]::int[],ARRAY[100,100,100,100,100]::int[],100,ARRAY[1.0,1.0,1.0,1.0,1.0]::numeric[],0.0,ARRAY[0,0,0,0,0]::numeric[],0,9,10,'{}'::jsonb,'{"types":[]}'::jsonb,'Чекаємо оплати по актах','Проблем немає.','не потрібно','Проєкт завершено: усі стадії здано.','[{"status":"done","item_number":1},{"status":"done","item_number":2}]',NULL::jsonb),
@@ -79,8 +79,7 @@ WITH inp(project_id, rp, rr, rep, mh, me, ex, no_r, pa, pd, dl, blk, pl, pr, hp,
            round(s.h*m.share)/2.0 AS hrs
       FROM stage_h s CROSS JOIN mix m CROSS JOIN (VALUES (1),(2)) d(k)
      WHERE s.h > 0)
-SELECT (SELECT COALESCE(max(id),0) FROM public.time_log) + row_number() OVER (ORDER BY l.project_id, l.dt, l.st, l.role),
-       l.project_id, l.dt, l.st, l.role,
+SELECT l.project_id, l.dt, l.st, l.role,
        CASE WHEN l.st = 'Р' AND l.role = 'Головний конструктор' THEN 'ПОБ - Проект організації будівництва'
             WHEN l.role = 'Головний конструктор' THEN 'КР (Конструктивні рішення)'
             ELSE 'АР (Архітектурні рішення)' END,
@@ -91,7 +90,7 @@ SELECT (SELECT COALESCE(max(id),0) FROM public.time_log) + row_number() OVER (OR
 INSERT INTO public.wr_weekly_snapshots (company_id, project_id, week_start, session_id, "готовність_pct", "залишок_прогноз_год", "ймовірність_акту", "ймовірність_документації",
        plans_next_week, problems, help_needed, pm_comment, item_statuses, "залишок_прогноз_по_стадіях", "дедлайн_прогноз_по_стадіях", "блокер")
 WITH inp(project_id, rp, rr, rep, mh, me, ex, no_r, pa, pd, dl, blk, pl, pr, hp, pc, items, fix) AS (VALUES
-  ('DEMO-01',ARRAY[100,100,100,100,100]::int[],ARRAY[63,65,68,70,80]::int[],100,ARRAY[0.8,0.8,0.8,0.8,0.8]::numeric[],0.8,ARRAY[0,0,0,0,0]::numeric[],0,9,8,'{"Р":"2026-12-18"}'::jsonb,'{"types":[]}'::jsonb,'1) Закрити розділ ОВіК після виходу субпідрядника; 2) Продовжити стадію Р','Невелика затримка погодження з замовником, на терміни не впливає. Субпідрядник по ОВіК не починає роботу, чекає аванс.','Потрібен аванс субпідряднику по ОВіК','Стадія П закрита, акт підписано, стадія Р іде за планом.','[{"status":"done","item_number":1},{"status":"done","item_number":2}]',NULL::jsonb),
+  ('DEMO-01',ARRAY[100,100,100,100,100]::int[],ARRAY[63,65,68,70,80]::int[],100,ARRAY[0.8,0.8,0.8,0.8,0.8]::numeric[],0.8,ARRAY[0,0,0,0,0]::numeric[],0,9,8,'{"Р":"2026-12-18"}'::jsonb,'{"types":[]}'::jsonb,'1) Закрити розділ ОВіК після виходу субпідрядника; 2) Продовжити стадію Р','Невелика затримка погодження з замовником, на терміни не впливає. Субпідрядник по ОВіК не починає роботу, чекає аванс.','не потрібно','Стадія П закрита, акт підписано, стадія Р іде за планом.','[{"status":"done","item_number":1},{"status":"done","item_number":2}]',NULL::jsonb),
   ('DEMO-02',ARRAY[92,100,100,100,100]::int[],ARRAY[20,18,24,30,40]::int[],100,ARRAY[0.8,0.8,0.8,0.8,0.8]::numeric[],0.8,ARRAY[0,0,0,0,0]::numeric[],0,6,6,'{"Р":"2027-01-15"}'::jsonb,'{"types":[]}'::jsonb,'1) Узгодити склад аркушів Р із замовником; 2) Продовжити стадію Р','Проблем немає.','не потрібно','Стадія П закрита, акт підписано, працюємо по Р.','[{"status":"done","item_number":1},{"status":"done","item_number":2}]',NULL::jsonb),
   ('DEMO-03',ARRAY[69,71,72,74,75]::int[],ARRAY[17,18,20,22,24]::int[],100,ARRAY[1.9,1.9,1.9,1.9,1.9]::numeric[],1.6,ARRAY[0,0,0,0,0]::numeric[],0,3,3,'{"П":"2026-12-15","Р":"2027-02-26"}'::jsonb,'{"types":[]}'::jsonb,'1) Погодити із замовником нове планування; 2) Скласти перелік змін для додаткової угоди','Замовник повторно змінив планування, годин більше, ніж у Кошторисі.','Обговорити із замовником додаткову угоду на зміну планування','Годин іде більше плану, зміна ТЗ зафіксована.','[{"status":"done","item_number":1},{"status":"not_done","item_number":2}]',NULL::jsonb),
   ('DEMO-04',ARRAY[100,100,100,100,100]::int[],ARRAY[100,100,100,100,100]::int[],100,ARRAY[1.0,1.0,1.0,1.0,1.0]::numeric[],0.0,ARRAY[0,0,0,0,0]::numeric[],0,9,10,'{}'::jsonb,'{"types":[]}'::jsonb,'Чекаємо оплати по актах','Проблем немає.','не потрібно','Проєкт завершено: усі стадії здано.','[{"status":"done","item_number":1},{"status":"done","item_number":2}]',NULL::jsonb),

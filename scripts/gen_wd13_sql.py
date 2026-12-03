@@ -23,7 +23,7 @@ INPUT_ROWS = [
      '{"Р":"2026-12-18"}', '{"types":[]}',
      "1) Закрити розділ ОВіК після виходу субпідрядника; 2) Продовжити стадію Р",
      "Невелика затримка погодження з замовником, на терміни не впливає. Субпідрядник по ОВіК не починає роботу, чекає аванс.",
-     "Потрібен аванс субпідряднику по ОВіК",
+     "не потрібно",
      "Стадія П закрита, акт підписано, стадія Р іде за планом.", DONE),
     ("DEMO-02", [92, 100, 100, 100, 100], [20, 18, 24, 30, 40], 100, [0.8]*5, 0.8, [0]*5, 0, 6, 6,
      '{"Р":"2027-01-15"}', '{"types":[]}',
@@ -74,17 +74,21 @@ INPUT_ROWS = [
 FIX = {"DEMO-05": '{"МБР":0,"ЕП":80,"П":390,"Р":570}'}
 
 # нова версія плану: (проєкт, стадія, стара дата, нова дата, новий статус)
-SCHEDULE_SHIFT = [
-    ("DEMO-02", "Р", "2026-12-11", "2027-01-15", None),
-    ("DEMO-03", "П", "2026-10-16", "2026-12-15", None),
-    ("DEMO-03", "Р", "2026-11-27", "2027-02-26", None),
-    ("DEMO-06", "П", "2026-10-09", "2026-12-18", None),
-    ("DEMO-06", "Р", "2026-11-20", "2027-01-29", None),
-    ("DEMO-07", "П", "2026-11-06", "2026-12-18", None),
-    ("DEMO-07", "Р", "2026-12-25", "2027-02-12", None),
-    ("DEMO-09", "П", "2026-11-20", "2026-12-18", None),
-    ("DEMO-09", "Р", "2026-12-25", "2027-02-12", None),
-    ("DEMO-10", "Р", "2026-12-18", "2027-01-29", None),
+SCHEDULE_SHIFT = [   # (проєкт, стадія, подія, стара дата, нова дата); «документація» — дата, з якою порівнюється дедлайн прогнозу ПМа (сигнал slips)
+    ("DEMO-02", "Р", "акт", "2026-12-11", "2027-01-15"),
+    ("DEMO-03", "П", "акт", "2026-10-16", "2026-12-15"),
+    ("DEMO-03", "Р", "акт", "2026-11-27", "2027-02-26"),
+    ("DEMO-06", "П", "акт", "2026-10-09", "2026-12-18"),
+    ("DEMO-06", "Р", "акт", "2026-11-20", "2027-01-29"),
+    ("DEMO-07", "П", "акт", "2026-11-06", "2026-12-18"),
+    ("DEMO-07", "Р", "акт", "2026-12-25", "2027-02-12"),
+    ("DEMO-09", "П", "акт", "2026-11-20", "2026-12-18"),
+    ("DEMO-09", "Р", "акт", "2026-12-25", "2027-02-12"),
+    ("DEMO-10", "Р", "акт", "2026-12-18", "2027-01-29"),
+    # першу репетицію (03.12.2026) виявила: без зсуву «документації» зелені 01, 02, 10 червоніють через slips (дедлайн прогнозу > плану)
+    ("DEMO-01", "Р", "документація", "2026-12-04", "2026-12-18"),
+    ("DEMO-02", "Р", "документація", "2026-11-27", "2027-01-15"),
+    ("DEMO-10", "Р", "документація", "2026-12-04", "2027-01-29"),
 ]
 # акти, підписані у вікні, і оплата: (проєкт, стадія, дата підпису, дата оплати); статус плану -> «оплачено»
 ACTS_SIGNED = [
@@ -191,13 +195,14 @@ ALTER TABLE public.time_log DROP COLUMN IF EXISTS performer_code;
 
 
 def file_b():
-    sched_vals = ",".join("(%s,%s,date %s,date %s)" % (q(p), q(s), q(o), q(n)) for p, s, o, n, _ in SCHEDULE_SHIFT)
+    sched_vals = ",".join("(%s,%s,%s,date %s,date %s)" % (q(p), q(s), q(e), q(o), q(n)) for p, s, e, o, n in SCHEDULE_SHIFT)
     act_vals = ",".join("(%s,%s,date %s,date %s)" % (q(p), q(s), q(d1), q(d2)) for p, s, d1, d2 in ACTS_SIGNED)
     b = """-- WD.13 · пакет B (НЕ ЗАСТОСОВАНО — лише після «так» власника): оновлення демо-даних 10 проєктів DEMO до 03.12.2026.
 -- Джерело сценаріїв — docs/WD13_DEMO_DATA_REFRESH_DESIGN.md і рішення власника 03.12.2026 (5 зелених: 01, 02, 04, 08, 10; 5 червоних: 03, 05, 06, 07, 09).
 -- ЩО РОБИТЬ (усе з позначкою demo_wd13): 1) нова версія плану актів (payment_schedule); 2) акти й оплати (money_log); 3) години (time_log, 35 виконавців);
 -- 4) тижневі звіти ПМа (wr_weekly_snapshots, session_id 'demo_wd13_<проєкт>_<дата>'). Усі числа ЗВ'ЯЗАНІ формулами, не підставлені:
 --    години = приріст готовності x планові години стадії x коефіцієнт; ETC = залишок готовності x планові години x коефіцієнт; оплата = акти після - надходження до.
+-- id у money_log і time_log — identity GENERATED ALWAYS (виявлено першою спробою репетиції 03.12.2026, відкат чистий): id не вказується.
 -- Тригери archi_recalc_* перераховують project_metrics. Не застосовувати до пакета A. Відкат: sql/2026-12-03_wd13_b_scenarios_rollback.sql
 DO $$
 BEGIN
@@ -213,20 +218,19 @@ END $$;
 -- 1) Нова версія плану актів (п. 41: зміна плану — «нова версія»; дедлайни й акти зсунуті в майбутнє; статус оплачених актів)
 UPDATE public.payment_schedule ps
    SET "дата_план" = v.new_d
-  FROM (VALUES %(sched)s) AS v(project_id, st, old_d, new_d)
- WHERE ps.company_id = '%(co)s' AND ps.project_id = v.project_id AND ps."стадія" = v.st AND ps."подія" = 'акт' AND ps."дата_план" = v.old_d;
+  FROM (VALUES %(sched)s) AS v(project_id, st, ev, old_d, new_d)
+ WHERE ps.company_id = '%(co)s' AND ps.project_id = v.project_id AND ps."стадія" = v.st AND ps."подія" = v.ev AND ps."дата_план" = v.old_d;
 UPDATE public.payment_schedule ps SET "статус_план" = 'оплачено'
   FROM (VALUES %(acts)s) AS v(project_id, st, d_sign, d_pay)
  WHERE ps.company_id = '%(co)s' AND ps.project_id = v.project_id AND ps."стадія" = v.st AND ps."подія" = 'акт';
 
 -- 2) Акти (без ПДВ = сума_план / 1,2, як у наявних актах) і оплати (до рівня підписаних актів, без переплати)
-INSERT INTO public.money_log (id, project_id, "дата", "стадія", "контрагент", "сума", "тип", "статус", source, raw_payload, company_id)
-SELECT (SELECT COALESCE(max(id),0) FROM public.money_log) + row_number() OVER (ORDER BY v.project_id, v.st),
-       v.project_id, v.d_sign, v.st, 'Замовник', round(ps."сума_план"/1.2), 'акт_підписаний', 'confirmed', 'demo_wd13', NULL, '%(co)s'
+INSERT INTO public.money_log (project_id, "дата", "стадія", "контрагент", "сума", "тип", "статус", source, raw_payload, company_id)
+SELECT v.project_id, v.d_sign, v.st, 'Замовник', round(ps."сума_план"/1.2), 'акт_підписаний', 'confirmed', 'demo_wd13', NULL, '%(co)s'
   FROM (VALUES %(acts)s) AS v(project_id, st, d_sign, d_pay)
   JOIN public.payment_schedule ps ON ps.company_id='%(co)s' AND ps.project_id=v.project_id AND ps."стадія"=v.st AND ps."подія"='акт';
-INSERT INTO public.money_log (id, project_id, "дата", "стадія", "контрагент", "сума", "тип", "статус", source, raw_payload, company_id)
-SELECT (SELECT COALESCE(max(id),0) FROM public.money_log) + row_number() OVER (ORDER BY x.project_id), x.project_id, x.d_pay, NULL, 'Замовник', x.gap, 'надходження_від_замовника', 'confirmed', 'demo_wd13', NULL, '%(co)s'
+INSERT INTO public.money_log (project_id, "дата", "стадія", "контрагент", "сума", "тип", "статус", source, raw_payload, company_id)
+SELECT x.project_id, x.d_pay, NULL, 'Замовник', x.gap, 'надходження_від_замовника', 'confirmed', 'demo_wd13', NULL, '%(co)s'
   FROM (SELECT v.project_id, max(v.d_pay) AS d_pay,
                (SELECT COALESCE(sum("сума"),0) FROM public.money_log m WHERE m.company_id='%(co)s' AND m.project_id=v.project_id AND m."статус"='confirmed' AND m."тип"='акт_підписаний')
              - (SELECT COALESCE(sum("сума"),0) FROM public.money_log m WHERE m.company_id='%(co)s' AND m.project_id=v.project_id AND m."статус"='confirmed' AND m."тип"='надходження_від_замовника') AS gap
@@ -234,10 +238,9 @@ SELECT (SELECT COALESCE(max(id),0) FROM public.money_log) + row_number() OVER (O
  WHERE x.gap > 0;
 
 -- 3) Години: приріст готовності x планові години x коефіцієнт (виконавці — ролі + performer_code), два записи на тиждень
-INSERT INTO public.time_log (id, project_id, "дата", "стадія", "виконавець", "завдання_розділ", "години", "статус", source, raw_payload, company_id, performer_code)
+INSERT INTO public.time_log (project_id, "дата", "стадія", "виконавець", "завдання_розділ", "години", "статус", source, raw_payload, company_id, performer_code)
 WITH %(core)s
-SELECT (SELECT COALESCE(max(id),0) FROM public.time_log) + row_number() OVER (ORDER BY l.project_id, l.dt, l.st, l.role),
-       l.project_id, l.dt, l.st, l.role,
+SELECT l.project_id, l.dt, l.st, l.role,
        CASE WHEN l.st = 'Р' AND l.role = 'Головний конструктор' THEN 'ПОБ - Проект організації будівництва'
             WHEN l.role = 'Головний конструктор' THEN 'КР (Конструктивні рішення)'
             ELSE 'АР (Архітектурні рішення)' END,
@@ -272,14 +275,14 @@ SELECT '%(co)s', w.project_id, w.week_start, 'demo_wd13_' || w.project_id || '_'
 """ % dict(co=COMPANY, sched=sched_vals, acts=act_vals, core=core_ctes(True).strip(),
            core2=core_ctes(True).strip(), pcnew=snake('l.rn', 'l.cnt'))
     # у INSERT №4 потрібні тільки inp, wk, base, pl (решта CTE не використовується, але лишається однаковою — для узгодженості)
-    rb_sched = ",".join("(%s,%s,date %s,date %s)" % (q(p), q(s), q(o), q(n)) for p, s, o, n, _ in SCHEDULE_SHIFT)
+    rb_sched = ",".join("(%s,%s,%s,date %s,date %s)" % (q(p), q(s), q(e), q(o), q(n)) for p, s, e, o, n in SCHEDULE_SHIFT)
     rb = """-- WD.13 · відкат пакета B: видаляє лише рядки demo_wd13 і повертає старі дати/статуси плану актів.
 DELETE FROM public.wr_weekly_snapshots WHERE company_id='%(co)s' AND session_id LIKE 'demo_wd13_%%';
 DELETE FROM public.time_log  WHERE company_id='%(co)s' AND source='demo_wd13';
 DELETE FROM public.money_log WHERE company_id='%(co)s' AND source='demo_wd13';
 UPDATE public.payment_schedule ps SET "дата_план" = v.old_d
-  FROM (VALUES %(sched)s) AS v(project_id, st, old_d, new_d)
- WHERE ps.company_id='%(co)s' AND ps.project_id=v.project_id AND ps."стадія"=v.st AND ps."подія"='акт' AND ps."дата_план"=v.new_d;
+  FROM (VALUES %(sched)s) AS v(project_id, st, ev, old_d, new_d)
+ WHERE ps.company_id='%(co)s' AND ps.project_id=v.project_id AND ps."стадія"=v.st AND ps."подія"=v.ev AND ps."дата_план"=v.new_d;
 UPDATE public.payment_schedule ps SET "статус_план" = 'заплановано'
   FROM (VALUES %(acts)s) AS v(project_id, st, d_sign, d_pay)
  WHERE ps.company_id='%(co)s' AND ps.project_id=v.project_id AND ps."стадія"=v.st AND ps."подія"='акт';
@@ -333,7 +336,7 @@ BEGIN
     'workload_forecast_hours', (SELECT sum(etc_forecast_total_hours) FROM public.project_metrics WHERE company_id='%(co)s'),
     'plan_year_hours', (SELECT value FROM public.company_thresholds WHERE company_id='%(co)s' AND key='plan_year_hours'),
     'status_by_project', (SELECT jsonb_object_agg(e->>'project_id', e->>'status') FROM jsonb_array_elements(public.archi_project_signals('%(co)s'::uuid, date '2026-12-03')) e),
-    'signals_by_project', (SELECT jsonb_object_agg(e->>'project_id', e->'signals') FROM jsonb_array_elements(public.archi_project_signals('%(co)s'::uuid, date '2026-12-03')) e),
+    'signals_by_project', (SELECT jsonb_object_agg(e->>'project_id', (SELECT coalesce(jsonb_agg(s->>'code'), '[]'::jsonb) FROM jsonb_array_elements(e->'signals') s)) FROM jsonb_array_elements(public.archi_project_signals('%(co)s'::uuid, date '2026-12-03')) e),
     'metrics', (SELECT jsonb_agg(jsonb_build_object('p', project_id, 'ac', actual_hours, 'etc', etc_forecast_total_hours, 'acts', acts_amount, 'received', money_received, 'rent_f', profitability_forecast_pct, 'rent_p', profitability_plan_pct) ORDER BY project_id) FROM public.project_metrics WHERE company_id='%(co)s')
   ) INTO r;
   RAISE EXCEPTION 'WD13_REHEARSAL_OK_ROLLED_BACK %%', r::text;
