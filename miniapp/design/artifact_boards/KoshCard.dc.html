@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Кошторис DEMO-06</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--blue); text-decoration:none}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="{{vars}} position:relative; width:390px; height:1560px; box-sizing:border-box; background:var(--band); color:var(--ink); font-family:'Inter',system-ui,sans-serif; font-weight:400; overflow:hidden">
+
+<div style="background:var(--band); padding:16px 20px 14px 20px; display:flex; align-items:center; gap:14px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="Назад" role="img"><path d="M15 6l-6 6 6 6"></path></svg>
+<div style="display:flex; flex-direction:column; gap:1px">
+<div style="font-size:13px; color:var(--mut)">Станом на 25.11.2026</div>
+<div style="font-size:22px; font-weight:500; letter-spacing:-0.01em">Кошторис DEMO-06</div>
+</div>
+</div>
+
+<sc-if value="{{isOwner}}" hint-placeholder-val="{{ true }}">
+<div style="background:var(--bg); padding:22px 20px 22px 20px; display:flex; flex-direction:column; gap:18px">
+<div style="display:flex; justify-content:space-between; align-items:flex-end">
+<div style="display:flex; flex-direction:column; gap:2px">
+<div style="font-size:15px; color:var(--mut)">Контракт без ПДВ</div>
+<div style="font-size:38px; font-weight:300; letter-spacing:-0.02em; line-height:1.15; white-space:nowrap">288 000 <span style="font-size:19px; color:var(--mut)">грн</span></div>
+</div>
+<div style="display:flex; flex-direction:column; gap:2px; align-items:flex-end">
+<div style="font-size:15px; color:var(--mut)">Рентабельність від контракту</div>
+<div style="font-size:30px; font-weight:300; color:var(--grn); letter-spacing:-0.02em; line-height:1.15">20,0%</div>
+</div>
+</div>
+<div style="display:flex; height:6px; border-radius:3px; overflow:hidden; gap:2px">
+<div style="width:68.9%; background:var(--ink)"></div>
+<div style="width:11.1%; background:var(--mut)"></div>
+<div style="width:20%; background:var(--grn)"></div>
+</div>
+<div style="display:flex; flex-direction:column; gap:12px; font-size:16px">
+<div style="display:flex; justify-content:space-between"><span style="display:flex; align-items:center; gap:9px"><span style="width:9px; height:9px; border-radius:5px; background:var(--ink); display:inline-block"></span>Команда</span><span>198 495,05</span></div>
+<div style="display:flex; justify-content:space-between"><span style="display:flex; align-items:center; gap:9px"><span style="width:9px; height:9px; border-radius:5px; background:var(--mut); display:inline-block"></span>Субпідряд</span><span>32 000,00</span></div>
+<div style="display:flex; justify-content:space-between; border-top:1px solid var(--line); padding-top:12px"><span style="color:var(--mut)">Собівартість</span><span>230 495,05</span></div>
+<div style="display:flex; justify-content:space-between"><span style="display:flex; align-items:center; gap:9px"><span style="width:9px; height:9px; border-radius:5px; background:var(--grn); display:inline-block"></span>Прибуток</span><span style="color:var(--grn)">57 504,95</span></div>
+<div style="display:flex; justify-content:space-between; border-top:1px solid var(--line); padding-top:12px"><span style="color:var(--mut)">Рентабельність від собівартості</span><span>24,9%</span></div>
+<div style="display:flex; justify-content:space-between"><span style="color:var(--mut)">Години, план</span><span>337 год</span></div>
+</div>
+</div>
+
+</sc-if>
+<sc-if value="{{isExec}}" hint-placeholder-val="{{ false }}">
+<div style="background:var(--bg); padding:22px 20px; display:flex; flex-direction:column; gap:18px"><div style="display:flex; gap:14px; align-items:center"><div style="width:44px; height:44px; border-radius:22px; background:var(--icon); display:flex; align-items:center; justify-content:center; flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div style="font-size:15px; color:var(--mut); line-height:1.4">Гроші приховано для вашої ролі. Години, терміни й готовність доступні.</div></div><div style="display:flex; justify-content:space-between; align-items:baseline"><span style="font-size:15px; color:var(--mut)">Години, план</span><span style="font-size:38px; font-weight:300; letter-spacing:-0.02em">337 <span style="font-size:19px; color:var(--mut)">год</span></span></div></div>
+
+</sc-if>
+<sc-if value="{{isOwner}}" hint-placeholder-val="{{ true }}">
+<div style="margin-top:8px; background:var(--bg); padding:22px 20px 8px 20px">
+<div style="font-size:20px; font-weight:500; letter-spacing:-0.01em">Стадії</div>
+<div style="font-size:14px; color:var(--mut); margin-top:2px">Прибуток стадії, грн</div>
+</div>
+<div style="background:var(--bg); padding:0 20px 14px 20px; display:flex; flex-direction:column">
+<div style="display:flex; align-items:center; gap:14px; padding:12px 0">
+<div style="width:48px; height:48px; border-radius:24px; background:var(--icon); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:500; flex:none">МБР</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:7px; min-width:0"><div style="display:flex; justify-content:space-between; align-items:baseline"><span style="font-size:17px">951,82</span><span style="font-size:15px; color:var(--grn)">5,9%</span></div><div style="height:4px; border-radius:2px; background:var(--chip)"><div style="width:14.7%; height:4px; border-radius:2px; background:var(--grn)"></div></div><div style="font-size:13px; color:var(--mut); white-space:nowrap">ціна 16 000 · собівартість 15 048,18</div><div style="font-size:13px; color:var(--mut)">23 год</div></div></div>
+<div style="display:flex; align-items:center; gap:14px; padding:12px 0">
+<div style="width:48px; height:48px; border-radius:24px; background:var(--redbg); color:var(--red); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:500; flex:none">ЕП</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:7px; min-width:0"><div style="display:flex; justify-content:space-between; align-items:baseline"><span style="font-size:17px; color:var(--red)">−3 029,40</span><span style="font-size:15px; color:var(--red)">−6,3%</span></div><div style="height:4px; border-radius:2px; background:var(--chip)"><div style="width:100%; height:4px; border-radius:2px; background:var(--red)"></div></div><div style="font-size:13px; color:var(--mut); white-space:nowrap">ціна 48 000 · собівартість 51 029,40</div><div style="font-size:13px; color:var(--mut)">64 год</div></div></div>
+<div style="display:flex; align-items:center; gap:14px; padding:12px 0">
+<div style="width:48px; height:48px; border-radius:24px; background:var(--icon); display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:500; flex:none">П</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:7px; min-width:0"><div style="display:flex; justify-content:space-between; align-items:baseline"><span style="font-size:17px">28 287,79</span><span style="font-size:15px; color:var(--grn)">29,5%</span></div><div style="height:4px; border-radius:2px; background:var(--chip)"><div style="width:73%; height:4px; border-radius:2px; background:var(--grn)"></div></div><div style="font-size:13px; color:var(--mut); white-space:nowrap">ціна 96 000 · собівартість 67 712,21</div><div style="font-size:13px; color:var(--mut)">102 год</div></div></div>
+<div style="display:flex; align-items:center; gap:14px; padding:12px 0">
+<div style="width:48px; height:48px; border-radius:24px; background:var(--icon); display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:500; flex:none">Р</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:7px; min-width:0"><div style="display:flex; justify-content:space-between; align-items:baseline"><span style="font-size:17px">31 294,74</span><span style="font-size:15px; color:var(--grn)">24,4%</span></div><div style="height:4px; border-radius:2px; background:var(--chip)"><div style="width:60.5%; height:4px; border-radius:2px; background:var(--grn)"></div></div><div style="font-size:13px; color:var(--mut); white-space:nowrap">ціна 128 000 · собівартість 96 705,26</div><div style="font-size:13px; color:var(--mut)">148 год</div></div></div>
+</div>
+
+</sc-if>
+<sc-if value="{{isExec}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:8px; background:var(--bg); padding:22px 20px 8px 20px"><div style="font-size:20px; font-weight:500; letter-spacing:-0.01em">Стадії</div><div style="font-size:14px; color:var(--mut); margin-top:2px">Години за планом</div></div>
+<div style="background:var(--bg); padding:0 20px 14px 20px; display:flex; flex-direction:column"><div style="display:flex; align-items:center; gap:14px; padding:12px 0"><div style="width:48px; height:48px; border-radius:24px; background:var(--icon); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:500; flex:none">МБР</div><div style="flex:1; display:flex; flex-direction:column; gap:7px; min-width:0"><div style="font-size:17px">23 год</div><div style="height:4px; border-radius:2px; background:var(--chip)"><div style="width:6.8%; height:4px; border-radius:2px; background:var(--ink)"></div></div></div></div><div style="display:flex; align-items:center; gap:14px; padding:12px 0"><div style="width:48px; height:48px; border-radius:24px; background:var(--icon); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:500; flex:none">ЕП</div><div style="flex:1; display:flex; flex-direction:column; gap:7px; min-width:0"><div style="font-size:17px">64 год</div><div style="height:4px; border-radius:2px; background:var(--chip)"><div style="width:19.0%; height:4px; border-radius:2px; background:var(--ink)"></div></div></div></div><div style="display:flex; align-items:center; gap:14px; padding:12px 0"><div style="width:48px; height:48px; border-radius:24px; background:var(--icon); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:500; flex:none">П</div><div style="flex:1; display:flex; flex-direction:column; gap:7px; min-width:0"><div style="font-size:17px">102 год</div><div style="height:4px; border-radius:2px; background:var(--chip)"><div style="width:30.3%; height:4px; border-radius:2px; background:var(--ink)"></div></div></div></div><div style="display:flex; align-items:center; gap:14px; padding:12px 0"><div style="width:48px; height:48px; border-radius:24px; background:var(--icon); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:500; flex:none">Р</div><div style="flex:1; display:flex; flex-direction:column; gap:7px; min-width:0"><div style="font-size:17px">148 год</div><div style="height:4px; border-radius:2px; background:var(--chip)"><div style="width:43.9%; height:4px; border-radius:2px; background:var(--ink)"></div></div></div></div></div>
+
+</sc-if>
+<div style="margin-top:8px; background:var(--bg); padding:22px 20px 18px 20px; display:flex; flex-direction:column; gap:16px">
+<div style="font-size:20px; font-weight:500; letter-spacing:-0.01em">Версії</div>
+<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px">
+<div style="display:flex; flex-direction:column; gap:3px"><span style="font-size:17px">v3 · 25.11.2026 19:02</span><span style="font-size:13px; color:var(--mut); line-height:1.35">без змін від попередньої</span></div>
+<span style="font-size:13px; color:var(--grn); background:var(--grnbg); border-radius:12px; padding:3px 10px; flex:none">чинна</span></div>
+<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px">
+<div style="display:flex; flex-direction:column; gap:3px"><span style="font-size:17px">v2 · 25.11.2026 15:49</span><span style="font-size:13px; color:var(--mut); line-height:1.35">без змін від попередньої</span></div>
+<span style="font-size:13px; color:var(--mut); background:var(--chip); border-radius:12px; padding:3px 10px; flex:none">замінена</span></div>
+<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px">
+<div style="display:flex; flex-direction:column; gap:3px"><span style="font-size:17px">v1 · 23.11.2026 06:55</span><span style="font-size:13px; color:var(--mut)">перша версія</span></div>
+<span style="font-size:13px; color:var(--mut); background:var(--chip); border-radius:12px; padding:3px 10px; flex:none">замінена</span></div>
+</div>
+
+<div style="margin-top:8px; background:var(--bg); padding:20px; display:flex; justify-content:space-between; align-items:baseline"><span style="font-size:17px">Зміни ТЗ</span><span style="font-size:15px; color:var(--mut)">немає</span></div>
+
+<div style="margin-top:8px; background:var(--bg); padding:4px 20px">
+<sc-if value="{{isOwner}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex; align-items:center; justify-content:space-between; padding:16px 0; border-bottom:1px solid var(--line); font-size:17px"><span>Кошторис (файл)</span><a href="#" style="font-size:15px">Відкрити</a></div>
+<div style="display:flex; align-items:center; justify-content:space-between; padding:16px 0; border-bottom:1px solid var(--line); font-size:17px"><span>Договір</span><a href="#" style="font-size:15px">Відкрити</a></div>
+</sc-if>
+<div style="display:flex; align-items:center; justify-content:space-between; padding:16px 0; font-size:17px"><span>RACI</span><a href="#" style="font-size:15px">Відкрити</a></div>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: var(--band); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat({{navCols}}, minmax(0, 1fr)); padding: 10px 6px 0 6px; box-sizing: border-box; width: 390px">
+<div style="display:flex; flex-direction:column; align-items:center; gap:5px; color:var(--ink); font-size:12px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h8v8H3zM13 4h8v5h-8zM13 11h8v9h-8zM3 14h8v6H3z"></path></svg>Портфель</div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:5px; color:var(--red); font-size:12px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h12a3 3 0 0 1 3 3v1H3V7a3 3 0 0 1 3-3zM3 10h18v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"></path></svg>Проєкти</div>
+<sc-if value="{{isOwner}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex; flex-direction:column; align-items:center; gap:5px; color:var(--ink); font-size:12px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2 2M16.7 16.7l2 2M18.7 5.3l-2 2M7.3 16.7l-2 2"></path></svg>Брифінг</div>
+</sc-if>
+<div style="display:flex; flex-direction:column; align-items:center; gap:5px; color:var(--ink); font-size:12px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>Чат</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"role":{"editor":"enum","options":["owner","executor"],"default":"owner"},"$preview":{"width":390,"height":1560}}'>
+class Component extends DCLogic {
+renderVals() {
+const dark = this.props.theme === 'dark';
+const t = dark
+? {band:'#0B0C11',bg:'#14151C',ink:'#F2F2F7',mut:'#A0A0B2',line:'#262733',red:'#FF8077',redbg:'#3A1D20',grn:'#55C98A',grnbg:'#14301F',blue:'#8E9BFF',chip:'#232430',icon:'#24252F'}
+: {band:'#F5F5FA',bg:'#FFFFFF',ink:'#1B1B22',mut:'#6F6F80',line:'#E8E8F1',red:'#D33A2C',redbg:'#FCEAE7',grn:'#26904F',grnbg:'#E6F4EC',blue:'#4254C9',chip:'#EDEDF4',icon:'#EFEFF7'};
+const vars = Object.keys(t).map((k) => '--' + k + ':' + t[k] + ';').join('');
+return { vars: vars, isOwner: this.props.role !== 'executor', isExec: this.props.role === 'executor', navCols: this.props.role === 'executor' ? 3 : 4 };
+}
+}
+</script>
+</body>
+</html>
