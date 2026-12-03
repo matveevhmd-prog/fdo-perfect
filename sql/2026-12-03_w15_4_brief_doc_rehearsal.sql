@@ -12,7 +12,7 @@
 -- Колір: мінус 🔴 (red), нуль і плюс 🟢 (green), жовтого немає (п. 15); проєкт без різниці прибутку (S-01) — red.
 
 CREATE OR REPLACE FUNCTION public.archi_fmt_abs(n numeric) RETURNS text LANGUAGE sql IMMUTABLE AS $$
-  SELECT regexp_replace(abs(round(n))::bigint::text, '\B(?=(\d{3})+(?!\d))', ' ', 'g')
+  SELECT replace(to_char(abs(round(n)), 'FM999,999,999,999,999'), ',', ' ')
 $$;
 CREATE OR REPLACE FUNCTION public.archi_fmt_money(n numeric) RETURNS text LANGUAGE sql IMMUTABLE AS $$
   SELECT CASE WHEN round(n) < 0 THEN '−' ELSE '' END || public.archi_fmt_abs(n)
