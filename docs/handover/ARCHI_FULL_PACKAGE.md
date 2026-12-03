@@ -194,7 +194,7 @@ ARCHI — це **контроль майбутньої рентабельнос�
 
 ---
 
-<!-- SOURCE docs/handover/01_PRODUCT_BRIEF.md sha256=8ab98b1b7135a010f8b15379c1c1fcf45068a148a91270cb2c31b352e9aafd91 bytes=35170 -->
+<!-- SOURCE docs/handover/01_PRODUCT_BRIEF.md sha256=7baade5631a47a7011628ba7b24eceac9f25c3e0a95267ea794435fc1598511f bytes=35348 -->
 **Джерело: `docs/handover/01_PRODUCT_BRIEF.md` — Продуктовий бриф для Product Manager**
 
 # ARCHI — продуктовий бриф для Product Manager
@@ -295,6 +295,7 @@ ARCHI — це **контроль майбутньої рентабельнос�
 | Drill-down до виконавця, розділу, пакета, запису журналу | ⬜ | R-7, W6.1 |
 | Вкладка «EVM (класичний)» | ⬜ | W6.4 |
 | Редизайн Mini App за референсом ZenMoney (`CLAUDE.md` п. 50) | ⬜ | W6.5 |
+| Weekly Render у новому дизайні Mini App (прямий запит власника 03.12.2026; спершу зміна `WEEKLY_REPORT_FORM.md` §2) | ⬜ | W6.6 |
 | Хостинг сторінки поза n8n | ⬜ ⛔ | OD-12 |
 | Дата оновлення даних на кожному екрані | 🟡 | є на більшості; повна перевірка не виконана (`CLAUDE.md` п. 26) |
 
