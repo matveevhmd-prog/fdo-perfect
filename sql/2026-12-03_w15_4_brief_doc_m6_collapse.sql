@@ -4,6 +4,9 @@
 -- Дії: (1) archi_card_facts переключається на archi_brief_events; (2) archi_morning_brief_core -> archi_brief_events, archi_brief_extras -> archi_brief_portfolio;
 --   (3) archi_brief_doc перевизначається з новими іменами; (4) видаляються обгортка archi_morning_brief і архівні _pre_b28, _pre_v3, _pre_v4, _pre_v5.
 -- Відкат: sql/2026-12-03_w15_4_brief_doc_m6_rollback.sql (відновлення зі знімка M0; _pre_* не відновлюються — архівні копії без споживачів, є в git).
+-- Порядок (репетиція 03.12.2026): спершу перейменування, інакше SQL-функція archi_card_facts не створюється (archi_brief_events ще не існує).
+ALTER FUNCTION public.archi_morning_brief_core(uuid, date) RENAME TO archi_brief_events;
+ALTER FUNCTION public.archi_brief_extras(uuid, date) RENAME TO archi_brief_portfolio;
 CREATE OR REPLACE FUNCTION public.archi_card_facts(p_company uuid)
  RETURNS jsonb
  LANGUAGE sql
@@ -91,8 +94,6 @@ select jsonb_build_object(
 );
 $function$;
 
-ALTER FUNCTION public.archi_morning_brief_core(uuid, date) RENAME TO archi_brief_events;
-ALTER FUNCTION public.archi_brief_extras(uuid, date) RENAME TO archi_brief_portfolio;
 CREATE OR REPLACE FUNCTION public.archi_brief_doc(p_company uuid, p_asof date DEFAULT ((now() AT TIME ZONE 'Europe/Kyiv'))::date)
 RETURNS jsonb LANGUAGE sql STABLE SET search_path TO 'public' AS $fn$
 WITH b AS (SELECT public.archi_brief_events(p_company, p_asof) AS j),

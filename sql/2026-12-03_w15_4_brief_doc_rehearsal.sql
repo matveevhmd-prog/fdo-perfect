@@ -12,7 +12,7 @@
 -- Колір: мінус 🔴 (red), нуль і плюс 🟢 (green), жовтого немає (п. 15); проєкт без різниці прибутку (S-01) — red.
 
 CREATE OR REPLACE FUNCTION public.archi_fmt_abs(n numeric) RETURNS text LANGUAGE sql IMMUTABLE AS $$
-  SELECT regexp_replace(abs(round(n))::bigint::text, '\B(?=(\d{3})+(?!\d))', ' ', 'g')
+  SELECT replace(to_char(abs(round(n)), 'FM999,999,999,999,999'), ',', ' ')
 $$;
 CREATE OR REPLACE FUNCTION public.archi_fmt_money(n numeric) RETURNS text LANGUAGE sql IMMUTABLE AS $$
   SELECT CASE WHEN round(n) < 0 THEN '−' ELSE '' END || public.archi_fmt_abs(n)
@@ -288,14 +288,16 @@ BEGIN
     ('story1', ((SELECT s->'items'->0 FROM jsonb_array_elements(d->'sections') s WHERE s->>'id' = 'actions'))::text);
 END $do$;
 
+INSERT INTO rh VALUES ('card_facts_md5_before', md5(public.archi_card_facts('00000000-0000-4000-8000-000000000001')::text));
+
 DO $do$
 DECLARE def text;
 BEGIN
   def := pg_get_functiondef('public.archi_card_facts(uuid)'::regprocedure);
   IF position('public.archi_morning_brief(' in def) = 0 THEN RAISE EXCEPTION 'M6: card_facts без очікуваного виклику'; END IF;
-  EXECUTE replace(def, 'public.archi_morning_brief(', 'public.archi_brief_events(');
   ALTER FUNCTION public.archi_morning_brief_core(uuid, date) RENAME TO archi_brief_events;
   ALTER FUNCTION public.archi_brief_extras(uuid, date) RENAME TO archi_brief_portfolio;
+  EXECUTE replace(def, 'public.archi_morning_brief(', 'public.archi_brief_events(');
   EXECUTE replace(replace(pg_get_functiondef('public.archi_brief_doc(uuid,date)'::regprocedure), 'archi_morning_brief_core', 'archi_brief_events'), 'archi_brief_extras', 'archi_brief_portfolio');
   DROP FUNCTION public.archi_morning_brief(uuid, date);
   DROP FUNCTION public.archi_morning_brief_pre_b28(uuid, date);
@@ -311,6 +313,7 @@ BEGIN
   SELECT v INTO hs FROM rh WHERE k = 'doc_hash';
   IF d2#>>'{meta,doc_hash}' <> hs THEN RAISE EXCEPTION 'FAIL M6 changed the document (hash % <> %)', d2#>>'{meta,doc_hash}', hs; END IF;
   IF public.archi_card_facts(c) IS NULL THEN RAISE EXCEPTION 'FAIL archi_card_facts after M6'; END IF;
+  IF md5(public.archi_card_facts(c)::text) <> (SELECT v FROM rh WHERE k = 'card_facts_md5_before') THEN RAISE EXCEPTION 'FAIL archi_card_facts output changed after M6'; END IF;
   IF to_regprocedure('public.archi_morning_brief(uuid,date)') IS NOT NULL OR to_regprocedure('public.archi_morning_brief_pre_v5(uuid,date)') IS NOT NULL
      OR to_regprocedure('public.archi_brief_events(uuid,date)') IS NULL THEN RAISE EXCEPTION 'FAIL M6 function set'; END IF;
   RAISE EXCEPTION 'REHEARSAL OK (усе скасовано): %', (SELECT string_agg(k || ' = ' || v, E'\n') FROM rh);
