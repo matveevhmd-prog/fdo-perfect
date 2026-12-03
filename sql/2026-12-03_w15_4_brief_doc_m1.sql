@@ -64,7 +64,7 @@ prim AS (SELECT DISTINCT ON (pid) pid, kind, facts, adv FROM cand ORDER BY pid, 
 sel AS (
   SELECT row_number() OVER (ORDER BY dv.ord)::int AS rank, dv.d, pr.pid, pr.kind, pr.facts, pr.adv
   FROM dv JOIN prim pr ON pr.pid = dv.d->>'project_id'
-  WHERE dv.d->>'group' = 'deviation' AND (dv.d->>'profit_diff')::numeric < 0
+  WHERE dv.d->>'group' = 'deviation' AND ((dv.d->>'profit_diff')::numeric < 0 OR pr.kind IN ('blocker','sub_blocked'))
 ),
 top AS (SELECT * FROM sel WHERE rank <= 5),
 st AS (
@@ -155,7 +155,7 @@ stories AS (
   SELECT rank, jsonb_build_object(
     'rank', rank, 'project_id', pid, 'primary_kind', kind, 'headline', headline,
     'situation', CASE WHEN kind = 'burn' THEN 'горить' ELSE NULL END,
-    'marker', CASE WHEN kind = 'blocker' THEN 'blocked' ELSE 'red' END,
+    'marker', CASE WHEN kind IN ('blocker','sub_blocked') THEN 'blocked' ELSE 'red' END,
     'see_rework', has_rework,
     'insight', insight, 'impact', impact,
     'action', jsonb_build_object('type', adv->>'action_type', 'to_role', adv->>'to_role',
