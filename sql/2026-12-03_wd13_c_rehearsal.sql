@@ -3,14 +3,21 @@
 -- Генерується scripts/gen_wd13_sql.py з файлів A і B. Живу базу не змінює (транзакція відкочується), але ВИКОНУВАТИ — лише за «так» власника (стоп-тригер п. 18).
 -- WD.13 · пакет A (НЕ ЗАСТОСОВАНО — лише після «так» власника): поле performer_code у time_log.
 -- Рішення власника 03.12.2026: 35 виконавців = нове поле performer_code; колонка «виконавець» лишається РОЛЛЮ (ключ ставки rates.posada).
--- Нова сутність дозволена (п. 14, 49). Роль виводиться з префікса коду: ARJ-01…14 (архітектор юніор), ARS-01…08 (сеньйор), ARM-01…03 (мідл),
--- GK-01…05 (головний конструктор), GIP-01…03 (ГІП), GAP-01 (ГАП), PM-01 (керівник проекту): 14+8+3+5+3+1+1 = 35. Розподіл — демо-припущення власника 03.12.2026.
--- Backfill: детермінований (hashtext від id і ролі), годин не змінює; тригер archi_recalc_time вимикається на час UPDATE (перерахунок не потрібен) і вмикається в тій самій транзакції.
+-- Нова сутність дозволена (п. 14, 49). Роль виводиться з префікса коду: ARJ-01…10 (архітектор юніор), ARS-01…05 (сеньйор), ARM-01…03 (мідл),
+-- GK-01…08 (головний конструктор), GIP-01…04 (ГІП), GAP-01 (ГАП), PM-01…04 (керівник проекту): 10+5+3+8+4+1+4 = 35.
+-- Розподіл по ролях підібрав штаб 03.12.2026 за live-симуляцією: мінімум місяце-виконавців понад 160 год.
+-- Алгоритм: у межах (роль, статус, місяць) рядки сортуються за годинами за спаданням і розкладаються на осіб «змійкою» (1..n, n..1): години між особами балансуються.
+-- Backfill детермінований, годин не змінює; тригер archi_recalc_time вимикається на час UPDATE (перерахунок не потрібен) і вмикається в тій самій транзакції.
 -- Відкат: sql/2026-12-03_wd13_a_performer_code_rollback.sql
 ALTER TABLE public.time_log ADD COLUMN IF NOT EXISTS performer_code text;
 COMMENT ON COLUMN public.time_log.performer_code IS 'Код виконавця (людини). Роль — у колонці "виконавець" (ключ ставки rates.posada). WD.13, 03.12.2026.';
 ALTER TABLE public.time_log DISABLE TRIGGER archi_recalc_time;
-UPDATE public.time_log SET performer_code = (CASE WHEN "виконавець" = 'Архітектор (юніор)' THEN 'ARJ-' || lpad((1 + abs(hashtext(id::text || '|' || "виконавець")) % 14)::text, 2, '0') WHEN "виконавець" = 'Архітектор (сеньйор)' THEN 'ARS-' || lpad((1 + abs(hashtext(id::text || '|' || "виконавець")) % 8)::text, 2, '0') WHEN "виконавець" = 'Архітектор (мідл)' THEN 'ARM-' || lpad((1 + abs(hashtext(id::text || '|' || "виконавець")) % 3)::text, 2, '0') WHEN "виконавець" = 'Головний конструктор' THEN 'GK-' || lpad((1 + abs(hashtext(id::text || '|' || "виконавець")) % 5)::text, 2, '0') WHEN "виконавець" = 'ГІП' THEN 'GIP-' || lpad((1 + abs(hashtext(id::text || '|' || "виконавець")) % 3)::text, 2, '0') WHEN "виконавець" = 'ГАП' THEN 'GAP-' || lpad((1 + abs(hashtext(id::text || '|' || "виконавець")) % 1)::text, 2, '0') WHEN "виконавець" = 'Керівник проекту' THEN 'PM-' || lpad((1 + abs(hashtext(id::text || '|' || "виконавець")) % 1)::text, 2, '0') ELSE 'UNK' END) WHERE performer_code IS NULL;
+WITH n(role, pfx, cnt) AS (VALUES ('Архітектор (юніор)','ARJ',10),('Архітектор (сеньйор)','ARS',5),('Архітектор (мідл)','ARM',3),('Головний конструктор','GK',8),('ГІП','GIP',4),('ГАП','GAP',1),('Керівник проекту','PM',4)),
+     r AS (SELECT t.id, t."виконавець" AS role,
+                  row_number() OVER (PARTITION BY t."виконавець", t."статус", date_trunc('month', t."дата") ORDER BY t."години" DESC, t.id) AS rn
+             FROM public.time_log t WHERE t.performer_code IS NULL),
+     c AS (SELECT r.id, n.pfx, (1 + CASE WHEN ((r.rn-1)/n.cnt)%2 = 0 THEN (r.rn-1)%n.cnt ELSE n.cnt-1-(r.rn-1)%n.cnt END) AS p FROM r JOIN n ON n.role = r.role)
+UPDATE public.time_log t SET performer_code = c.pfx || '-' || lpad(c.p::text, 2, '0') FROM c WHERE t.id = c.id;
 ALTER TABLE public.time_log ENABLE TRIGGER archi_recalc_time;
 
 -- WD.13 · пакет B (НЕ ЗАСТОСОВАНО — лише після «так» власника): оновлення демо-даних 10 проєктів DEMO до 03.12.2026.
@@ -87,7 +94,7 @@ WITH inp(project_id, rp, rr, rep, mh, me, ex, no_r, pa, pd, dl, blk, pl, pr, hp,
     SELECT project_id, n, week_start, 'ЕП' AS st, greatest(d_ep,0)/100.0*a_ep*mh AS h FROM dlt
     UNION ALL SELECT project_id, n, week_start, 'П', greatest(d_p,0)/100.0*a_p*mh + ex FROM dlt
     UNION ALL SELECT project_id, n, week_start, 'Р', greatest(d_r,0)/100.0*a_r*mh FROM dlt),
-  mix(role, pfx, cnt, share) AS (VALUES ('Архітектор (юніор)','ARJ',14,0.45),('Головний конструктор','GK',5,0.25),('Архітектор (сеньйор)','ARS',8,0.15),('Керівник проекту','PM',1,0.1),('ГІП','GIP',3,0.05)),
+  mix(role, pfx, cnt, share) AS (VALUES ('Архітектор (юніор)','ARJ',10,0.45),('Головний конструктор','GK',8,0.25),('Архітектор (сеньйор)','ARS',5,0.15),('Керівник проекту','PM',4,0.1),('ГІП','GIP',4,0.05)),
   log_rows AS (  -- по два записи на тиждень (вт і чт; останній тиждень — вт і ср, бо 03.12 ще триває)
     SELECT s.project_id, s.st, s.week_start, m.role, m.pfx, m.cnt,
            (s.week_start + CASE WHEN d.k=1 THEN 1 ELSE CASE WHEN s.n=5 THEN 2 ELSE 3 END END) AS dt,
@@ -99,8 +106,8 @@ SELECT (SELECT COALESCE(max(id),0) FROM public.time_log) + row_number() OVER (OR
        CASE WHEN l.st = 'Р' AND l.role = 'Головний конструктор' THEN 'ПОБ - Проект організації будівництва'
             WHEN l.role = 'Головний конструктор' THEN 'КР (Конструктивні рішення)'
             ELSE 'АР (Архітектурні рішення)' END,
-       l.hrs, 'confirmed', 'demo_wd13', NULL, '00000000-0000-4000-8000-000000000001', (CASE WHEN l.role = 'Архітектор (юніор)' THEN 'ARJ-' || lpad((1 + abs(hashtext(l.project_id || '|' || l.dt::text || '|' || l.st || '|' || l.role)) % 14)::text, 2, '0') WHEN l.role = 'Архітектор (сеньйор)' THEN 'ARS-' || lpad((1 + abs(hashtext(l.project_id || '|' || l.dt::text || '|' || l.st || '|' || l.role)) % 8)::text, 2, '0') WHEN l.role = 'Архітектор (мідл)' THEN 'ARM-' || lpad((1 + abs(hashtext(l.project_id || '|' || l.dt::text || '|' || l.st || '|' || l.role)) % 3)::text, 2, '0') WHEN l.role = 'Головний конструктор' THEN 'GK-' || lpad((1 + abs(hashtext(l.project_id || '|' || l.dt::text || '|' || l.st || '|' || l.role)) % 5)::text, 2, '0') WHEN l.role = 'ГІП' THEN 'GIP-' || lpad((1 + abs(hashtext(l.project_id || '|' || l.dt::text || '|' || l.st || '|' || l.role)) % 3)::text, 2, '0') WHEN l.role = 'ГАП' THEN 'GAP-' || lpad((1 + abs(hashtext(l.project_id || '|' || l.dt::text || '|' || l.st || '|' || l.role)) % 1)::text, 2, '0') WHEN l.role = 'Керівник проекту' THEN 'PM-' || lpad((1 + abs(hashtext(l.project_id || '|' || l.dt::text || '|' || l.st || '|' || l.role)) % 1)::text, 2, '0') ELSE 'UNK' END)
-  FROM log_rows l WHERE l.hrs > 0;
+       l.hrs, 'confirmed', 'demo_wd13', NULL, '00000000-0000-4000-8000-000000000001', l.pfx || '-' || lpad((1 + CASE WHEN ((l.rn-1)/l.cnt)%2 = 0 THEN (l.rn-1)%l.cnt ELSE l.cnt-1-(l.rn-1)%l.cnt END)::text, 2, '0')
+  FROM (SELECT x.*, row_number() OVER (PARTITION BY x.role, date_trunc('month', x.dt) ORDER BY x.hrs DESC, x.project_id, x.dt, x.st) AS rn FROM log_rows x WHERE x.hrs > 0) l;
 
 -- 4) Тижневі звіти ПМа: готовність, ETC_прогноз по стадіях (залишок x планові години x коефіцієнт; DEMO-09 без ETC по Р з 3-го тижня — S-01)
 INSERT INTO public.wr_weekly_snapshots (company_id, project_id, week_start, session_id, "готовність_pct", "залишок_прогноз_год", "ймовірність_акту", "ймовірність_документації",
@@ -137,7 +144,7 @@ WITH inp(project_id, rp, rr, rep, mh, me, ex, no_r, pa, pd, dl, blk, pl, pr, hp,
     SELECT project_id, n, week_start, 'ЕП' AS st, greatest(d_ep,0)/100.0*a_ep*mh AS h FROM dlt
     UNION ALL SELECT project_id, n, week_start, 'П', greatest(d_p,0)/100.0*a_p*mh + ex FROM dlt
     UNION ALL SELECT project_id, n, week_start, 'Р', greatest(d_r,0)/100.0*a_r*mh FROM dlt),
-  mix(role, pfx, cnt, share) AS (VALUES ('Архітектор (юніор)','ARJ',14,0.45),('Головний конструктор','GK',5,0.25),('Архітектор (сеньйор)','ARS',8,0.15),('Керівник проекту','PM',1,0.1),('ГІП','GIP',3,0.05)),
+  mix(role, pfx, cnt, share) AS (VALUES ('Архітектор (юніор)','ARJ',10,0.45),('Головний конструктор','GK',8,0.25),('Архітектор (сеньйор)','ARS',5,0.15),('Керівник проекту','PM',4,0.1),('ГІП','GIP',4,0.05)),
   log_rows AS (  -- по два записи на тиждень (вт і чт; останній тиждень — вт і ср, бо 03.12 ще триває)
     SELECT s.project_id, s.st, s.week_start, m.role, m.pfx, m.cnt,
            (s.week_start + CASE WHEN d.k=1 THEN 1 ELSE CASE WHEN s.n=5 THEN 2 ELSE 3 END END) AS dt,

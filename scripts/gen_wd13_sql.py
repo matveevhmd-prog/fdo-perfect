@@ -93,12 +93,13 @@ ACTS_SIGNED = [
     ("DEMO-04", "Р", "2026-11-05", "2026-11-25"),
     ("DEMO-10", "П", "2026-10-30", "2026-11-12"),
 ]
-# роль -> (префікс коду виконавця, кількість осіб у ролі); 14/8/3/5/3/1/1 = 35 (рішення власника 03.12.2026)
-ROLES = [("Архітектор (юніор)", "ARJ", 14), ("Архітектор (сеньйор)", "ARS", 8), ("Архітектор (мідл)", "ARM", 3),
-         ("Головний конструктор", "GK", 5), ("ГІП", "GIP", 3), ("ГАП", "GAP", 1), ("Керівник проекту", "PM", 1)]
+# роль -> (префікс коду виконавця, кількість осіб у ролі); 10/5/3/8/4/1/4 = 35.
+# Розподіл підібрано штабом 03.12.2026 (live SELECT-симуляція): мінімум місяце-виконавців понад 160 год (лишаються 2 окремі записи 17.06 DEMO-08 — 217,8 і 174,0 год одним рядком, розподілом не усуваються).
+ROLES = [("Архітектор (юніор)", "ARJ", 10), ("Архітектор (сеньйор)", "ARS", 5), ("Архітектор (мідл)", "ARM", 3),
+         ("Головний конструктор", "GK", 8), ("ГІП", "GIP", 4), ("ГАП", "GAP", 1), ("Керівник проекту", "PM", 4)]
 # частка годин нового запису по ролях (сума 1,00)
-MIX = [("Архітектор (юніор)", "ARJ", 14, 0.45), ("Головний конструктор", "GK", 5, 0.25),
-       ("Архітектор (сеньйор)", "ARS", 8, 0.15), ("Керівник проекту", "PM", 1, 0.10), ("ГІП", "GIP", 3, 0.05)]
+MIX = [("Архітектор (юніор)", "ARJ", 10, 0.45), ("Головний конструктор", "GK", 8, 0.25),
+       ("Архітектор (сеньйор)", "ARS", 5, 0.15), ("Керівник проекту", "PM", 4, 0.10), ("ГІП", "GIP", 4, 0.05)]
 
 
 def q(s):
@@ -157,29 +158,32 @@ def core_ctes(from_inp):
            mix=",".join("(%s,%s,%d,%s)" % (q(r), q(p), c, s) for r, p, c, s in MIX))
 
 
-PERF = "(%s || '-' || lpad((1 + abs(hashtext(%s)) %% %s)::text, 2, '0'))"
-
-
-def perf_case(key_sql, role_sql):
-    whens = " ".join("WHEN %s THEN %s" % (q(r), "'%s-' || lpad((1 + abs(hashtext(%s)) %% %d)::text, 2, '0')" % (p, key_sql, n)) for r, p, n in ROLES)
-    return "(CASE %s ELSE '%s' END)" % (" ".join(
-        "WHEN %s = %s THEN %s" % (role_sql, q(r), "'%s-' || lpad((1 + abs(hashtext(%s)) %% %d)::text, 2, '0')" % (p, key_sql, n)) for r, p, n in ROLES), "UNK")
+def snake(rn, cnt):
+    """Номер особи 1..cnt за «змійкою» по рядках, відсортованих за годинами за спаданням: балансує години між особами."""
+    return "(1 + CASE WHEN ((%s-1)/%s)%%2 = 0 THEN (%s-1)%%%s ELSE %s-1-(%s-1)%%%s END)" % (rn, cnt, rn, cnt, cnt, rn, cnt)
 
 
 def file_a():
-    pc = perf_case("id::text || '|' || \"виконавець\"", '"виконавець"')
+    nvals = ",".join("(%s,%s,%d)" % (q(r), q(p), n) for r, p, n in ROLES)
     a = """-- WD.13 · пакет A (НЕ ЗАСТОСОВАНО — лише після «так» власника): поле performer_code у time_log.
 -- Рішення власника 03.12.2026: 35 виконавців = нове поле performer_code; колонка «виконавець» лишається РОЛЛЮ (ключ ставки rates.posada).
--- Нова сутність дозволена (п. 14, 49). Роль виводиться з префікса коду: ARJ-01…14 (архітектор юніор), ARS-01…08 (сеньйор), ARM-01…03 (мідл),
--- GK-01…05 (головний конструктор), GIP-01…03 (ГІП), GAP-01 (ГАП), PM-01 (керівник проекту): 14+8+3+5+3+1+1 = 35. Розподіл — демо-припущення власника 03.12.2026.
--- Backfill: детермінований (hashtext від id і ролі), годин не змінює; тригер archi_recalc_time вимикається на час UPDATE (перерахунок не потрібен) і вмикається в тій самій транзакції.
+-- Нова сутність дозволена (п. 14, 49). Роль виводиться з префікса коду: ARJ-01…10 (архітектор юніор), ARS-01…05 (сеньйор), ARM-01…03 (мідл),
+-- GK-01…08 (головний конструктор), GIP-01…04 (ГІП), GAP-01 (ГАП), PM-01…04 (керівник проекту): 10+5+3+8+4+1+4 = 35.
+-- Розподіл по ролях підібрав штаб 03.12.2026 за live-симуляцією: мінімум місяце-виконавців понад 160 год.
+-- Алгоритм: у межах (роль, статус, місяць) рядки сортуються за годинами за спаданням і розкладаються на осіб «змійкою» (1..n, n..1): години між особами балансуються.
+-- Backfill детермінований, годин не змінює; тригер archi_recalc_time вимикається на час UPDATE (перерахунок не потрібен) і вмикається в тій самій транзакції.
 -- Відкат: sql/2026-12-03_wd13_a_performer_code_rollback.sql
 ALTER TABLE public.time_log ADD COLUMN IF NOT EXISTS performer_code text;
 COMMENT ON COLUMN public.time_log.performer_code IS 'Код виконавця (людини). Роль — у колонці "виконавець" (ключ ставки rates.posada). WD.13, 03.12.2026.';
 ALTER TABLE public.time_log DISABLE TRIGGER archi_recalc_time;
-UPDATE public.time_log SET performer_code = %s WHERE performer_code IS NULL;
+WITH n(role, pfx, cnt) AS (VALUES %s),
+     r AS (SELECT t.id, t."виконавець" AS role,
+                  row_number() OVER (PARTITION BY t."виконавець", t."статус", date_trunc('month', t."дата") ORDER BY t."години" DESC, t.id) AS rn
+             FROM public.time_log t WHERE t.performer_code IS NULL),
+     c AS (SELECT r.id, n.pfx, %s AS p FROM r JOIN n ON n.role = r.role)
+UPDATE public.time_log t SET performer_code = c.pfx || '-' || lpad(c.p::text, 2, '0') FROM c WHERE t.id = c.id;
 ALTER TABLE public.time_log ENABLE TRIGGER archi_recalc_time;
-""" % pc
+""" % (nvals, snake("r.rn", "n.cnt"))
     rb = """-- WD.13 · відкат пакета A. Виконувати ПІСЛЯ відкату пакета B.
 ALTER TABLE public.time_log DROP COLUMN IF EXISTS performer_code;
 """
@@ -187,7 +191,6 @@ ALTER TABLE public.time_log DROP COLUMN IF EXISTS performer_code;
 
 
 def file_b():
-    pcnew = perf_case("l.project_id || '|' || l.dt::text || '|' || l.st || '|' || l.role", "l.role")
     sched_vals = ",".join("(%s,%s,date %s,date %s)" % (q(p), q(s), q(o), q(n)) for p, s, o, n, _ in SCHEDULE_SHIFT)
     act_vals = ",".join("(%s,%s,date %s,date %s)" % (q(p), q(s), q(d1), q(d2)) for p, s, d1, d2 in ACTS_SIGNED)
     b = """-- WD.13 · пакет B (НЕ ЗАСТОСОВАНО — лише після «так» власника): оновлення демо-даних 10 проєктів DEMO до 03.12.2026.
@@ -238,8 +241,8 @@ SELECT (SELECT COALESCE(max(id),0) FROM public.time_log) + row_number() OVER (OR
        CASE WHEN l.st = 'Р' AND l.role = 'Головний конструктор' THEN 'ПОБ - Проект організації будівництва'
             WHEN l.role = 'Головний конструктор' THEN 'КР (Конструктивні рішення)'
             ELSE 'АР (Архітектурні рішення)' END,
-       l.hrs, 'confirmed', 'demo_wd13', NULL, '%(co)s', %(pcnew)s
-  FROM log_rows l WHERE l.hrs > 0;
+       l.hrs, 'confirmed', 'demo_wd13', NULL, '%(co)s', l.pfx || '-' || lpad(%(pcnew)s::text, 2, '0')
+  FROM (SELECT x.*, row_number() OVER (PARTITION BY x.role, date_trunc('month', x.dt) ORDER BY x.hrs DESC, x.project_id, x.dt, x.st) AS rn FROM log_rows x WHERE x.hrs > 0) l;
 
 -- 4) Тижневі звіти ПМа: готовність, ETC_прогноз по стадіях (залишок x планові години x коефіцієнт; DEMO-09 без ETC по Р з 3-го тижня — S-01)
 INSERT INTO public.wr_weekly_snapshots (company_id, project_id, week_start, session_id, "готовність_pct", "залишок_прогноз_год", "ймовірність_акту", "ймовірність_документації",
@@ -267,7 +270,7 @@ SELECT '%(co)s', w.project_id, w.week_start, 'demo_wd13_' || w.project_id || '_'
       + CASE WHEN w.r_r>=100 THEN 0 ELSE (round(p.a_r*(1-w.r_r/100.0)*w.me/5)*5)::int END) AS etc_sum) e
  WHERE NOT EXISTS (SELECT 1 FROM public.wr_weekly_snapshots s WHERE s.company_id='%(co)s' AND s.project_id=w.project_id AND s.week_start=w.week_start);
 """ % dict(co=COMPANY, sched=sched_vals, acts=act_vals, core=core_ctes(True).strip(),
-           core2=core_ctes(True).strip(), pcnew=pcnew)
+           core2=core_ctes(True).strip(), pcnew=snake('l.rn', 'l.cnt'))
     # у INSERT №4 потрібні тільки inp, wk, base, pl (решта CTE не використовується, але лишається однаковою — для узгодженості)
     rb_sched = ",".join("(%s,%s,date %s,date %s)" % (q(p), q(s), q(o), q(n)) for p, s, o, n, _ in SCHEDULE_SHIFT)
     rb = """-- WD.13 · відкат пакета B: видаляє лише рядки demo_wd13 і повертає старі дати/статуси плану актів.

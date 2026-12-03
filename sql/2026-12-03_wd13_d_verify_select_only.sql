@@ -32,7 +32,7 @@ WITH inp(project_id, rp, rr, rep, mh, me, ex, no_r, pa, pd, dl, blk, pl, pr, hp,
     SELECT project_id, n, week_start, 'ЕП' AS st, greatest(d_ep,0)/100.0*a_ep*mh AS h FROM dlt
     UNION ALL SELECT project_id, n, week_start, 'П', greatest(d_p,0)/100.0*a_p*mh + ex FROM dlt
     UNION ALL SELECT project_id, n, week_start, 'Р', greatest(d_r,0)/100.0*a_r*mh FROM dlt),
-  mix(role, pfx, cnt, share) AS (VALUES ('Архітектор (юніор)','ARJ',14,0.45),('Головний конструктор','GK',5,0.25),('Архітектор (сеньйор)','ARS',8,0.15),('Керівник проекту','PM',1,0.1),('ГІП','GIP',3,0.05)),
+  mix(role, pfx, cnt, share) AS (VALUES ('Архітектор (юніор)','ARJ',10,0.45),('Головний конструктор','GK',8,0.25),('Архітектор (сеньйор)','ARS',5,0.15),('Керівник проекту','PM',4,0.1),('ГІП','GIP',4,0.05)),
   log_rows AS (  -- по два записи на тиждень (вт і чт; останній тиждень — вт і ср, бо 03.12 ще триває)
     SELECT s.project_id, s.st, s.week_start, m.role, m.pfx, m.cnt,
            (s.week_start + CASE WHEN d.k=1 THEN 1 ELSE CASE WHEN s.n=5 THEN 2 ELSE 3 END END) AS dt,
