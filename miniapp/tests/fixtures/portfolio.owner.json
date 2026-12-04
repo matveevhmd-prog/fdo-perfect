@@ -1,0 +1,168 @@
+{
+ "schema": "miniapp/1",
+ "page": "portfolio",
+ "role": "owner",
+ "company_id": "00000000-0000-4000-8000-000000000001",
+ "project_id": null,
+ "as_of": "2026-11-25",
+ "ok": true,
+ "data": {
+  "plan_year": {
+   "projects": {
+    "plan": 56,
+    "fact": 10,
+    "forecast": 28,
+    "diff": -28,
+    "unit": "pcs",
+    "tone": {
+     "plan": "green",
+     "fact": "neutral",
+     "forecast": "red",
+     "diff": "red"
+    }
+   },
+   "workload": {
+    "plan": 67200,
+    "fact": 5236,
+    "forecast": 3240,
+    "diff": -58724,
+    "unit": "hours",
+    "tone": {
+     "plan": "green",
+     "fact": "neutral",
+     "forecast": "red",
+     "diff": "red"
+    }
+   },
+   "done_to_spent": {
+    "plan": 1.0,
+    "fact": 0.96,
+    "forecast": 0.96,
+    "diff": -0.04,
+    "unit": "index",
+    "tone": {
+     "plan": "green",
+     "fact": "neutral",
+     "forecast": "red",
+     "diff": "red"
+    }
+   },
+   "profit": {
+    "plan": 7560000,
+    "fact": -1190000,
+    "forecast": 970000,
+    "diff": -6590000,
+    "unit": "uah",
+    "tone": {
+     "plan": "green",
+     "fact": "neutral",
+     "forecast": "red",
+     "diff": "red"
+    }
+   },
+   "rent_contract": {
+    "plan": 20.0,
+    "fact": -49.3,
+    "forecast": 13.6,
+    "diff": -6.4,
+    "unit": "pct",
+    "tone": {
+     "plan": "green",
+     "fact": "neutral",
+     "forecast": "red",
+     "diff": "red"
+    }
+   },
+   "kp_sent": {
+    "plan": 280,
+    "fact": 90,
+    "forecast": null,
+    "diff": null,
+    "unit": "pcs",
+    "tone": {
+     "plan": "green",
+     "fact": "neutral",
+     "forecast": "neutral",
+     "diff": "neutral"
+    }
+   },
+   "contracts_signed": {
+    "plan": 56,
+    "fact": 10,
+    "forecast": 18,
+    "diff": -38,
+    "unit": "pcs",
+    "tone": {
+     "plan": "green",
+     "fact": "neutral",
+     "forecast": "red",
+     "diff": "red"
+    }
+   }
+  },
+  "weekly_progress": [
+   {
+    "week_start": "2026-11-09",
+    "budget_uah": 17415,
+    "owner_money_uah": 0,
+    "idx": null,
+    "tone_idx": "neutral"
+   },
+   {
+    "week_start": "2026-10-26",
+    "budget_uah": 429147,
+    "owner_money_uah": 36839,
+    "idx": 1.67,
+    "tone_idx": "green"
+   },
+   {
+    "week_start": "2026-10-12",
+    "budget_uah": 190788,
+    "owner_money_uah": 0,
+    "idx": 1.67,
+    "tone_idx": "green"
+   },
+   {
+    "week_start": "2026-10-05",
+    "budget_uah": 212175,
+    "owner_money_uah": 0,
+    "idx": 0.88,
+    "tone_idx": "red"
+   }
+  ],
+  "weekly_progress_note": "09.11 — годин за період не внесено, індекс не рахується.",
+  "projects_summary": {
+   "total": 10,
+   "below_plan": 5,
+   "in_plan": 5,
+   "no_forecast": 0
+  },
+  "projects": [
+   {
+    "id": "DEMO-07",
+    "status": "red",
+    "profit_diff": -217360
+   },
+   {
+    "id": "DEMO-05",
+    "status": "red",
+    "profit_diff": -78123
+   },
+   {
+    "id": "DEMO-03",
+    "status": "red",
+    "profit_diff": -69966
+   },
+   {
+    "id": "DEMO-06",
+    "status": "red",
+    "profit_diff": -40658
+   },
+   {
+    "id": "DEMO-08",
+    "status": "green",
+    "profit_diff": 18059
+   }
+  ]
+ }
+}
