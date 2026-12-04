@@ -14,9 +14,9 @@
 | 6 | W6.6 Weekly Render у новому Mini App | 1–5 | Штаб-4+ |
 | 5 | W6.2 крок 5: Cloudflare Pages, кнопка бота | 3, 4 | власник (акаунт) + «так» |
 | 4 | W6.2 крок 4: фронтенд `miniapp/` | JSON-приклади контракту (є) | Вик-3.2 |
-| 3 | W6.2 крок 3: шлюз n8n | 2 | Вик-3.3 (після 2) |
+| 3 | W6.2 крок 3: шлюз n8n | 2 | Вик-3.4 (після 2) |
 | 2 | W6.2 крок 2: SQL `miniapp_portfolio`, `miniapp_project`, гілка `executor` | контракт злито (є) | Вик-3.1 |
-| 1б | W15.4 M3: Morning Brief на `archi_brief_doc` | `render.js`, `validate.js` (є) | Вик-3.4 (паралельно) |
+| 1б | W15.4 M3: Morning Brief на `archi_brief_doc` | `render.js`, `validate.js` (є) | Вик-3.3 (паралельно) |
 | 1в | W15.4 M4 + M1б: чат Q1 і `counts` | M3 | Вик-3.5 |
 | 0 | зараз: реєстр, нумерація, завдання виконавцям | `main` = `47ba248` | Штаб-3 |
 
