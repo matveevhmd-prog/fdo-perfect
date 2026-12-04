@@ -24,7 +24,7 @@ export function renderProject(env, { navigate }) {
   }
   if (d.header && Array.isArray(d.header.money_table) && d.header.money_table.length) {
     head.push(h('div', { class: 'grid hd gcell' }, Pj.moneyCols.map((c, i) => h('span', { class: i ? 'r' : '' }, c))));
-    d.header.money_table.forEach((r) => head.push(cellRow(Pj.moneyRows[r.key] || r.label || '', r, { scale: MONEY_SCALE[r.key] })));
+    d.header.money_table.forEach((r) => head.push(cellRow(Pj.moneyRows[r.row] || r.label || '', r, { scale: MONEY_SCALE[r.row] })));
   }
   if (d.header && d.header.money_hidden_note) head.push(h('div', { class: 'note' }, d.header.money_hidden_note));
   if (head.length) out.push(section(null, null, ...head));

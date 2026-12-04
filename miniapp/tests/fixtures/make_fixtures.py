@@ -96,9 +96,9 @@ owner_proj = dict(proj_common)
 owner_proj["header"] = {
     "profit_forecast": {"value": -112637, "to_plan": -217360, "unit": "uah", "tone": {"value": "red", "to_plan": "red"}},
     "money_table": [
-        {"key": "profit", **cell(104700, -256700, -112600, -217400, "uah")},
-        {"key": "rent_contract", **cell(14.9, None, -16.0, -30.9, "pct")},
-        {"key": "cost", **cell(597300, 412700, 814600, -217400, "uah")},
+        {"row": "profit", **cell(104700, -256700, -112600, -217400, "uah")},
+        {"row": "rent", **cell(14.9, None, -16.0, -30.9, "pct")},
+        {"row": "cost", **cell(597300, 412700, 814600, -217400, "uah")},
     ]}
 owner_proj["owner_money"] = {"weeks": [
     {"week_start": "2026-10-26", "budget_uah": 45630, "owner_money_uah": 33377, "idx": 0.58, "tone_idx": "red"},

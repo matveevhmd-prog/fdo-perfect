@@ -198,7 +198,7 @@
    },
    "money_table": [
     {
-     "key": "profit",
+     "row": "profit",
      "plan": 104700,
      "fact": -256700,
      "forecast": -112600,
@@ -212,7 +212,7 @@
      }
     },
     {
-     "key": "rent_contract",
+     "row": "rent",
      "plan": 14.9,
      "fact": null,
      "forecast": -16.0,
@@ -226,7 +226,7 @@
      }
     },
     {
-     "key": "cost",
+     "row": "cost",
      "plan": 597300,
      "fact": 412700,
      "forecast": 814600,

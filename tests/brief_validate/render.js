@@ -32,20 +32,13 @@ function brHeadLines(doc) {
   return L;
 }
 function brDetails(doc) {
-  var m = doc.meta, ls = ['<b>Деталі</b>'];
+  var ls = ['<b>Деталі</b>']; // п. 59 (04.12.2026): блоку «Звіти ПМів» і дати звіту ПМа немає; у шапці лише «Дані оновлено» (п. 26)
   [['Рентабельність від контракту', 'прибуток ÷ ціна контракту', brRow(doc, 'P-07')[0]], ['Рентабельність від собівартості', 'прибуток ÷ собівартість', brRow(doc, 'P-04')[0]]].forEach(function (x) {
     var r = x[2]; ls.push('', '<b>' + x[0] + '</b>', '<i>' + x[1] + '</i>', '• Прогноз: ' + brPc(r.forecast_pct) + '%', '• План проєктів: ' + brPc(r.plan_pct) + '%', '• Ціль бюро: ' + brPc(r.target_pct) + '%',
       '• Різниця з планом проєктів: ' + brSgp(r.diff_pp) + ' п.п.', '• Різниця з ціллю бюро: ' + brSgp(r.diff_target_pp) + ' п.п.');
   });
   var nf = ((doc.sections[0].rows || []).filter(function (r) { return r.no_forecast; })[0] || {}).no_forecast || [];
   if (nf.length) ls.push('', 'Без прогнозу: ' + nf.map(brEsc).join(', '));
-  var rd = m.report_dates;
-  if (rd) {
-    ls.push('', '<b>Звіти ПМів</b>');
-    (rd.groups || []).forEach(function (g) { var ps = g.projects || []; ls.push('• Останній звіт від ' + brDm(g.week_start) + ': ' + ps.length + ' ' + brPlural(ps.length, 'проєкт', 'проєкти', 'проєктів')); });
-    if ((rd.none || []).length) ls.push('• Звітів немає: ' + rd.none.map(brEsc).join(', '));
-    if (rd.last_closed_week) ls.push('• За тиждень ' + brDm(rd.last_closed_week.start) + '–' + brDm(rd.last_closed_week.end) + ': ' + rd.last_closed_week.reported + ' з ' + rd.last_closed_week.total);
-  }
   var rw = doc.sections[1];
   if (!rw.zero) {
     ls.push('', '<b>Rework</b> (стадія була 100%, пізніший звіт нижче)');
