@@ -1,0 +1,31 @@
+/* Токени дизайну W6.5 (docs/W6_5_MINIAPP_DESIGN_FINAL.md §3). Тема — за темою Telegram (js/theme.js). */
+:root,
+:root[data-theme="light"] {
+  --band: #F5F5FA;
+  --bg: #FFFFFF;
+  --ink: #1B1B22;
+  --mut: #6F6F80;
+  --line: #E8E8F1;
+  --red: #D33A2C;
+  --redbg: #FCEAE7;
+  --grn: #26904F;
+  --grnbg: #E6F4EC;
+  --blue: #4254C9;
+  --chip: #EDEDF4;
+  --icon: #EFEFF7;
+  --nav-active: var(--red); /* [Припущення] макет: активний пункт — --red, власник не коментував (дизайн-док §3) */
+}
+:root[data-theme="dark"] {
+  --band: #0B0C11;
+  --bg: #14151C;
+  --ink: #F2F2F7;
+  --mut: #A0A0B2;
+  --line: #262733;
+  --red: #FF8077;
+  --redbg: #3A1D20;
+  --grn: #55C98A;
+  --grnbg: #14301F;
+  --blue: #8E9BFF;
+  --chip: #232430;
+  --icon: #24252F;
+}
