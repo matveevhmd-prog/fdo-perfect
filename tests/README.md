@@ -5,7 +5,7 @@
 | Запуск | Що перевіряє |
 |---|---|
 | `node tests/wr_parse_agent_output/run.js` | `WR: Parse Agent Output` — варіант Б (`CLAUDE.md` п. 9): числа, дати й блокер від LLM лише з тексту ПМа; привʼязка слів «нуль/завершено/без змін» до стадії; блокер; гейт «Фінал» |
-| `node tests/brief_validate/run.js` | `validateDoc` і `validateSlots` (W15.8, п. 55): критерії приймання брифінгу на реальному документі `archi_brief_doc` (live SQL 03.12.2026, фікстура DEMO 02.12.2026) і на підкинутих дефектах; 20 перевірок. Код — еталон для вузла n8n `Validate Slots` (M3) |
+| `node tests/brief_validate/run.js` | `validateDoc` і `validateSlots` (W15.8, п. 55): критерії приймання брифінгу на реальному документі `archi_brief_doc` (live SQL 03.12.2026, фікстура DEMO 02.12.2026) і на підкинутих дефектах; 35 перевірок (валідатор W15.8 і рендер M3, `render.js`). Код — еталон для вузлів n8n «Build LLM Request» і «Validate And Render» (M3) |
 
 Код вузла береться з `workflows/DEMO_Archi_Agent_Core.json`, залежностей немає (потрібен лише `node`). Код 0 — усе пройшло, код 1 — є провали (список виводиться).
 
