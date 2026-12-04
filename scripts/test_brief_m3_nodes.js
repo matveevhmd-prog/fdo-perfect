@@ -1,0 +1,26 @@
+// Офлайн-прогін коду вузлів M3 (m3_*.js) на фікстурі: збирання -> модель (мок) -> валідація/повтор -> рендер.
+const fs = require('fs'), path = require('path');
+const dir = path.join(__dirname, '../workflows/archi_morning_brief_nodes');
+const doc = JSON.parse(fs.readFileSync(path.join(__dirname, '../tests/brief_validate/fixture_demo_2026-12-02.json'), 'utf8'));
+const run = (file, $json, nodes) => new Function('$json', '$', fs.readFileSync(path.join(dir, file), 'utf8'))($json, n => { if (!nodes[n]) throw new Error('not executed ' + n); return { item: { json: nodes[n] } }; }).json;
+let fail = 0; const t = (n, c, i) => { console.log(c ? 'ok  ' : 'FAIL', n, c ? '' : JSON.stringify(i)); if (!c) fail++; };
+const items = doc.sections.find(s => s.id === 'actions').items;
+const good = { items: items.map(s => ({ id: s.action.slot.id, message: s.action.template_text })) };
+const resp = o => ({ content: [{ type: 'text', text: JSON.stringify(o) }] });
+const b = run('m3_build_llm.js', { chat_id: '1', company_id: 'c', force: false, doc }, {});
+t('build: attempt 0, body JSON', b.attempt === 0 && JSON.parse(b.body).messages.length === 1);
+let v = run('m3_validate_render.js', resp(good), { 'Build LLM Request': b });
+t('good: без повтору, без fallback, мітки немає', !v.retry && v.fallback_items === 0 && v.doc_errors === 0 && !/не пройшов перевірку/.test(v.text + v.more.join('')), [v.retry, v.fallback_items, v.errors]);
+t('п.59: немає блоку звітів ПМа', !/Звіти ПМів|Останній звіт/.test(v.text + v.more.join('')) && /Дані оновлено/.test(v.text));
+const bad = { items: good.items.map((x, i) => i ? x : { id: x.id, message: x.message + ' 999 грн' }) };
+v = run('m3_validate_render.js', resp(bad), { 'Build LLM Request': b });
+t('bad: retry=true на спробі 0', v.retry === true && v.errors.length > 0 && v.fallback_items === 1);
+const rp = run('m3_repair.js', v, {});
+t('repair: attempt 1, 3 повідомлення', rp.attempt === 1 && JSON.parse(rp.body).messages.length === 3);
+v = run('m3_validate_render.js', resp(bad), { 'Build LLM Request': b, 'Build Repair Request': rp });
+t('bad після повтору: retry=false, шаблон з міткою', v.retry === false && v.fallback_items === 1 && /не пройшов перевірку якості/.test(v.text + v.more.join('')));
+v = run('m3_validate_render.js', resp(good), { 'Build LLM Request': b, 'Build Repair Request': rp });
+t('повтор успішний: fallback 0', !v.retry && v.fallback_items === 0);
+v = run('m3_validate_render.js', { error: { message: 'timeout' } }, { 'Build LLM Request': b, 'Build Repair Request': rp });
+t('збій моделі: шаблон, llm_error', v.fallback_items === items.length && v.llm_error === 'timeout' && v.messages === undefined);
+console.log(fail ? 'FAILED' : 'all passed'); process.exit(fail ? 1 : 0);
