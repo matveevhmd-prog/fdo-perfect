@@ -1,0 +1,116 @@
+{
+ "schema": "miniapp/1",
+ "page": "portfolio",
+ "role": "executor",
+ "company_id": "00000000-0000-4000-8000-000000000001",
+ "project_id": null,
+ "as_of": "2026-11-25",
+ "ok": true,
+ "data": {
+  "plan_year": {
+   "projects": {
+    "plan": 56,
+    "fact": 10,
+    "forecast": 28,
+    "diff": -28,
+    "unit": "pcs",
+    "tone": {
+     "plan": "green",
+     "fact": "neutral",
+     "forecast": "red",
+     "diff": "red"
+    }
+   },
+   "workload": {
+    "plan": 67200,
+    "fact": 5236,
+    "forecast": 3240,
+    "diff": -58724,
+    "unit": "hours",
+    "tone": {
+     "plan": "green",
+     "fact": "neutral",
+     "forecast": "red",
+     "diff": "red"
+    }
+   },
+   "done_to_spent": {
+    "plan": 1.0,
+    "fact": 0.96,
+    "forecast": 0.96,
+    "diff": -0.04,
+    "unit": "index",
+    "tone": {
+     "plan": "green",
+     "fact": "neutral",
+     "forecast": "red",
+     "diff": "red"
+    }
+   },
+   "rent_contract": {
+    "plan": 20.0,
+    "fact": -49.3,
+    "forecast": 13.6,
+    "diff": -6.4,
+    "unit": "pct",
+    "tone": {
+     "plan": "green",
+     "fact": "neutral",
+     "forecast": "red",
+     "diff": "red"
+    }
+   },
+   "kp_sent": {
+    "plan": 280,
+    "fact": 90,
+    "forecast": null,
+    "diff": null,
+    "unit": "pcs",
+    "tone": {
+     "plan": "green",
+     "fact": "neutral",
+     "forecast": "neutral",
+     "diff": "neutral"
+    }
+   },
+   "contracts_signed": {
+    "plan": 56,
+    "fact": 10,
+    "forecast": 18,
+    "diff": -38,
+    "unit": "pcs",
+    "tone": {
+     "plan": "green",
+     "fact": "neutral",
+     "forecast": "red",
+     "diff": "red"
+    }
+   }
+  },
+  "projects_summary": {
+   "total": 10
+  },
+  "projects": [
+   {
+    "id": "DEMO-07",
+    "status": "red"
+   },
+   {
+    "id": "DEMO-05",
+    "status": "red"
+   },
+   {
+    "id": "DEMO-03",
+    "status": "red"
+   },
+   {
+    "id": "DEMO-06",
+    "status": "red"
+   },
+   {
+    "id": "DEMO-08",
+    "status": "green"
+   }
+  ]
+ }
+}
