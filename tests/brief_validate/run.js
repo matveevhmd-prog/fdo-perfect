@@ -55,4 +55,5 @@ const body = R.buildLlmRequest(doc); const bj = JSON.parse(body);
 t('R11 запит до моделі: слот на кожну історію, без документа', JSON.parse(bj.messages[0].content).items.length === items.length && !/sections|group_actions/.test(bj.messages[0].content));
 t('R12 розбір відповіді моделі', JSON.stringify(R.parseLlmSlots([{ type: 'text', text: '```json\n{"items":[{"id":"story-1","message":"x"}]}```' }])) === '{"story-1":"x"}' && R.parseLlmSlots([{ type: 'text', text: 'не json' }]) === null);
 t('R13 запит на виправлення містить помилки', JSON.parse(R.buildRepairRequest(body, 'old', [{ slot: 'story-1', msg: 'число 999' }])).messages.length === 3);
+t('R14 п. 59: немає «Звіти ПМів» і дати звіту ПМа', !/Звіти ПМів|Останній звіт|Звітів немає/.test(all0) && /Дані оновлено/.test(all0));
 console.log(n - fail + '/' + n + ' passed'); process.exit(fail ? 1 : 0);
