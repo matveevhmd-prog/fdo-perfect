@@ -1,0 +1,653 @@
+{
+ "meta": {
+  "as_of": "2026-12-02",
+  "doc_hash": "52732259ce8887e8c4695d24c4aea57b",
+  "data_date": "2026-12-03",
+  "company_id": "00000000-0000-4000-8000-000000000001",
+  "doc_version": 1,
+  "report_dates": {
+   "none": [],
+   "groups": [
+    {
+     "projects": [
+      "DEMO-01",
+      "DEMO-02",
+      "DEMO-03",
+      "DEMO-04",
+      "DEMO-05",
+      "DEMO-06",
+      "DEMO-07",
+      "DEMO-08",
+      "DEMO-09",
+      "DEMO-10"
+     ],
+     "week_start": "2026-11-30"
+    }
+   ],
+   "last_closed_week": {
+    "end": "2026-11-29",
+    "start": "2026-11-23",
+    "total": 10,
+    "reported": 0
+   }
+  },
+  "last_pm_report": "2026-11-30",
+  "projects_total": 10,
+  "visible_lines_max": 12
+ },
+ "counts": {
+  "flags": {
+   "rework": 1,
+   "blocker": 1,
+   "etc_red": 4,
+   "rent_below": 4,
+   "sub_blocked": 1,
+   "client_unpaid": 2
+  },
+  "groups": {
+   "in_plan": 4,
+   "deviation": 5,
+   "no_forecast": 1
+  },
+  "status": {
+   "red": 5,
+   "green": 5
+  }
+ },
+ "sections": [
+  {
+   "id": "portfolio",
+   "rows": [
+    {
+     "ref": "P-05",
+     "diff": -626293,
+     "plan": 1188081,
+     "color": "red",
+     "label": "Прибуток",
+     "forecast": 561787
+    },
+    {
+     "n": 4,
+     "ref": "P-11",
+     "sum": -689220,
+     "color": "red",
+     "label": "Прогноз нижче плану"
+    },
+    {
+     "n": 5,
+     "ref": "P-11",
+     "sum": 62926,
+     "color": "green",
+     "label": "Прогноз не нижче плану"
+    },
+    {
+     "ref": "P-07",
+     "label": "Рентабельність від контракту",
+     "diff_pp": -9.9,
+     "plan_pct": 18.7,
+     "color_plan": "red",
+     "target_pct": 20,
+     "color_target": "red",
+     "forecast_pct": 8.8,
+     "diff_target_pp": -11.2
+    },
+    {
+     "ref": "P-04",
+     "label": "Рентабельність від собівартості",
+     "diff_pp": -13.3,
+     "plan_pct": 23,
+     "color_plan": "red",
+     "target_pct": 25,
+     "color_target": "red",
+     "forecast_pct": 9.7,
+     "diff_target_pp": -15.3
+    },
+    {
+     "no_forecast": [
+      "DEMO-09"
+     ]
+    }
+   ],
+   "collapsed_details": true
+  },
+  {
+   "id": "rework",
+   "ref": "RW-01",
+   "zero": false,
+   "items": [
+    {
+     "payer": "undetermined",
+     "stage": "П",
+     "cost_uah": 68620,
+     "ready_now": 90,
+     "project_id": "DEMO-06",
+     "rate_basis": "project_rate",
+     "hours_after": 116.5,
+     "return_week": "2026-09-28",
+     "ready_before": 100,
+     "first_100_week": "2026-09-21"
+    }
+   ]
+  },
+  {
+   "id": "projects",
+   "items": [
+    {
+     "refs": [
+      "S-03",
+      "P-08",
+      "E-06",
+      "S-01"
+     ],
+     "color": "red",
+     "flags": [
+      "client_unpaid",
+      "etc_red",
+      "rent_below"
+     ],
+     "group": "deviation",
+     "order_key": 1,
+     "project_id": "DEMO-07",
+     "profit_diff": -285607
+    },
+    {
+     "refs": [
+      "S-03",
+      "P-08",
+      "E-06",
+      "S-01"
+     ],
+     "color": "red",
+     "flags": [
+      "etc_red",
+      "rent_below"
+     ],
+     "group": "deviation",
+     "order_key": 2,
+     "project_id": "DEMO-03",
+     "profit_diff": -242174
+    },
+    {
+     "refs": [
+      "S-03",
+      "P-08",
+      "E-06",
+      "S-01"
+     ],
+     "color": "red",
+     "flags": [
+      "client_unpaid",
+      "etc_red",
+      "rent_below",
+      "rework"
+     ],
+     "group": "deviation",
+     "order_key": 3,
+     "project_id": "DEMO-06",
+     "profit_diff": -83316
+    },
+    {
+     "refs": [
+      "S-03",
+      "P-08",
+      "E-06",
+      "S-01"
+     ],
+     "color": "red",
+     "flags": [
+      "blocker",
+      "etc_red",
+      "rent_below"
+     ],
+     "group": "deviation",
+     "order_key": 4,
+     "project_id": "DEMO-05",
+     "profit_diff": -78123
+    },
+    {
+     "refs": [
+      "S-03",
+      "P-08",
+      "E-06",
+      "S-01"
+     ],
+     "color": "green",
+     "flags": [
+      "sub_blocked"
+     ],
+     "group": "deviation",
+     "order_key": 5,
+     "project_id": "DEMO-01",
+     "profit_diff": 3483
+    },
+    {
+     "refs": [
+      "S-03",
+      "P-08",
+      "E-06",
+      "S-01"
+     ],
+     "color": "green",
+     "flags": [],
+     "group": "in_plan",
+     "order_key": 6,
+     "project_id": "DEMO-02",
+     "profit_diff": 7084
+    },
+    {
+     "refs": [
+      "S-03",
+      "P-08",
+      "E-06",
+      "S-01"
+     ],
+     "color": "green",
+     "flags": [],
+     "group": "in_plan",
+     "order_key": 7,
+     "project_id": "DEMO-04",
+     "profit_diff": 24569
+    },
+    {
+     "refs": [
+      "S-03",
+      "P-08",
+      "E-06",
+      "S-01"
+     ],
+     "color": "green",
+     "flags": [],
+     "group": "in_plan",
+     "order_key": 8,
+     "project_id": "DEMO-08",
+     "profit_diff": 18059
+    },
+    {
+     "refs": [
+      "S-03",
+      "P-08",
+      "E-06",
+      "S-01"
+     ],
+     "color": "green",
+     "flags": [],
+     "group": "in_plan",
+     "order_key": 9,
+     "project_id": "DEMO-10",
+     "profit_diff": 9731
+    },
+    {
+     "refs": [
+      "S-03",
+      "P-08",
+      "E-06",
+      "S-01"
+     ],
+     "color": "red",
+     "flags": [],
+     "group": "no_forecast",
+     "order_key": 10,
+     "project_id": "DEMO-09",
+     "profit_diff": null
+    }
+   ],
+   "collapsed": true
+  },
+  {
+   "id": "actions",
+   "items": [
+    {
+     "rank": 1,
+     "refs": [
+      "P-08",
+      "S-03",
+      "CLAUDE п. 45",
+      "CLAUDE п. 54"
+     ],
+     "action": {
+      "slot": {
+       "id": "story-1",
+       "max_len": 380,
+       "allowed_numbers": [
+        "0.67",
+        "1.00",
+        "1.1",
+        "104723",
+        "180884",
+        "19",
+        "228340",
+        "23.11.2026",
+        "285607",
+        "30.11.2026",
+        "33",
+        "3823"
+       ]
+      },
+      "type": "propose",
+      "purpose": "burn",
+      "to_role": "ПМ проєкту",
+      "proposal": true,
+      "template_text": "По DEMO-07 між звітами 23.11.2026 і 30.11.2026 команда витратила 19 год, готовність зросла на 1,1 п.п. Звірте зауваження з ТЗ: що було в ТЗ, що ні, з пунктом. Підготуйте два варіанти і зателефонуйте мені до наступної наради. Я підтверджу або спростую."
+     },
+     "impact": [
+      {
+       "ref": "S-03",
+       "text": "Прибуток, план: 104 723 грн"
+      },
+      {
+       "ref": "S-03",
+       "text": "Прибуток, прогноз: −180 884 грн"
+      },
+      {
+       "ref": "P-08",
+       "text": "Різниця: −285 607 грн",
+       "color": "red"
+      },
+      {
+       "ref": "P-10",
+       "text": "За ваші гроші за цей період: 3 823 грн"
+      }
+     ],
+     "marker": "red",
+     "insight": [
+      {
+       "ref": "P-10",
+       "text": "Між звітами 23.11.2026 і 30.11.2026:"
+      },
+      {
+       "ref": "P-10",
+       "text": "Готовність: +1,1 п.п."
+      },
+      {
+       "ref": "P-10",
+       "text": "Години команди: 19"
+      },
+      {
+       "ref": "P-10",
+       "text": "Бюджет приросту ÷ витрати: 0,67 (план = 1,00)",
+       "color": "red"
+      },
+      {
+       "ref": "CLAUDE п. 9",
+       "text": "Слова ПМа: «Прошу обговорити із замовником оплату додаткових змін» (звіт 30.11.2026)"
+      },
+      {
+       "ref": "S-06",
+       "text": "Не оплачено клієнтом: 228 340 грн (33% ціни)"
+      }
+     ],
+     "headline": "команда працює за ваші гроші",
+     "situation": "горить",
+     "project_id": "DEMO-07",
+     "see_rework": false,
+     "primary_kind": "burn"
+    },
+    {
+     "rank": 2,
+     "refs": [
+      "P-08",
+      "S-03",
+      "CLAUDE п. 45",
+      "CLAUDE п. 54"
+     ],
+     "action": {
+      "slot": {
+       "id": "story-2",
+       "max_len": 380,
+       "allowed_numbers": [
+        "0.67",
+        "1.00",
+        "1.2",
+        "110579",
+        "131594",
+        "23.11.2026",
+        "242174",
+        "26",
+        "30.11.2026",
+        "5160"
+       ]
+      },
+      "type": "propose",
+      "purpose": "burn",
+      "to_role": "ПМ проєкту",
+      "proposal": true,
+      "template_text": "По DEMO-03 між звітами 23.11.2026 і 30.11.2026 команда витратила 26 год, готовність зросла на 1,2 п.п. Звірте зауваження з ТЗ: що було в ТЗ, що ні, з пунктом. Підготуйте два варіанти і зателефонуйте мені до наступної наради. Я підтверджу або спростую."
+     },
+     "impact": [
+      {
+       "ref": "S-03",
+       "text": "Прибуток, план: 131 594 грн"
+      },
+      {
+       "ref": "S-03",
+       "text": "Прибуток, прогноз: −110 579 грн"
+      },
+      {
+       "ref": "P-08",
+       "text": "Різниця: −242 174 грн",
+       "color": "red"
+      },
+      {
+       "ref": "P-10",
+       "text": "За ваші гроші за цей період: 5 160 грн"
+      }
+     ],
+     "marker": "red",
+     "insight": [
+      {
+       "ref": "P-10",
+       "text": "Між звітами 23.11.2026 і 30.11.2026:"
+      },
+      {
+       "ref": "P-10",
+       "text": "Готовність: +1,2 п.п."
+      },
+      {
+       "ref": "P-10",
+       "text": "Години команди: 26"
+      },
+      {
+       "ref": "P-10",
+       "text": "Бюджет приросту ÷ витрати: 0,67 (план = 1,00)",
+       "color": "red"
+      },
+      {
+       "ref": "CLAUDE п. 9",
+       "text": "Слова ПМа: «Обговорити із замовником додаткову угоду на зміну планування» (звіт 30.11.2026)"
+      }
+     ],
+     "headline": "команда працює за ваші гроші",
+     "situation": "горить",
+     "project_id": "DEMO-03",
+     "see_rework": false,
+     "primary_kind": "burn"
+    },
+    {
+     "rank": 3,
+     "refs": [
+      "P-08",
+      "S-03",
+      "CLAUDE п. 45",
+      "CLAUDE п. 54"
+     ],
+     "action": {
+      "slot": {
+       "id": "story-3",
+       "max_len": 380,
+       "allowed_numbers": [
+        "100",
+        "116.5",
+        "25811",
+        "29",
+        "57505",
+        "68620",
+        "82549",
+        "83316",
+        "90"
+       ]
+      },
+      "type": "propose",
+      "purpose": "rework",
+      "to_role": "ПМ проєкту",
+      "proposal": true,
+      "template_text": "По DEMO-06 стадію П повернено: було 100%, зараз 90%, після повернення 116,5 год на 68 620 грн. Підготуйте два варіанти: Додаткова угода із замовником або за гроші власника. Зателефонуйте мені до наступної наради."
+     },
+     "impact": [
+      {
+       "ref": "S-03",
+       "text": "Прибуток, план: 57 505 грн"
+      },
+      {
+       "ref": "S-03",
+       "text": "Прибуток, прогноз: −25 811 грн"
+      },
+      {
+       "ref": "P-08",
+       "text": "Різниця: −83 316 грн",
+       "color": "red"
+      }
+     ],
+     "marker": "red",
+     "insight": [
+      {
+       "ref": "S-06",
+       "text": "Не оплачено клієнтом: 82 549 грн (29% ціни)"
+      }
+     ],
+     "headline": "переробка стадії П",
+     "situation": null,
+     "project_id": "DEMO-06",
+     "see_rework": true,
+     "primary_kind": "rework"
+    },
+    {
+     "rank": 4,
+     "refs": [
+      "P-08",
+      "S-03",
+      "CLAUDE п. 45",
+      "CLAUDE п. 54"
+     ],
+     "action": {
+      "slot": {
+       "id": "story-4",
+       "max_len": 380,
+       "allowed_numbers": [
+        "15.09.2026",
+        "154440",
+        "30.11.2026",
+        "414000",
+        "76317",
+        "78",
+        "78123",
+        "83"
+       ]
+      },
+      "type": "propose",
+      "purpose": "blocker_money",
+      "to_role": "ПМ проєкту",
+      "proposal": true,
+      "template_text": "Проєкт DEMO-05 стоїть 78 дн. Підготуй два варіанти розблокування з цифрами і зателефонуй мені до наступної наради. Я підтверджу або спростую."
+     },
+     "impact": [
+      {
+       "ref": "S-03",
+       "text": "Прибуток, план: 154 440 грн"
+      },
+      {
+       "ref": "S-03",
+       "text": "Прибуток, прогноз: 76 317 грн"
+      },
+      {
+       "ref": "P-08",
+       "text": "Різниця: −78 123 грн",
+       "color": "red"
+      },
+      {
+       "ref": "E-06",
+       "text": "Акт П: 414 000 грн, прострочено 83 дн. — протермінований акт, є ризик касового розриву"
+      }
+     ],
+     "marker": "blocked",
+     "insight": [
+      {
+       "ref": "S-11",
+       "text": "Стоїть з 15.09.2026 (78 дн.)"
+      },
+      {
+       "ref": "S-11",
+       "text": "Причина: люди, гроші"
+      },
+      {
+       "ref": "CLAUDE п. 9",
+       "text": "Слова ПМа: «перевести архітектора з іншого проєкту і профінансувати аванс, або погодити із замовником перенесення дедлайну»"
+      },
+      {
+       "ref": "CLAUDE п. 9",
+       "text": "Слова ПМа: «Рішення власника: люди та аванс» (звіт 30.11.2026)"
+      }
+     ],
+     "headline": "проєкт стоїть 78 дн.",
+     "situation": null,
+     "project_id": "DEMO-05",
+     "see_rework": false,
+     "primary_kind": "blocker"
+    },
+    {
+     "rank": 5,
+     "refs": [
+      "P-08",
+      "S-03",
+      "CLAUDE п. 45",
+      "CLAUDE п. 54"
+     ],
+     "action": {
+      "slot": {
+       "id": "story-5",
+       "max_len": 380,
+       "allowed_numbers": [
+        "201452",
+        "204935",
+        "30.11.2026",
+        "3483"
+       ]
+      },
+      "type": "command",
+      "purpose": "sub_payment",
+      "to_role": "ПМ проєкту",
+      "proposal": true,
+      "template_text": "У звіті ПМа по DEMO-01 проблема з підрядником. З’ясуй причину і назви дату рішення. Відповідь до наступної наради."
+     },
+     "impact": [
+      {
+       "ref": "S-03",
+       "text": "Прибуток, план: 201 452 грн"
+      },
+      {
+       "ref": "S-03",
+       "text": "Прибуток, прогноз: 204 935 грн"
+      },
+      {
+       "ref": "P-08",
+       "text": "Різниця: 3 483 грн",
+       "color": "green"
+      }
+     ],
+     "marker": "blocked",
+     "insight": [
+      {
+       "ref": "CLAUDE п. 9",
+       "text": "Слова ПМа: «Невелика затримка погодження з замовником, на терміни не впливає. Субпідрядник по ОВіК не починає роботу, чекає аванс.» (звіт 30.11.2026)"
+      }
+     ],
+     "headline": "субпідрядник блокує роботу",
+     "situation": null,
+     "project_id": "DEMO-01",
+     "see_rework": false,
+     "primary_kind": "sub_blocked"
+    }
+   ]
+  }
+ ],
+ "group_actions": []
+}
