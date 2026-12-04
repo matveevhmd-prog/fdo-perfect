@@ -16,6 +16,8 @@
 | W6.2 | `session_01RSwaMT4xtCVGn2vYiG3ZEq` | `node/W6.2-json-contract` | закрито (PR #209 злито 04.12.2026; виконавець Штаб-2 · Вик-2.1; лише крок 1 — документ JSON-контракту) | 04.12.2026 | очікується PR [W6.2] і документ JSON-контракту (ім’я файлу — після створення); кроки 2–4 — окремі «так» |
 | W6.5 | `session_01RSwaMUVV4XCuZGpkttX2tN` | не відомий | в роботі (чекає відповіді власника: порядок блоків картки проєкту) | 27–28.11.2026 | Портфель погоджено (п. 53) |
 | W2.4, W2.7 | `session_01RSwaMSbi3nXhwBQe25gTJw`, `session_01RSwaMTAHsQgWpsz6x1okwg` | `claude/phase3-line-conclusion` | закрито (PR #172 злито 27.11.2026) | 21–25.11.2026 | M5a/M5b/M6, парсер K6sm, K6sm через чернетку версії; `RELEASE_PLAN` §215–§219; не перевірено наживо: затвердження через n8n, шлях нагляду, Telegram |
+| W6.2 | `session_01RSwaMSgWHKZiKpn5bmk2oF`, `session_01RSwaMT1kQo1zbGuzSieCw9` | `node/W6.2-sql-functions`, `node/W6.2-frontend` | в роботі (Штаб-3 · Вик-3.1 крок 2 SQL; Вик-3.2 крок 4 фронтенд; без живих записів до «так» власника) | 04.12.2026 | очікуються PR [W6.2] і звіти |
+| W15.4 | `session_01RSwaMU9ZkEGdd48Uh7cjnA` | `node/W15.4-m3-n8n` | в роботі (Штаб-3 · Вик-3.3 M3 n8n Morning Brief; до «так» власника лише офлайн) | 04.12.2026 | очікуються PR [W15.4] і звіт |
 
 Не відображено (потребує окремої звірки, `START_PROMPT_HQ` «Звірка з живим станом»):
 - `session_01RSwaMPiLpJWCgLwo3rzBkb` (W2, «продовження після вкладки в Owner View»; питання власнику «Архівувати 11 сесій?»), `session_01RSwaMRKArRtN22nRCXt8cR` (відео), `session_01RSwaMThbnTPb5nenAdYGFa` (Фаза 3) — вузол карти не підтверджено.
@@ -33,5 +35,8 @@
 | Штаб-2 · Вик-2.1 | `session_01RSwaMT4xtCVGn2vYiG3ZEq` (W6.2 крок 1) | Штаб-2 | закрито |
 | Штаб-2 · Вик-2.2 | `session_01RSwaMQ2EMHKQVrvGsD83c7` (W15.4 репетиція) | Штаб-2 | закрито |
 | Штаб-3 | `session_01RSwaMU8dw3N78yVLETyQBr` | Штаб-2 | в роботі (план — `SESSION_PLAN_HQ3_2026-12-04.md`) |
+| Штаб-3 · Вик-3.1 | `session_01RSwaMSgWHKZiKpn5bmk2oF` (W6.2 крок 2 SQL) | Штаб-3 | в роботі |
+| Штаб-3 · Вик-3.2 | `session_01RSwaMT1kQo1zbGuzSieCw9` (W6.2 крок 4 фронтенд) | Штаб-3 | в роботі |
+| Штаб-3 · Вик-3.3 | `session_01RSwaMU9ZkEGdd48Uh7cjnA` (W15.4 M3) | Штаб-3 | в роботі |
 
 Сесії `session_01RSwaMQbSN83se7TtMgySaq` («Креслення квартири») і `session_01RSwaMRKArRtN22nRCXt8cR` («Відео») — не штаб ARCHI, номерів не мають.
