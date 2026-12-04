@@ -296,7 +296,13 @@ FROM (
           'project_id', d->>'project_id', 'group', d->>'group', 'profit_diff', d->'profit_diff',
           'color', CASE WHEN d->>'profit_diff' IS NULL OR round((d->>'profit_diff')::numeric) < 0 THEN 'red' ELSE 'green' END,
           'flags', d->'flags', 'order_key', ord, 'refs', jsonb_build_array('S-03', 'P-08', 'E-06', 'S-01')) ORDER BY ord) FROM dv), '[]'::jsonb)),
-      jsonb_build_object('id', 'actions', 'items', COALESCE((SELECT jsonb_agg(o ORDER BY rank) FROM stories), '[]'::jsonb))),
+      jsonb_build_object('id', 'actions', 'items', COALESCE((SELECT jsonb_agg(o ORDER BY rank) FROM stories), '[]'::jsonb),
+        'tail', jsonb_build_object(
+          'waiting', COALESCE((SELECT jsonb_agg(jsonb_build_object('project_id', e.pid, 'quote', e.facts->>'quote', 'week_start', e.facts->>'week_start') ORDER BY e.pid)
+                               FROM ev e WHERE e.kind = 'pm_escalation' AND e.pid NOT IN (SELECT pid FROM top)), '[]'::jsonb),
+          'other', COALESCE((SELECT jsonb_agg(jsonb_build_object('project_id', e.pid, 'quote', e.facts->>'quote', 'week_start', e.facts->>'week_start',
+                               'to_role', COALESCE(e.advices->0->>'to_role', 'ПМ проєкту')) ORDER BY e.pid)
+                             FROM ev e WHERE e.kind = 'sub_blocked' AND e.pid NOT IN (SELECT pid FROM top)), '[]'::jsonb)))),
     'group_actions', COALESCE((SELECT jsonb_agg(o) FROM (SELECT o FROM gacts UNION ALL SELECT o FROM grep) u), '[]'::jsonb)
   ) AS d0
   FROM b, x

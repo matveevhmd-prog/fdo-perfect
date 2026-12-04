@@ -18,6 +18,8 @@ d = clone(doc); d.sections[3].items[0].action.type = 'ask'; t('7 тип дії',
 d = clone(doc); d.sections[2].items.pop(); t('3 не всі проєкти', validateDoc(d).some(x => x.code === 3));
 d = clone(doc); d.sections[1].zero = 'так'; t('2 rework zero', validateDoc(d).some(x => x.code === 2));
 
+d = clone(doc); delete d.sections[3].tail; t('1 tail відсутній', validateDoc(d).some(x => x.code === 1));
+d = clone(doc); d.sections[3].tail.waiting.push({ project_id: d.sections[3].items[0].project_id }); t('9 tail повторює історію', validateDoc(d).some(x => x.code === 9));
 // слоти
 let r = validateSlots(doc, good); t('5 шаблонні тексти проходять', r.ok && Object.values(r.slots).every(s => !s.fallback), r.errors);
 const id1 = items[0].action.slot.id, pid1 = items[0].project_id;

@@ -51,6 +51,9 @@ function validateDoc(doc) {
     if (!a.slot || !a.slot.id) bad(10, s.project_id + ': немає слота');
   });
   if (ids.length !== new Set(ids).size) bad(9, 'дубль проєкту в історіях');
+  var tl = ac && ac.tail;
+  if (!tl || !Array.isArray(tl.waiting) || !Array.isArray(tl.other)) bad(1, 'actions.tail відсутній (Н-2)');
+  else ['waiting', 'other'].forEach(function (k) { tl[k].forEach(function (w) { if (ids.indexOf(w.project_id) >= 0) bad(9, 'tail.' + k + ' повторює історію ' + w.project_id); }); });
   (doc.group_actions || []).forEach(function (ga) {
     if (ga.kind === 'acts_group') (ga.items || []).forEach(function (i) { if (ids.indexOf(i.project_id) >= 0) bad(9, 'група актів повторює історію ' + i.project_id); });
   });
