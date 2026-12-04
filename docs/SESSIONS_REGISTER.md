@@ -38,5 +38,6 @@
 | Штаб-3 · Вик-3.1 | `session_01RSwaMSgWHKZiKpn5bmk2oF` (W6.2 крок 2 SQL) | Штаб-3 | в роботі |
 | Штаб-3 · Вик-3.2 | `session_01RSwaMT1kQo1zbGuzSieCw9` (W6.2 крок 4 фронтенд) | Штаб-3 | в роботі |
 | Штаб-3 · Вик-3.3 | `session_01RSwaMU9ZkEGdd48Uh7cjnA` (W15.4 M3) | Штаб-3 | в роботі |
+| Штаб-3 · Вик-3.4 | не створено (стартовий промпт — `START_PROMPT_W6_2_STEP3.md`; W6.2 крок 3, шлюз) | Штаб-3 | очікує запуску власником |
 
 Сесії `session_01RSwaMQbSN83se7TtMgySaq` («Креслення квартири») і `session_01RSwaMRKArRtN22nRCXt8cR` («Відео») — не штаб ARCHI, номерів не мають.
