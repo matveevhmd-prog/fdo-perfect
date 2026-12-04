@@ -24,7 +24,7 @@ export async function getPage(page, projectId) {
   const cfg = await loadConfig();
   if (!cfg.gateway_url) throw new ApiError('nogateway');
   const w = tg();
-  const body = { schema: 'miniapp/1', page, init_data: (w && w.initData) || '' };
+  const body = { schema: 'miniapp/1', page, initData: (w && w.initData) || '' };
   if (projectId) body.project_id = projectId;
   let res;
   try {

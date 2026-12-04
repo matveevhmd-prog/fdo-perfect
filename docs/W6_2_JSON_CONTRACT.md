@@ -36,7 +36,7 @@
 ```
 • `as_of` = F-28 «Дані оновлено» (`project_metrics.data_updated_at`, для портфеля — максимум по проєктах); фронтенд друкує «Дані оновлено ДД.ММ.РРРР» (п. 26, 53). Сьогодні в `koshtorys_tab_data*` поле зветься `data_updated_at` (timestamptz), у `archi_brief_doc` — `meta.data_date`: шлюз приводить до `as_of`.
 • Помилка: `{"ok": false, "denied": true, "reason": "role|access"}` (так уже віддає `koshtorys_tab_data`). Роль `executor` на сторінку «Брифінг» → `denied` (п. 32, 39, 54).
-• `company_id` і `role` шлюз бере з `user_access` за підписаним `initData`, не з тіла запиту (план §6.3). У кроці 4 фронтенд їх не надсилає.
+• `company_id` і `role` шлюз бере з `user_access` за підписаним `initData`, не з тіла запиту (план §6.3). У кроці 4 фронтенд їх не надсилає. Формат запиту фронтенд → шлюз: `POST {schema:"miniapp/1", page, project_id?, initData}` (поле `initData` — як читає вебхук `demo-archi-miniapp-api`; уточнено 04.12.2026).
 
 ### 1.2. Клітинка показника (`cell`) — для таблиць «План / Факт / Прогноз / Різниця»
 ```json
