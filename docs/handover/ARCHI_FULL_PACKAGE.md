@@ -85,7 +85,7 @@
 
 ---
 
-<!-- SOURCE docs/handover/00_START_HERE.md sha256=ab80585f70e387857281d81f71291d9dd14d9974250b9d8952dde3f7207be18c bytes=13427 -->
+<!-- SOURCE docs/handover/00_START_HERE.md sha256=9e8d6f4e9d425e04181899b1c454c8b359cf27604bf58267ce2aa0239d8b6a8a bytes=13427 -->
 **Джерело: `docs/handover/00_START_HERE.md` — Навігація, стан, чек-лист передачі**
 
 # ARCHI — пакет передачі розробки IT-компанії
@@ -144,7 +144,7 @@ ARCHI — це **контроль майбутньої рентабельнос�
 | `docs/ARCHI_Obraz_Idealnoho_Rezultatu.md` | методологія й концепція |
 | `docs/W1_DESIGN.md` | дизайн багатоклієнтності (company_id, ролі, пороги на клієнта) |
 | `docs/EVM_CLASSIC_PLAN.md`, `docs/EVM_CLASSIC_DESIGN.md` | окрема гілка «EVM (класичний)» |
-| `docs/NODE_MAP.md` | карта 199 вузлів core workflow (генерується скриптом) |
+| `docs/NODE_MAP.md` | карта 202 вузлів core workflow (генерується скриптом) |
 | `docs/FEATURE_IDEAS.md` | ідеї власника: ARCHI у чаті проєкту, виконавці |
 | `docs/OWNER_MORNING_TEST.md` | тест для власника: 4 дії + 10 питань |
 | `SECURITY.md` | відомі ризики безпеки й прийняті рішення |
@@ -160,7 +160,7 @@ ARCHI — це **контроль майбутньої рентабельнос�
 |---|---|---|
 | Фаза | Робочий прототип на демо-даних; **реальних клієнтів немає**. Мета — три перші клієнти без переробки архітектури | `CLAUDE.md` п. 20 |
 | Дані в системі | Усі вигадані демо-дані з арифметично порахованими значеннями (SQL); це свідомий актив для показів, не дефект | `CLAUDE.md` п. 18 |
-| Стек | n8n Cloud (логіка, 199 вузлів у core), Supabase Postgres (дані й обчислення), Telegram (бот і Mini App), Anthropic Claude (чат, брифінг), OpenAI gpt-4o (звіти, імпорт, фото, голос) | `TECH_SPEC` §6 |
+| Стек | n8n Cloud (логіка, 202 вузлів у core), Supabase Postgres (дані й обчислення), Telegram (бот і Mini App), Anthropic Claude (чат, брифінг), OpenAI gpt-4o (звіти, імпорт, фото, голос) | `TECH_SPEC` §6 |
 | Багатоклієнтність | База готова (`company_id`, ключ `(company_id, project_id)`, ролі в `user_access`, пороги на клієнта). **Ізоляцію доведено тестом на рівні БД; на рівні n8n — ні.** RLS свідомо вимкнений до першого платного клієнта | `RELEASE_PLAN` §165–§171, `CLAUDE.md` п. 28 |
 | Безпека | Відкриті свідомі ризики: токен бота в живому workflow, RLS вимкнений. Авторизація з таблиці `user_access` реалізована в n8n 03.11.2026, але в Telegram не прогнана (до цього чат і WR-бот були без allowlist, `SECURITY.md` п. 7). Рішення власника: токен міняти останнім кроком перед презентацією першому клієнтові | `SECURITY.md`, `CLAUDE.md` п. 25, 28 |
 | Реліз | Дат релізів і показів немає (скасовано власником) | `CLAUDE.md` п. 24, 26 |
@@ -180,7 +180,7 @@ ARCHI — це **контроль майбутньої рентабельнос�
 | 8 | Юрист: пункт договору про згоду на знеособлені патерни, строки зберігання знань із чатів | `CLAUDE.md` п. 28, OD-20 |
 
 ## 7. Як перевірити, що середовище живе (перші 2 години)
-1. Відкрити `docs/NODE_MAP.md` і порівняти з живим core workflow `CKwCsGIwyw9feCY5` у n8n (`activeVersionId` `e1176fb0-c3f8-499d-82bd-fac02c2a8c98`, 199 вузлів на 25.11.2026, §222; раніше §190). Якщо розходяться — довіряти живому n8n, експорт перезробити (правило `CLAUDE.md`).
+1. Відкрити `docs/NODE_MAP.md` і порівняти з живим core workflow `CKwCsGIwyw9feCY5` у n8n (`activeVersionId` `2c269e07-e5f8-447b-a314-7b8cefc9ad08`, 202 вузлів на 25.11.2026, §222; раніше §190). Якщо розходяться — довіряти живому n8n, експорт перезробити (правило `CLAUDE.md`).
 2. У боті `@archi_demo_bot` пройти `docs/OWNER_MORNING_TEST.md` (15 хв).
 3. Запустити `python3 scripts/check_docs.py` — очікується 0 помилок.
 4. Запустити незалежну звірку F-02, F-13, F-15 з сирих таблиць проти `project_metrics` (запит у `docs/CTO_CHECKPOINT_PROMPT.md`, перевірка C-3).
@@ -465,7 +465,7 @@ Q1–Q10 (LOCKED): що відбувається; де запалає; чи по
 
 ---
 
-<!-- SOURCE docs/handover/02_BUSINESS_REQUIREMENTS.md sha256=b731750ef29a7404f3778071eefd47a053978fc3692e153a15cb3c8069a20561 bytes=32775 -->
+<!-- SOURCE docs/handover/02_BUSINESS_REQUIREMENTS.md sha256=c6a1982f15e84e141562adf48eb3f54186f6917708c74be59c7fa4edec1ac2b5 bytes=32775 -->
 **Джерело: `docs/handover/02_BUSINESS_REQUIREMENTS.md` — Бізнес-вимоги**
 
 # ARCHI — бізнес-вимоги
@@ -654,7 +654,7 @@ Q1–Q10 (LOCKED): що відбувається; де запалає; чи по
 |---|---|---|---|
 | RK-1 | Реальних клієнтів ще не було: вимір ефекту, ціни й навантаження невідомі | висока невизначеність | [Припущення] ціна $500/міс. не перевірена ринком |
 | RK-2 | Токен бота в живому n8n; RLS вимкнений; резолвер ролей `user_access` у n8n не прогнаний у Telegram | витік або неавторизований доступ | свідомо прийнято до першого платного клієнта (п. 25, 28) |
-| RK-3 | Монолітний workflow (199 вузлів) складно тестувати й супроводжувати | швидкість змін, регресії | OD-14 |
+| RK-3 | Монолітний workflow (202 вузлів) складно тестувати й супроводжувати | швидкість змін, регресії | OD-14 |
 | RK-4 | Якість прогнозу = якість звіту ПМа; без свіжого звіту прогнозу немає | знижується цінність | сигналу немає; показується дата оновлення |
 | RK-5 | Залежність від LLM (Anthropic, OpenAI): вартість, зміна поведінки | якість звітів і брифінгу | кодова валідація чисел, шаблони-запас |
 | RK-6 | Персональні дані у знаннях із чатів (замовник, підрядники) | юридичний ризик | потрібен юрист до першого клієнта (OD-20) |
@@ -686,7 +686,7 @@ Q1–Q10 (LOCKED): що відбувається; де запалає; чи по
 
 ---
 
-<!-- SOURCE docs/handover/03_TECHNICAL_CTO.md sha256=f0a3bd2992bc59eef710de3249ac10cf25924f77011ac7c6a21e70a3164835c4 bytes=37697 -->
+<!-- SOURCE docs/handover/03_TECHNICAL_CTO.md sha256=30c35584064054404bc2daa4f3c42dfbe7b0479a9371114312fbdd3264bcaa74 bytes=37825 -->
 **Джерело: `docs/handover/03_TECHNICAL_CTO.md` — Технічний документ для CTO**
 
 # ARCHI — технічний документ для CTO
@@ -696,12 +696,12 @@ Q1–Q10 (LOCKED): що відбувається; де запалає; чи по
 | Питання | Відповідь |
 |---|---|
 | Що це | Оркестраційний шар над проєктними даними: план + факт + прогноз → метрики, сигнали, відповіді |
-| Де логіка | n8n Cloud: core workflow на 199 вузлів, плюс 3 допоміжні workflow. Обчислення — в SQL (Supabase Postgres) і частково в Code-вузлах n8n |
+| Де логіка | n8n Cloud: core workflow на 202 вузлів, плюс 3 допоміжні workflow. Обчислення — в SQL (Supabase Postgres) і частково в Code-вузлах n8n |
 | Де дані | Supabase проєкт `bxawceksdkqlbkdgjvyz`, схема `public` |
 | Клієнтські канали | Telegram-бот (чат, звіт, імпорт, брифінг), Telegram Mini App (Owner View, Weekly Render), xlsx |
 | LLM | Anthropic `claude-sonnet-4-6` (чат, брифінг), OpenAI `gpt-4o` (звіт, імпорт, зустрічі, фото), OpenAI transcribe (голос) |
 | Стан | Прототип на демо-даних; один демо-тенант; безпека — свідомі прийняті ризики (розділ 9) |
-| Найбільші технічні питання | Моноліт на 199 вузлів в n8n (OD-14); частина формул ще поза SQL (W1.8); безпека (токен, RLS); відсутність автотестів на більшості вузлів; відсутність моніторингу |
+| Найбільші технічні питання | Моноліт на 202 вузлів в n8n (OD-14); частина формул ще поза SQL (W1.8); безпека (токен, RLS); відсутність автотестів на більшості вузлів; відсутність моніторингу |
 | Перша рекомендація | Розділ 12 |
 
 ## 2. Архітектура
@@ -731,7 +731,7 @@ Q1–Q10 (LOCKED): що відбувається; де запалає; чи по
 | Компонент | Ідентифікатор | Примітка |
 |---|---|---|
 | n8n | `osbbcopilot.app.n8n.cloud` | хмарний; проєкт власника |
-| Core workflow | `CKwCsGIwyw9feCY5` «DEMO Archi Agent» | `activeVersionId` `1e4459ea-caca-4bdf-83f2-e2cd3a8cbaa5` (W6.5a нічна тема, 26.11.2026, §223; попередня `e1176fb0-c3f8-499d-82bd-fac02c2a8c98`, 199 вузлів (W2.3, 25.11.2026, §222; раніше 4a5df71b, V10, 11.11.2026, §190; раніше 978db8b8 DR-14; відкат — попередня версія `a4c89c3c`, на 2 вузли менше) (05.11.2026) |
+| Core workflow | `CKwCsGIwyw9feCY5` «DEMO Archi Agent» | `activeVersionId` `2c269e07-e5f8-447b-a314-7b8cefc9ad08` (W15.4 M4: чат Q1 читає `archi_brief_doc`, 05.12.2026, §263; попередня `1e4459ea-caca-4bdf-83f2-e2cd3a8cbaa5`: W6.5a нічна тема, 26.11.2026, §223; попередня `e1176fb0-c3f8-499d-82bd-fac02c2a8c98`, 202 вузлів (W2.3, 25.11.2026, §222; раніше 4a5df71b, V10, 11.11.2026, §190; раніше 978db8b8 DR-14; відкат — попередня версія `a4c89c3c`, на 2 вузли менше) (05.11.2026) |
 | Koshtorys Ingest | `K6smBd5xWZLWx9rr` | 16 вузлів, активна `cf904641`; експорт `workflows/Archi_Koshtorys_Ingest_K6sm.json`; спадковий адаптер |
 | Document Intake | `RC7HNVlJtuPLtvYV` | 5 вузлів, `d86d127a`; експорт `workflows/Archi_Document_Intake_RC7H.json` |
 | **Error Alert** | `JZ5htUtbMaWTagoC` «ARCHI: Error Alert» | 2 вузли (`Error Trigger` → `Alert Operator`), опублікований; Error Workflow для core і Morning Brief; надсилає оператору workflow, вузол, помилку (до 300 символів), id виконання |
@@ -878,7 +878,7 @@ Manual Test → Test Recipient ──────┴─► Load Brief → Build 
 | № | Борг | Вузол карти |
 |---|---|---|
 | T-1 | Формули/пороги/кольори частково в n8n і браузері, не в SQL | W1.8 |
-| T-2 | Моноліт 199 вузлів; код у JSON, а не у файлах | W8.1, W8.2 |
+| T-2 | Моноліт 202 вузлів; код у JSON, а не у файлах | W8.1, W8.2 |
 | T-3 | ~~DDL на кожне повідомлення~~ **усунено:** вузли `WR: Ensure Mode Table` і `WR: Ensure Plan Table` виконують лише `SELECT 1 AS ok` (експорт core `a4c89c3c`, перевірка аудитом 05.11.2026); самі вузли — зайві, можна видалити | W1.6 |
 | T-4 | 21 Postgres-вузол інтерполює `'{{ … }}'` (лише `chat.id` і регулярно перевірений `project_id`); за кодом ризик низький, параметризація не планується (рішення `RELEASE_PLAN` §117, варіант A) | W1.6 |
 | T-5 | `WR: Schedule Reminder (Fri 10:00)` без вихідних з'єднань: нагадування не надсилається (D1) | W5.3 |
@@ -915,7 +915,7 @@ Manual Test → Test Recipient ──────┴─► Load Brief → Build 
 4. Запустити `sql/tests/w1_5_threshold_override.sql` у SQL Editor.
 5. Перевірити автозапуск ранкового брифінгу 08:30 за київським часом (`executions` workflow `J3Oqcaa2YBEsVSng`, `owner_prefs.last_sent_on`).
 **Далі за залежностями карти:** W1.8 (формули в SQL) → W1.2/W1.4 завершення → W2 (модуль плану в ARCHI) → W3.10 (імпорт XLSX/CSV) → W4.5/W8 (інженерія, продуктивність) → W6.1/W6.4 (drill-down, вкладка EVM) → W10 (знання проєкту) → W11. Порядок обґрунтовано: усе, що зберігає дані клієнтів, залежить від W1.
-**Рішення OD-14 (n8n чи власний бекенд).** Рекомендація: не вирішувати до завершення W1–W3. Критерії для рішення (G5): кількість клієнтів, вартість підтримки, ролі й RLS, навантаження, тестованість, прив'язка до вендора. Аргументи за міграцію, відомі з коду: 199 вузли в одному workflow, код у JSON, DDL на кожне повідомлення, обмежена тестованість. Аргументи проти: працююча бізнес-логіка зашита у вузлах, а SQL-ядро (`archi_*`, `evm_*`) переносимо без змін. [Припущення] SQL-ядро — найцінніша переносима частина.
+**Рішення OD-14 (n8n чи власний бекенд).** Рекомендація: не вирішувати до завершення W1–W3. Критерії для рішення (G5): кількість клієнтів, вартість підтримки, ролі й RLS, навантаження, тестованість, прив'язка до вендора. Аргументи за міграцію, відомі з коду: 202 вузли в одному workflow, код у JSON, DDL на кожне повідомлення, обмежена тестованість. Аргументи проти: працююча бізнес-логіка зашита у вузлах, а SQL-ядро (`archi_*`, `evm_*`) переносимо без змін. [Припущення] SQL-ядро — найцінніша переносима частина.
 **Що переносимо найпершим:** `archi_recalc*`, вʼю й функції — вони вже в Postgres і не залежать від n8n.
 
 
@@ -4980,7 +4980,7 @@ DATA TOTAL    Postgres/Supabase: company_id у кожній таблиці; RLS-
 
 ---
 
-<!-- SOURCE docs/ARCHI_TECH_SPEC_v3_1.md sha256=8e26f74f6b0ca0c5813d8ee4ea757ddbdd11a91559a86c79960e6e2b017071cb bytes=46270 -->
+<!-- SOURCE docs/ARCHI_TECH_SPEC_v3_1.md sha256=2b01c7afba39cc99e9b640493e54572cbf4738a2d2fe7494fd62ddc30495550a bytes=46414 -->
 **Джерело: `docs/ARCHI_TECH_SPEC_v3_1.md` — Технічна специфікація v3.1**
 
 # ARCHI — ТЕХНІЧНА СПЕЦИФІКАЦІЯ v3.1
@@ -5200,7 +5200,7 @@ numeric, note — FORMULAS §6), `payment_schedule` (RLS увімкнено), `r
 | Компонент | ID |
 |---|---|
 | n8n | `osbbcopilot.app.n8n.cloud` |
-| Core workflow | `CKwCsGIwyw9feCY5`, `1e4459ea-caca-4bdf-83f2-e2cd3a8cbaa5` (W6.5a нічна тема, 26.11.2026, §223; попередня `e1176fb0-c3f8-499d-82bd-fac02c2a8c98` (W2.3, §222, 199 вузлів; попередня `8f4a823f-3fd5-491b-a60c-50116b40cfbf`: П2h, §204; попередня `77dd745b-3589-4ac8-a207-3726ce25a98a`: П2g; попередня `17c47202-2baf-457e-a201-20b4e7236667`: W1.8 крок 3, §203; попередня `730b080f-3a60-4703-adbc-e5f3b613a79c`, П2f.2: діагностика блоку «Висновок»; попередня `3cd872a8-49a4-4a34-be8a-18509fb77e74` (П2f.1: Sanitize без відкидання блоку; попередня `db831301-d3fd-40c2-b49f-035a12c7845c` (19.11.2026, 197 вузлів, П2f: B-28, дії по маршрутах, розбиття повідомлень, §202; раніше `a42e90b8-3c61-4613-8174-0d77ee720ccd` (17.11.2026, 197 вузлів, П2e крок 1: Sonnet 4.6, 2400 токенів, розбір обірваного JSON, §200; раніше `d9496182-7b70-4150-8808-1618a53f4e62` П2e: ШІ-аналітик картки чату, дата оновлення по проєкту; версія `918ee03b-2f3c-4330-af0e-6938074f1eeb` з haiku-5-5 опублікована і відкочена того ж дня, 400 «temperature is deprecated»; раніше `34f82ff5-89dd-4c6f-bd8e-8de89a229cba` 16.11.2026, П2d: потреба блокера в промпті картки, §198; потреба блокера в промпті картки, §198; раніше `d04ef8a0-edf0-4fc7-af08-2471d859a310` 15.11.2026, П2c, §197; раніше `5b0dd3e2-3afe-47f0-adee-05299acc3da1` 15.11.2026, П2b: картка чату від коду, B-17 валідатор відповіді чату, §196; раніше `c9a11286-ba6d-4406-a832-61917a7de21b` 13.11.2026, §195; раніше `d97dbabe-a47c-43f7-b832-65ee41820ca3` 13.11.2026, B-20 швидкий Щотижневий рендер; раніше `4a5df71b-ba97-42a8-bbdd-179ce53fdfeb` 11.11.2026, V10, §190; раніше `eb57069b-a23e-4879-959f-9c0516c178d9` 08.11.2026 (V5 формат чисел, V9; §191–§192); раніше `978db8b8-1193-4db9-acb7-84cd21d61214` 05.11.2026, DR-14; раніше `a4c89c3c-3892-40d0-91e6-7e9ba5eb49d9` 04.11.2026, 191 вузол, W1.5; ще раніше `40abff53` 03.11.2026, 179 вузлів; §160; попередня `bc449cbd`, 30.10.2026, §141) |
+| Core workflow | `CKwCsGIwyw9feCY5`, `2c269e07-e5f8-447b-a314-7b8cefc9ad08` (W15.4 M4: чат Q1 читає `archi_brief_doc`, 202 вузли, 05.12.2026, §263; попередня `9d5c163d-3399-4d6f-92f5-340205cf6b55`; W6.5a нічна тема, 26.11.2026, §223; попередня `e1176fb0-c3f8-499d-82bd-fac02c2a8c98` (W2.3, §222, 199 вузлів; попередня `8f4a823f-3fd5-491b-a60c-50116b40cfbf`: П2h, §204; попередня `77dd745b-3589-4ac8-a207-3726ce25a98a`: П2g; попередня `17c47202-2baf-457e-a201-20b4e7236667`: W1.8 крок 3, §203; попередня `730b080f-3a60-4703-adbc-e5f3b613a79c`, П2f.2: діагностика блоку «Висновок»; попередня `3cd872a8-49a4-4a34-be8a-18509fb77e74` (П2f.1: Sanitize без відкидання блоку; попередня `db831301-d3fd-40c2-b49f-035a12c7845c` (19.11.2026, 197 вузлів, П2f: B-28, дії по маршрутах, розбиття повідомлень, §202; раніше `a42e90b8-3c61-4613-8174-0d77ee720ccd` (17.11.2026, 197 вузлів, П2e крок 1: Sonnet 4.6, 2400 токенів, розбір обірваного JSON, §200; раніше `d9496182-7b70-4150-8808-1618a53f4e62` П2e: ШІ-аналітик картки чату, дата оновлення по проєкту; версія `918ee03b-2f3c-4330-af0e-6938074f1eeb` з haiku-5-5 опублікована і відкочена того ж дня, 400 «temperature is deprecated»; раніше `34f82ff5-89dd-4c6f-bd8e-8de89a229cba` 16.11.2026, П2d: потреба блокера в промпті картки, §198; потреба блокера в промпті картки, §198; раніше `d04ef8a0-edf0-4fc7-af08-2471d859a310` 15.11.2026, П2c, §197; раніше `5b0dd3e2-3afe-47f0-adee-05299acc3da1` 15.11.2026, П2b: картка чату від коду, B-17 валідатор відповіді чату, §196; раніше `c9a11286-ba6d-4406-a832-61917a7de21b` 13.11.2026, §195; раніше `d97dbabe-a47c-43f7-b832-65ee41820ca3` 13.11.2026, B-20 швидкий Щотижневий рендер; раніше `4a5df71b-ba97-42a8-bbdd-179ce53fdfeb` 11.11.2026, V10, §190; раніше `eb57069b-a23e-4879-959f-9c0516c178d9` 08.11.2026 (V5 формат чисел, V9; §191–§192); раніше `978db8b8-1193-4db9-acb7-84cd21d61214` 05.11.2026, DR-14; раніше `a4c89c3c-3892-40d0-91e6-7e9ba5eb49d9` 04.11.2026, 191 вузол, W1.5; ще раніше `40abff53` 03.11.2026, 179 вузлів; §160; попередня `bc449cbd`, 30.10.2026, §141) |
 | Koshtorys Ingest | `K6smBd5xWZLWx9rr` (JSON не в репо; з 17.10.2026 — 16 нод, гілка `AN:` для вкладок `<id>-АН`, RELEASE_PLAN §64). **29.10.2026:** гілка `AN:` (7 вузлів, збережена 17.10.2026) лишалась неопублікованою (активна була `84a8e8b0` від 11.10.2026); опубліковано `f2eb3887` 29.10.2026 за рішенням власника (§135), відкат — `84a8e8b0`. Перевірка `кошторис DEMO-0X-АН` у Telegram — відкрито | **29.10.2026, §139:** `AN: Read Tab` — `onError: continueRegularOutput` (відсутня вкладка → повідомлення «Вкладку … не знайдено»), активна версія `cf904641`, відкат `f2eb3887`.
 | Document Intake | `RC7HNVlJtuPLtvYV` (JSON не в репо; live 29.10.2026 — 5 нод) |
 | Sheets Helper | `nGcSyWfuMO7vjTn6` (ручний, inactive, 7 нод; правки Кошторису) |
@@ -7212,22 +7212,22 @@ n8n Cloud `osbbcopilot.app.n8n.cloud` (credentials: «Postgres account» `9RgEys
 
 ---
 
-<!-- SOURCE docs/NODE_MAP.md sha256=b22cbf9cf3a6c853a9e28d569a6a7fa41b59c33d35ad91fb71e9266836d22da1 bytes=20199 -->
+<!-- SOURCE docs/NODE_MAP.md sha256=255a58eba2cfaf45b06d40937f210eabc1c6c6264009024f563562537a65b19e bytes=20393 -->
 **Джерело: `docs/NODE_MAP.md` — Карта вузлів core workflow (генерується)**
 
 # ARCHI — карта вузлів core workflow (згенеровано)
 
 > **Не редагувати руками.** Джерело — `workflows/DEMO_Archi_Agent_Core.json`; генератор — `scripts/gen_node_map.py` (`CLAUDE.md` п. 14, рішення 6).
-> Workflow `CKwCsGIwyw9feCY5`, `versionId 1e4459ea-caca-4bdf-83f2-e2cd3a8cbaa5`, вузлів: 199, груп за префіксом: 11.
+> Workflow `CKwCsGIwyw9feCY5`, `versionId 2c269e07-e5f8-447b-a314-7b8cefc9ad08`, вузлів: 202, груп за префіксом: 11.
 
 ## Типи вузлів
 
 | Тип | Кількість |
 |---|---|
 | `postgres` | 52 |
-| `telegram` | 43 |
-| `code` | 41 |
-| `if` | 24 |
+| `telegram` | 44 |
+| `code` | 42 |
+| `if` | 25 |
 | `respondToWebhook` | 8 |
 | `webhook` | 5 |
 | `set` | 4 |
@@ -7431,16 +7431,16 @@ n8n Cloud `osbbcopilot.app.n8n.cloud` (credentials: «Postgres account» `9RgEys
 | Xlsx: Is Valid InitData | `if` | Xlsx: Validate InitData | [0] Resolve Company (Xlsx), [1] Respond Xlsx Unauthorized |
 | Xlsx: Validate InitData | `code` | Xlsx Export Webhook | Xlsx: Is Valid InitData |
 
-## (без префікса) (61)
+## (без префікса) (64)
 
 | Вузол | Тип | Звідки | Куди |
 |---|---|---|---|
 | Attach Company (Telegram) | `code` | Has Access (Telegram) | WR: Ensure Mode Table, Doc Intake: Is Set Command?, Doc Intake: Is Contract Content?, KP Log: Is Count Command? |
 | Attach Koshtorys Block | `code` | AN: Attach Block | Is Chat Request? |
-| Attach Meeting Log | `code` | Fetch Meeting Log (Chat) | Build Request Body |
+| Attach Meeting Log | `code` | Fetch Meeting Log (Chat) | Is Q1 Brief? |
 | Build MiniApp Data | `code` | AN: Split Stage Rows | AN: Attach Block |
 | Build MiniApp HTML | `code` | MiniApp Page Webhook | AN: Patch HTML |
-| Build Request Body | `code` | Attach Meeting Log | Send Thinking Ack, Call Anthropic |
+| Build Request Body | `code` | Is Q1 Brief? | Send Thinking Ack, Call Anthropic |
 | Build Status Text | `code` | Fetch Status Metrics | Send Status Reply |
 | Build Weekly Render Data | `code` | Fetch Weekly Snapshots For Grid | Respond Weekly Render Data |
 | Build Weekly Render HTML | `code` | Weekly Render Page Webhook | Respond Weekly Render HTML |
@@ -7463,12 +7463,14 @@ n8n Cloud `osbbcopilot.app.n8n.cloud` (credentials: «Postgres account» `9RgEys
 | Is Fixed Question? | `if` | Sanitize Reply | [0] Send Reply (Questions), [1] Send Reply |
 | Is Owner View Request? | `if` | Is Questions Menu? | [0] Send MiniApp Open Button, [1] Fetch KP Log Sum (Chat) |
 | Is Parallel Cmd? | `if` | WR: Determine Route | [1] WR: Is WR Flow? |
+| Is Q1 Brief? | `if` | Attach Meeting Log | [0] Render Q1 Brief, [1] Build Request Body |
 | Is Questions Menu? | `if` | Is Weekly Render Request? | [0] Send Questions Menu, [1] Is Owner View Request? |
 | Is Status Command? | `if` | WR: Is WR Flow? | [0] Fetch Status Metrics, [1] Is Weekly Render Request? |
 | Is Valid InitData | `if` | Validate InitData | [0] Resolve Company (Owner View), [1] Respond Unauthorized |
 | Is Weekly Render Request? | `if` | Is Status Command? | [0] Send Weekly Render Button, [1] Is Questions Menu? |
 | MiniApp Data Webhook | `webhook` | — | Validate InitData |
 | MiniApp Page Webhook | `webhook` | — | Build MiniApp HTML |
+| Render Q1 Brief | `code` | Is Q1 Brief? | Send Q1 Brief |
 | Resolve Company (Owner View) | `postgres` | Is Valid InitData | Has Access (Owner View) |
 | Resolve Company (Telegram) | `postgres` | Telegram Trigger | Has Access (Telegram) |
 | Resolve Company (Weekly Render) | `postgres` | WR-Render: Is Valid InitData | Has Access (Weekly Render) |
@@ -7485,6 +7487,7 @@ n8n Cloud `osbbcopilot.app.n8n.cloud` (credentials: «Postgres account» `9RgEys
 | Send Access Denied | `telegram` | Has Access (Telegram) | — |
 | Send LLM Fallback | `telegram` | Call Anthropic | — |
 | Send MiniApp Open Button | `telegram` | Is Owner View Request? | — |
+| Send Q1 Brief | `telegram` | Render Q1 Brief | — |
 | Send Questions Menu | `telegram` | Is Questions Menu? | — |
 | Send Reply | `telegram` | Is Fixed Question? | — |
 | Send Reply (Questions) | `telegram` | Is Fixed Question? | — |
@@ -7540,10 +7543,12 @@ message — залежить від advice.action_type, до 320 символі�
 
 ---
 
-<!-- SOURCE README.md sha256=a8bb50048ec5426e3544b0c22006ceec409709dfe759fe18c9969ca24c23c3fc bytes=12498 -->
+<!-- SOURCE README.md sha256=c47fe37d3e71abb849f96a97737bb0f8c3b29f5489baad84f2256c1b084b9b96 bytes=12724 -->
 **Джерело: `README.md` — Корінь репозиторію: стан і навігація**
 
 # ARCHI — репозиторій продукту
+
+**Доповнення 05.12.2026 (`RELEASE_PLAN` §263):** core `2c269e07-e5f8-447b-a314-7b8cefc9ad08` (202 вузли; W15.4 M4: чат Q1 читає `archi_brief_doc`, відкат `9d5c163d-3399-4d6f-92f5-340205cf6b55`).
 
 **Доповнення 25.11.2026 (`RELEASE_PLAN` §221):** Supabase — проєкти 22-24, 24-11, 24-37, 24-52 перенесено в компанію `ARCHIVE` (п. 49); відкат `sql/2026-11-25_archive_4_projects_p49_rollback.sql`. n8n без змін.
 
@@ -7765,7 +7770,7 @@ release-плані).
 
 ---
 
-<!-- SOURCE docs/RELEASE_PLAN.md sha256=ebbbaac76d48c8ccf0a56f4a012c7766c7319714ab5927f5d548b27c46f8744e bytes=846873 -->
+<!-- SOURCE docs/RELEASE_PLAN.md sha256=2aa19b7fdd97e65b3a7ce539b1dcee643cbf51c703a0322d9ce8b68fdd61c1ba bytes=848432 -->
 **Джерело: `docs/RELEASE_PLAN.md` — Журнал усіх робіт і перевірок (розділи 1–199, найновіше в кінці)**
 
 # ARCHI — план від релізу назад до сьогодні (13.09.2026)
@@ -11074,12 +11079,14 @@ P0 1 · P1 5 · P2 11; інваріанти 3/5. Живий `27350d38` = реп�
 **Перевірка (офлайн, живий документ DEMO 05.12.2026, розрахунок скриптом):** `node scripts/chat_card/verify_q1_doc.js <doc.json>` — 10 з 10 проєктів: колір, «в межах плану», різниця прибутку, тексти дій = SQL, групи 5+4+1 і статуси 5+5 = 10; розбіжностей 0; `validateDoc` і `validateRender` — 0 помилок; `node tests/brief_validate/run.js` — 36/36.
 **Спостереження (не дефект M4):** `validateChat` на готовому брифінгу дає хибні спрацювання («План проєктів: 18,7%» читається як «18 проєктів»; ⛔ у історії DEMO-01 при green у переліку) — призначений для вільного тексту моделі, у Q1 (A) не застосовується.
 **Не перевірено:** живе виконання Q1 у Telegram (`/start`, одне питання, журнал); `Is Q1 Brief?` на реальному повідомленні; credentials нових вузлів (правило 11).
-**Checkpoint:** відкрито — запис у core лише після прямого «так» власника в цій сесії.
+**Виконано живим записом (за «так» власника 05.12.2026):** `update_workflow` → чернетка `2c269e07-e5f8-447b-a314-7b8cefc9ad08` (202 вузли), `publish_workflow` → `activeVersionId` = `2c269e07…`; відкат — `9d5c163d-3399-4d6f-92f5-340205cf6b55`. Звірка до публікації (Python, `get_workflow_details` чернетки): нових вузлів 3, змінених 2 (`Fetch Meeting Log (Chat)`, `Attach Meeting Log`), інші 197 вузлів без змін; `jsCode` `Render Q1 Brief` == надісланому (16 065 символів); запит `Fetch` == старий + `archi_brief_doc`; `connections` змінено лише для `Attach Meeting Log`, `Is Q1 Brief?`, `Render Q1 Brief`; `settings` без змін; credentials: Telegram `Telegram account 4` (`jDGC5deJSU6Bjk2J`) на `Send Q1 Brief`, Postgres без змін; клавіатура `Send Q1 Brief` == `Send Reply (Questions)`. Експорт `workflows/DEMO_Archi_Agent_Core.json` (токен-заглушка, grep токена = 0), `NODE_MAP`, `README`, `TECH_SPEC`, `TRANSITION_PROMPT` оновлено.
+**Відомий побічний ефект:** `archi_brief_doc` обчислюється на кожне повідомлення чату (не лише Q1) через `Fetch Meeting Log (Chat)`; вартість у SQL не виміряно.
+**Checkpoint:** публікацію виконано; **живе виконання Q1 в Telegram не перевірено** (правило 14д) — потрібне питання «Що в нас зараз відбувається?» від власника (окреме «так»).
 
 
 ---
 
-<!-- SOURCE docs/TRANSITION_PROMPT_2026-11-02.md sha256=91cfc4060d3df682fa4f3ee446350109b9ec14e035ddf4cdccd2b3aa3e2c0349 bytes=18984 -->
+<!-- SOURCE docs/TRANSITION_PROMPT_2026-11-02.md sha256=65c0b61dbbf894c294e0d1eb54e8189ececf94f1eaaa05a9a32f2c33a01bd1e3 bytes=19303 -->
 **Джерело: `docs/TRANSITION_PROMPT_2026-11-02.md` — Перехідний промпт v5: живий стан**
 
 # ARCHI — перехідний промпт v5
@@ -11088,6 +11095,8 @@ P0 1 · P1 5 · P2 11; інваріанти 3/5. Живий `27350d38` = реп�
 > **Як читати.** `CLAUDE.md` → `docs/DECISIONS_REGISTER.md` → `docs/ROADMAP_TO_RELEASE.md` → цей файл → `docs/RELEASE_PLAN.md` з кінця. Позначки: **Факт** (перевірено), **[Припущення]**, **Потребує перевірки**. Індекс усіх документів — `docs/README.md`. Перед комітом документації: `python3 scripts/check_docs.py`.
 
 ## 1. Живий стан (02.11.2026)
+
+**Доповнення 17 05.12.2026 (`RELEASE_PLAN` §263):** core `CKwCsGIwyw9feCY5` — `activeVersionId 2c269e07-e5f8-447b-a314-7b8cefc9ad08` (відкат `9d5c163d-3399-4d6f-92f5-340205cf6b55`), 202 вузли; нові `Is Q1 Brief?`, `Render Q1 Brief`, `Send Q1 Brief`; чат Q1 читає `archi_brief_doc`.
 
 **Доповнення 16 05.12.2026 (`RELEASE_PLAN` §258, §259):** Morning Brief `J3Oqcaa2YBEsVSng` — `activeVersionId f5897802-10d2-4f10-825c-b4d3c73672c3` (відкат `8d397667-25d5-4cd8-a4c7-dddc6b190939`), 16 вузлів; змінено лише `Validate And Render` (валідатор W15.8: критерії 1–13, `validateRender`, до 2 повторів, запасний текст із позначкою; сповіщення оператору — вузол `Alert Operator`); Supabase без змін; перевірено на живому `archi_brief_doc(DEMO)` 05.12.2026 (0 помилок), живе виконання 08:30 не перевірено; дірки — §259.
 
