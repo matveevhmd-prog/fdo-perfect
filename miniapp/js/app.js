@@ -9,6 +9,7 @@ import { renderProject } from './pages/project.js';
 import { renderKoshtorys } from './pages/koshtorys.js';
 import { renderBrief } from './pages/brief.js';
 import { renderChat } from './pages/chat.js';
+import { renderProjects } from './pages/projects.js';
 import { renderRaci } from './pages/raci.js';
 
 const app = document.getElementById('app');
@@ -17,7 +18,7 @@ let role = null; // з конверта шлюзу; до першої відпо
 
 const ROUTES = {
   portfolio: { page: 'portfolio', render: renderPortfolio, tab: 'portfolio' },
-  projects: { page: 'portfolio', render: (env, ctx) => renderPortfolio(env, { ...ctx, openProjects: true }), tab: 'projects' },
+  projects: { page: 'portfolio', render: renderProjects, tab: 'projects' },
   project: { page: 'project', render: renderProject, tab: 'projects', needsId: true, back: true },
   koshtorys: { page: 'koshtorys', render: renderKoshtorys, tab: 'projects', needsId: true, back: true },
   raci: { page: 'raci', render: renderRaci, tab: 'projects', needsId: true, back: true },
