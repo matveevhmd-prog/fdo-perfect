@@ -1,0 +1,1 @@
+-- Відкат v2: повернути попередній текст функції (sql/2026-12-05_w7_4_miniapp_evm.sql у коміті до дельти) — функцію ніхто не викликає, або DROP FUNCTION IF EXISTS public.miniapp_evm(uuid, text, text, date); в'ю evm_classic_today: відновити +6 від початку тижня (sql/2026-11-01_evm_classic_f1b_functions.sql, з company_id у живій версії).

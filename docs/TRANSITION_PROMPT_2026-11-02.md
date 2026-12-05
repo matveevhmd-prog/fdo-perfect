@@ -5,7 +5,7 @@
 
 ## 1. Живий стан (02.11.2026)
 
-**Доповнення 17 05.12.2026 (`RELEASE_PLAN` §263):** core `CKwCsGIwyw9feCY5` — `activeVersionId 2c269e07-e5f8-447b-a314-7b8cefc9ad08` (відкат `9d5c163d-3399-4d6f-92f5-340205cf6b55`), 202 вузли; нові `Is Q1 Brief?`, `Render Q1 Brief`, `Send Q1 Brief`; чат Q1 читає `archi_brief_doc`.
+**Доповнення 17 05.12.2026 (`RELEASE_PLAN` §264):** core `CKwCsGIwyw9feCY5` — `activeVersionId 2c269e07-e5f8-447b-a314-7b8cefc9ad08` (відкат `9d5c163d-3399-4d6f-92f5-340205cf6b55`), 202 вузли; нові `Is Q1 Brief?`, `Render Q1 Brief`, `Send Q1 Brief`; чат Q1 читає `archi_brief_doc`.
 
 **Доповнення 16 05.12.2026 (`RELEASE_PLAN` §258, §259):** Morning Brief `J3Oqcaa2YBEsVSng` — `activeVersionId f5897802-10d2-4f10-825c-b4d3c73672c3` (відкат `8d397667-25d5-4cd8-a4c7-dddc6b190939`), 16 вузлів; змінено лише `Validate And Render` (валідатор W15.8: критерії 1–13, `validateRender`, до 2 повторів, запасний текст із позначкою; сповіщення оператору — вузол `Alert Operator`); Supabase без змін; перевірено на живому `archi_brief_doc(DEMO)` 05.12.2026 (0 помилок), живе виконання 08:30 не перевірено; дірки — §259.
 
