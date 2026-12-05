@@ -1,6 +1,0 @@
--- V4(б) мутаційний тест + V5 (проєкт без плану). ЗАПИС у транзакції з примусовим відкатом — виконувати ЛИШЕ за явним «так» власника.
--- Спосіб: DO-блок; в кінці RAISE EXCEPTION 'REHEARSAL OK ...' скасовує все. Перед запуском — SELECT-знімок evm_classic_at і wr_weekly_snapshots (кількість), після — те саме: різниць 0.
--- Сценарій: (1) знімок K = evm_classic_at(DEMO-01); (2) UPDATE wr_weekly_snapshots SET "готовність_pct"=… для DEMO-01 → K2; K2 = K по всіх колонках (EVM інваріантний до ПМа);
---   (3) INSERT evm_package_done (done) для найдешевшого пакета DEMO-01 → EV зріс рівно на budget_uah пакета; CV, CPI, EAC перераховані за тотожностями V2;
---   (4) INSERT project_metrics (проєкт без пакетів, contract_type='stages') → has_baseline=false, bac/pv/ev/ac/cv/sv/cpi/spi/eac/etc/vac/tcpi усі NULL (не 0).
--- Текст DO-блока — як у sql/2026-12-05_w7_4_miniapp_evm_rehearsal.sql (розділ V4b).
