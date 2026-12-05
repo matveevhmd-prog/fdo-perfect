@@ -5,7 +5,7 @@
 
 ## 1. Живий стан (02.11.2026)
 
-**Доповнення 16 05.12.2026 (`RELEASE_PLAN` §258, §259):** Morning Brief `J3Oqcaa2YBEsVSng` — `activeVersionId f5897802-10d2-4f10-825c-b4d3c73672c3` (відкат `8d397667-25d5-4cd8-a4c7-dddc6b190939`), 16 вузлів; змінено лише `Validate And Render` (валідатор W15.8: критерії 1–13, `validateRender`, до 2 повторів, запасний текст із позначкою; сповіщення оператору — вузол `Alert Operator`); Supabase без змін; перевірено на живому `archi_brief_doc(DEMO)` 05.12.2026 (0 помилок), живе виконання 08:30 не перевірено; дірки — §259.
+**Доповнення 16 05.12.2026 (`RELEASE_PLAN` §258, §259):** Morning Brief `J3Oqcaa2YBEsVSng` — `activeVersionId bd06b70c-47aa-42d9-97c3-a92d02f71294` (відкат `f5897802-10d2-4f10-825c-b4d3c73672c3`, раніше `8d397667-25d5-4cd8-a4c7-dddc6b190939`), 16 вузлів; змінено лише `Validate And Render` і `Build Repair Request` (`retry_prompt`) (валідатор W15.8: критерії 1–13, `validateRender`, до 2 повторів, запасний текст із позначкою; сповіщення оператору — вузол `Alert Operator`); Supabase без змін; перевірено на живому `archi_brief_doc(DEMO)` 05.12.2026 (0 помилок), живе виконання 08:30 не перевірено; дірки — §259.
 
 **Доповнення 11 29.11.2026 (`RELEASE_PLAN` §229):** Supabase — функція `archi_morning_brief(uuid,date)` замінена на v3 (нові ключі `deviations[].rows`, `rework[]`, `portfolio.rework`, `facts.comment`); попередня збережена як `archi_morning_brief_pre_v3`; схема таблиць без змін; n8n без змін.
 
