@@ -19,6 +19,7 @@
 | W6.2 | `session_01RSwaMSgWHKZiKpn5bmk2oF`, `session_01RSwaMT1kQo1zbGuzSieCw9` | `node/W6.2-sql-functions`, `node/W6.2-frontend` | в роботі (Штаб-3 · Вик-3.1 крок 2 SQL; Вик-3.2 крок 4 фронтенд; без живих записів до «так» власника) | 04.12.2026 | очікуються PR [W6.2] і звіти |
 | W15.4 | `session_01RSwaMU9ZkEGdd48Uh7cjnA` | `node/W15.4-m3-n8n` | в роботі (Штаб-3 · Вик-3.3 M3 n8n Morning Brief; до «так» власника лише офлайн) | 04.12.2026 | очікуються PR [W15.4] і звіт |
 | W6.2 | `session_01RSwaMTzDR7bwkimF62uUuK` | `node/W6.2-gateway-contract` | закрито (Штаб-3 · Вик-3.4 крок 3: шлюз уже створила паралельна сесія, PR #219 злито 04.12.2026; тут виправлено `initData`, PR #221) | 04.12.2026 | живе приймання з Telegram і крок 5 (Cloudflare Pages) — за окремим «так» власника |
+| W15.9 | `session_01RSwaMTkySbSkTHqqWZ4mQm` | `node/W15.9-reviewer-measure` | на перевірці (Штаб-3 · Вик-3.7; офлайн) | 05.12.2026 | вимір за рубрикою, вартість ревізора, пропозиція порогів; `RELEASE_PLAN` §257 |
 
 Не відображено (потребує окремої звірки, `START_PROMPT_HQ` «Звірка з живим станом»):
 - `session_01RSwaMPiLpJWCgLwo3rzBkb` (W2, «продовження після вкладки в Owner View»; питання власнику «Архівувати 11 сесій?»), `session_01RSwaMRKArRtN22nRCXt8cR` (відео), `session_01RSwaMThbnTPb5nenAdYGFa` (Фаза 3) — вузол карти не підтверджено.
@@ -40,5 +41,6 @@
 | Штаб-3 · Вик-3.2 | `session_01RSwaMT1kQo1zbGuzSieCw9` (W6.2 крок 4 фронтенд) | Штаб-3 | в роботі |
 | Штаб-3 · Вик-3.3 | `session_01RSwaMU9ZkEGdd48Uh7cjnA` (W15.4 M3) | Штаб-3 | в роботі |
 | Штаб-3 · Вик-3.4 | `session_01RSwaMTzDR7bwkimF62uUuK` (W6.2 крок 3 шлюз) | Штаб-3 | закрито |
+| Штаб-3 · Вик-3.7 | `session_01RSwaMTkySbSkTHqqWZ4mQm` (W15.9 вимір) | Штаб-3 | на перевірці |
 
 Сесії `session_01RSwaMQbSN83se7TtMgySaq` («Креслення квартири») і `session_01RSwaMRKArRtN22nRCXt8cR` («Відео») — не штаб ARCHI, номерів не мають.
