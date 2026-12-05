@@ -41,7 +41,7 @@ function goBack() { history.back(); }
 function renderNav(active) {
   clear(nav);
   const items = [['portfolio', '#/portfolio'], ['projects', '#/projects']];
-  if (role === 'owner') items.push(['brief', '#/brief']);
+  if (role === 'owner' || role === 'operator') items.push(['brief', '#/brief']); // як у шлюзі: brief лише owner і operator
   items.push(['chat', '#/chat']);
   items.forEach(([k, href]) => nav.appendChild(
     h('a', { href, 'aria-current': k === active ? 'page' : null }, icon(k, SIZE.nav), D.nav[k])));
@@ -75,6 +75,7 @@ async function show() {
     if (mine !== seq) return;
     clear(app);
     if (e instanceof ApiError && e.kind === 'nogateway') app.appendChild(stateBox(D.noGateway, D.noGatewayHint));
+    else if (e instanceof ApiError && e.kind === 'bad' && (route.name === 'chat' || route.name === 'raci')) app.appendChild(stateBox(D.pending, D.pendingHint));
     else if (e instanceof ApiError && e.kind === 'denied') app.appendChild(stateBox(D.denied, e.detail === 'role' ? D.deniedRole : D.deniedAccess));
     else app.appendChild(stateBox(D.loadFail, null, show));
   }

@@ -32,7 +32,7 @@ export async function getPage(page, projectId) {
   } catch (e) { throw new ApiError('network'); }
   let json;
   try { json = await res.json(); } catch (e) { throw new ApiError('bad'); }
-  if (json && json.ok === false) throw new ApiError('denied', json.reason || null);
+  if (json && json.ok === false) throw new ApiError(json.denied ? 'denied' : 'bad', json.reason || null);
   if (!res.ok || !json || json.ok !== true || typeof json.data !== 'object' || json.data === null) throw new ApiError('bad');
   return json; // конверт: { schema, page, role, company_id, project_id, as_of, ok, data }
 }
