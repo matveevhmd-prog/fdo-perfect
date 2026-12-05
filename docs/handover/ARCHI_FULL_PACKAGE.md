@@ -7761,7 +7761,7 @@ release-плані).
 
 ---
 
-<!-- SOURCE docs/RELEASE_PLAN.md sha256=a5bcdbb13a706e81a3074355683785dd6d4214b6355858acb2c074d20a96b167 bytes=821513 -->
+<!-- SOURCE docs/RELEASE_PLAN.md sha256=e969ce7788df902f86f606d22defce9801fddb066a6b58cf5e9af0b695da299a bytes=822133 -->
 **Джерело: `docs/RELEASE_PLAN.md` — Журнал усіх робіт і перевірок (розділи 1–199, найновіше в кінці)**
 
 # ARCHI — план від релізу назад до сьогодні (13.09.2026)
@@ -11007,6 +11007,7 @@ P0 1 · P1 5 · P2 11; інваріанти 3/5. Живий `27350d38` = реп�
 
 **Що зроблено:** у `miniapp/config.json` вписано `gateway_url` = `https://osbbcopilot.app.n8n.cloud/webhook/demo-archi-miniapp-api` (шлюз §253). Токен Cloudflare збережено в мережевих секретах середовища (форма `request_credential`, значення мені не показується); акаунт `cadb0ed39e4dc6da79f0836077971152` відповідає на API.
 **Не вдалося:** пряме завантаження файлів у Pages через `wrangler` — `Authorization failed 8000013` (завантаження ресурсів іде окремим токеном, проксі середовища підміняє заголовок); створення проєкту з GitHub-джерелом через API — `8000011` (Cloudflare не має доступу до GitHub власника, це робиться лише в браузері). Створений порожній проєкт `archi-miniapp` видалено; у Cloudflare нічого не лишилось розгорнутим.
+**Оновлення 05.12.2026:** власник підключив GitHub у Cloudflare; створено Workers-проєкт `fdo-perfect` (команда `npx wrangler deploy`, корінь `/`), перша збірка опублікувала Worker. Щоб віддавалась лише папка `miniapp/`, а не весь репозиторій, у корінь додано `wrangler.jsonc` (`assets.directory = miniapp`). Що саме віддає опублікована версія без конфігу — не перевірено (`workers.dev` недоступний з контейнера).
 **Далі (дія власника):** Workers & Pages → Create → Pages → Connect to Git → `fdo-perfect`, гілка `main`, каталог виводу `miniapp`, команда збірки порожня. Кнопка бота на новий URL — окреме «так» (крок 5). `bot_username` у `config.json` порожній: ім'я бота не відоме.
 **Checkpoint:** крок 5 відкрито; хостинг ще не розгорнуто.
 
