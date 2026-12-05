@@ -241,6 +241,81 @@
    "gate": false
   },
   {
+   "resp": "brief_9823",
+   "unit": "a1_DEMO-07",
+   "items": [
+    5.0,
+    4,
+    3,
+    3,
+    3,
+    4,
+    3
+   ],
+   "total": 72.0,
+   "gate": true
+  },
+  {
+   "resp": "brief_9823",
+   "unit": "a2_DEMO-03",
+   "items": [
+    5.0,
+    4,
+    3,
+    3,
+    3,
+    4,
+    3
+   ],
+   "total": 72.0,
+   "gate": true
+  },
+  {
+   "resp": "brief_9823",
+   "unit": "a3_DEMO-06",
+   "items": [
+    5.0,
+    4,
+    3,
+    3,
+    3,
+    4,
+    3
+   ],
+   "total": 72.0,
+   "gate": true
+  },
+  {
+   "resp": "brief_9823",
+   "unit": "a4_DEMO-05",
+   "items": [
+    5.0,
+    3,
+    2,
+    3,
+    3,
+    2,
+    3
+   ],
+   "total": 61.0,
+   "gate": true
+  },
+  {
+   "resp": "brief_9823",
+   "unit": "a5_acts",
+   "items": [
+    5.0,
+    3,
+    2,
+    3,
+    2,
+    1,
+    4
+   ],
+   "total": 57.0,
+   "gate": true
+  },
+  {
    "resp": "synthetic_good_p2f",
    "unit": "portfolio",
    "items": [
@@ -317,6 +392,10 @@
   "9693_p2g_live_sonnet46": [
    17,
    19
+  ],
+  "brief_9823": [
+   1,
+   1
   ],
   "synthetic_good_p2f": [
    17,
