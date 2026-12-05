@@ -18,7 +18,9 @@
 | W2.4, W2.7 | `session_01RSwaMSbi3nXhwBQe25gTJw`, `session_01RSwaMTAHsQgWpsz6x1okwg` | `claude/phase3-line-conclusion` | закрито (PR #172 злито 27.11.2026) | 21–25.11.2026 | M5a/M5b/M6, парсер K6sm, K6sm через чернетку версії; `RELEASE_PLAN` §215–§219; не перевірено наживо: затвердження через n8n, шлях нагляду, Telegram |
 | W6.2 | `session_01RSwaMSgWHKZiKpn5bmk2oF`, `session_01RSwaMT1kQo1zbGuzSieCw9` | `node/W6.2-sql-functions`, `node/W6.2-frontend` | в роботі (Штаб-3 · Вик-3.1 крок 2 SQL; Вик-3.2 крок 4 фронтенд; без живих записів до «так» власника) | 04.12.2026 | очікуються PR [W6.2] і звіти |
 | W15.4 | `session_01RSwaMU9ZkEGdd48Uh7cjnA` | `node/W15.4-m3-n8n` | в роботі (Штаб-3 · Вик-3.3 M3 n8n Morning Brief; до «так» власника лише офлайн) | 04.12.2026 | очікуються PR [W15.4] і звіт |
-| W7.4, W6.4 | `session_01RSwaMS2azbhgNCt64yFtEJ` | `node/W7.4-evm-verify` | закрито (Штаб-3 · Вик-3.5: V1–V3, V4а, V7 пройдено; V4б, V5 — після «так»; `miniapp_evm` не застосовано) | 05.12.2026 | PR [W7.4] |
+| W7.4, W6.4 | `session_01RSwaMS2azbhgNCt64yFtEJ` | `node/W7.4-evm-verify` | закрито (Штаб-3 · Вик-3.5: V1–V5, V7 пройдено; `miniapp_evm` застосовано; демо-факти «видано» DEMO-01…10; V6, V8, V9 відкриті) | 05.12.2026 | PR [W7.4] |
+| W15.8 | `session_01RSwaMU96TpXYxWwwgmEb9y` | `node/W15.8-validator-layer1` | в роботі (Штаб-3 · Вик-3.6: код-валідатор, мутаційний набір 13 критеріїв; офлайн; PR #227) | 05.12.2026 | очікуються PR [W15.8] і звіт |
+| W15.9 | `session_01RSwaMTkySbSkTHqqWZ4mQm` | не відомий | в роботі (Штаб-3 · Вик-3.7: вимір якості на золотому наборі, пороги [X],[Y],[Z]; офлайн) | 05.12.2026 | очікуються PR [W15.9] і звіт |
 | W6.2 | `session_01RSwaMTzDR7bwkimF62uUuK` | `node/W6.2-gateway-contract` | закрито (Штаб-3 · Вик-3.4 крок 3: шлюз уже створила паралельна сесія, PR #219 злито 04.12.2026; тут виправлено `initData`, PR #221) | 04.12.2026 | живе приймання з Telegram і крок 5 (Cloudflare Pages) — за окремим «так» власника |
 
 Не відображено (потребує окремої звірки, `START_PROMPT_HQ` «Звірка з живим станом»):
@@ -42,5 +44,7 @@
 | Штаб-3 · Вик-3.3 | `session_01RSwaMU9ZkEGdd48Uh7cjnA` (W15.4 M3) | Штаб-3 | в роботі |
 | Штаб-3 · Вик-3.4 | `session_01RSwaMTzDR7bwkimF62uUuK` (W6.2 крок 3 шлюз) | Штаб-3 | закрито |
 | Штаб-3 · Вик-3.5 | `session_01RSwaMS2azbhgNCt64yFtEJ` (W7.4, W6.4 EVM) | Штаб-3 | закрито |
+| Штаб-3 · Вик-3.6 | `session_01RSwaMU96TpXYxWwwgmEb9y` (W15.8) | Штаб-3 · Вик-3.4 | в роботі |
+| Штаб-3 · Вик-3.7 | `session_01RSwaMTkySbSkTHqqWZ4mQm` (W15.9) | Штаб-3 · Вик-3.4 | в роботі |
 
 Сесії `session_01RSwaMQbSN83se7TtMgySaq` («Креслення квартири») і `session_01RSwaMRKArRtN22nRCXt8cR` («Відео») — не штаб ARCHI, номерів не мають.
