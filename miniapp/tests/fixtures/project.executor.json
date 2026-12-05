@@ -1,0 +1,193 @@
+{
+ "schema": "miniapp/1",
+ "page": "project",
+ "role": "executor",
+ "company_id": "00000000-0000-4000-8000-000000000001",
+ "project_id": "DEMO-07",
+ "as_of": "2026-11-25",
+ "ok": true,
+ "data": {
+  "spent_ready": {
+   "spent_pct": 69.0,
+   "ready_pm_pct": 49.6
+  },
+  "etc": {
+   "plan_hours": 882,
+   "fact_hours": 273.8,
+   "forecast_hours": 580,
+   "gap_hours": -306.2,
+   "tone": {
+    "plan": "green",
+    "fact": "neutral",
+    "forecast": "red",
+    "gap": "red"
+   },
+   "bars": [
+    {
+     "kind": "plan",
+     "label": "За планом",
+     "spent": 608.2,
+     "left": 273.8,
+     "overrun": 0,
+     "total": 882
+    },
+    {
+     "kind": "forecast",
+     "label": "За прогнозом ПМа",
+     "spent": 608.2,
+     "left": 273.8,
+     "overrun": 306.2,
+     "total": 1188
+    }
+   ],
+   "stages": [
+    {
+     "stage": "МБР",
+     "plan": 60,
+     "fact": -6.0,
+     "forecast": 0,
+     "diff": -6.0,
+     "unit": "hours",
+     "tone": {
+      "plan": "green",
+      "fact": "neutral",
+      "forecast": "red",
+      "diff": "red"
+     }
+    },
+    {
+     "stage": "ЕП",
+     "plan": 167,
+     "fact": -42.1,
+     "forecast": 0,
+     "diff": -42.1,
+     "unit": "hours",
+     "tone": {
+      "plan": "green",
+      "fact": "neutral",
+      "forecast": "red",
+      "diff": "red"
+     }
+    },
+    {
+     "stage": "П",
+     "plan": 268,
+     "fact": 3.9,
+     "forecast": 125,
+     "diff": -121.1,
+     "unit": "hours",
+     "tone": {
+      "plan": "green",
+      "fact": "neutral",
+      "forecast": "red",
+      "diff": "red"
+     }
+    },
+    {
+     "stage": "Р",
+     "plan": 387,
+     "fact": 318,
+     "forecast": 455,
+     "diff": -137,
+     "unit": "hours",
+     "tone": {
+      "plan": "green",
+      "fact": "neutral",
+      "forecast": "red",
+      "diff": "red"
+     }
+    }
+   ],
+   "total": {
+    "plan": 882,
+    "fact": 273.8,
+    "forecast": 580,
+    "diff": -306.2,
+    "unit": "hours",
+    "tone": {
+     "plan": "green",
+     "fact": "neutral",
+     "forecast": "red",
+     "diff": "red"
+    }
+   }
+  },
+  "deadlines": {
+   "stages": [
+    {
+     "stage": "МБР",
+     "plan_date": null,
+     "forecast_date": null,
+     "diff_days": null,
+     "ready_pct": 100
+    },
+    {
+     "stage": "ЕП",
+     "plan_date": null,
+     "forecast_date": null,
+     "diff_days": null,
+     "ready_pct": 100
+    },
+    {
+     "stage": "П",
+     "plan_date": "2026-10-23",
+     "forecast_date": "2026-11-20",
+     "diff_days": -28,
+     "ready_pct": 64
+    },
+    {
+     "stage": "Р",
+     "plan_date": "2026-12-11",
+     "forecast_date": "2027-01-15",
+     "diff_days": -35,
+     "ready_pct": 10
+    }
+   ]
+  },
+  "acts": {
+   "acts_to_plan": {
+    "plan": 1.0,
+    "fact": null,
+    "diff": null,
+    "unit": "index",
+    "tone": {
+     "plan": "green",
+     "fact": "neutral",
+     "diff": "neutral"
+    }
+   },
+   "paid_to_acts": {
+    "plan": 1.0,
+    "fact": 1.53,
+    "forecast": null,
+    "diff": 0.53,
+    "unit": "index",
+    "tone": {
+     "plan": "green",
+     "fact": "neutral",
+     "forecast": "neutral",
+     "diff": "green"
+    }
+   },
+   "nearest": {
+    "stage": "П",
+    "date": "2026-11-06",
+    "probability_of_10": 4
+   }
+  },
+  "blocker": {
+   "none": true,
+   "types": [],
+   "since": null,
+   "days": null,
+   "need": null
+  },
+  "doc_probability": {
+   "value": 4
+  },
+  "help_text": "Прошу обговорити із замовником оплату додаткових змін",
+  "header": {
+   "money_hidden_note": "Гроші приховано для вашої ролі. Години, терміни й готовність доступні."
+  }
+ }
+}

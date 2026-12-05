@@ -36,5 +36,7 @@ jobs:
         run: node tests/wr_parse_agent_output/run.js
       - name: "Тести валідатора брифінгу (W15.8)"
         run: node tests/brief_validate/run.js
+      - name: "Мутаційний набір валідатора брифінгу (W15.8)"
+        run: node tests/brief_validate/mutations.js
       - name: "Валідація перевірок: підкинуті дефекти"
         run: python3 scripts/seed_test_check_handover.py

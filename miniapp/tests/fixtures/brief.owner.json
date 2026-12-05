@@ -1,0 +1,207 @@
+{
+ "schema": "miniapp/1",
+ "page": "brief",
+ "role": "owner",
+ "company_id": "00000000-0000-4000-8000-000000000001",
+ "project_id": null,
+ "as_of": "2026-11-25",
+ "ok": true,
+ "data": {
+  "meta": {
+   "as_of": "2026-11-29",
+   "data_date": "2026-11-25",
+   "projects_total": 10,
+   "report_dates": {
+    "last_closed_week": {
+     "start": "2026-11-23",
+     "end": "2026-11-29",
+     "total": 10,
+     "reported": 0
+    }
+   }
+  },
+  "counts": {
+   "flags": {
+    "blocker": 1,
+    "sub_blocked": 1,
+    "client_unpaid": 3,
+    "etc_red": 5,
+    "rent_below": 5,
+    "rework": 1
+   }
+  },
+  "sections": [
+   {
+    "id": "portfolio",
+    "rows": [
+     {
+      "ref": "P-05",
+      "label": "Прибуток",
+      "plan": 1188081,
+      "forecast": 561787,
+      "diff": -626293,
+      "color": "red"
+     },
+     {
+      "ref": "P-11",
+      "label": "Прогноз нижче плану",
+      "n": 4,
+      "sum": -689220,
+      "color": "red"
+     },
+     {
+      "ref": "P-07",
+      "label": "Рентабельність від контракту",
+      "plan_pct": 18.7,
+      "forecast_pct": 8.8,
+      "diff_pp": -9.9,
+      "color_plan": "red"
+     },
+     {
+      "no_forecast": [
+       "DEMO-09"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "rework",
+    "ref": "RW-01",
+    "zero": false,
+    "items": [
+     {
+      "payer": "undetermined",
+      "stage": "П",
+      "cost_uah": 27389,
+      "ready_now": 98,
+      "project_id": "DEMO-06",
+      "hours_after": 46.5,
+      "ready_before": 100
+     }
+    ]
+   },
+   {
+    "id": "projects",
+    "items": [
+     {
+      "project_id": "DEMO-07",
+      "group": "deviation",
+      "color": "red",
+      "flags": [
+       "client_unpaid",
+       "etc_red",
+       "rent_below"
+      ],
+      "order_key": 1,
+      "profit_diff": -217360
+     },
+     {
+      "project_id": "DEMO-05",
+      "group": "deviation",
+      "color": "red",
+      "flags": [
+       "blocker",
+       "etc_red",
+       "rent_below"
+      ],
+      "order_key": 2,
+      "profit_diff": -78123
+     },
+     {
+      "project_id": "DEMO-02",
+      "group": "in_plan",
+      "color": "green",
+      "flags": [],
+      "order_key": 6,
+      "profit_diff": 2595
+     },
+     {
+      "project_id": "DEMO-09",
+      "group": "no_forecast",
+      "color": "red",
+      "flags": [],
+      "order_key": 10,
+      "profit_diff": null
+     }
+    ]
+   },
+   {
+    "id": "actions",
+    "tail": {
+     "waiting": [
+      {
+       "project_id": "DEMO-09",
+       "week_start": "2026-11-30",
+       "quote": "Потрібне рішення замовника щодо комплектації стадії Р"
+      }
+     ],
+     "other": []
+    },
+    "items": [
+     {
+      "rank": 1,
+      "project_id": "DEMO-05",
+      "marker": "red",
+      "headline": "проєкт стоїть",
+      "insight": [
+       {
+        "text": "Проєкт стоїть 75 дн. (з 15.09.2026): потрібні люди й гроші",
+        "color": "red"
+       }
+      ],
+      "impact": [
+       {
+        "text": "Потрібно перевести архітектора з іншого проєкту або погодити перенесення дедлайну"
+       }
+      ],
+      "action": {
+       "type": "propose",
+       "to_role": "ПМ проєкту, ГАП, Головний конструктор",
+       "template_text": "Підготуйте два варіанти і зателефонуйте мені до наступної наради."
+      }
+     },
+     {
+      "rank": 2,
+      "project_id": "DEMO-05",
+      "marker": "red",
+      "headline": "акт прострочено",
+      "insight": [
+       {
+        "text": "Акт по стадії П на 414 000 грн прострочено на 80 дн.",
+        "color": "red"
+       }
+      ],
+      "impact": [
+       {
+        "text": "протермінований акт, є ризик касового розриву"
+       }
+      ],
+      "action": {
+       "type": "command",
+       "to_role": "ПМ проєкту",
+       "template_text": "З’ясуй причину і назви дату оплати."
+      }
+     },
+     {
+      "rank": 3,
+      "project_id": "DEMO-02",
+      "marker": "blocked",
+      "headline": "питання ПМа",
+      "insight": [
+       {
+        "text": "ПМ у звіті: «Потрібне рішення замовника щодо складу аркушів стадії Р»"
+       }
+      ],
+      "impact": [],
+      "action": {
+       "type": "call",
+       "to_role": "Власник",
+       "template_text": "Зателефонувати замовнику."
+      }
+     }
+    ]
+   }
+  ],
+  "group_actions": []
+ }
+}

@@ -6,7 +6,7 @@
 -- Місце: W6.2 крок 2, формули й кольори лише в SQL (п. 31, 51). Фронтенд і n8n лише відображають.
 -- Рішення: АН у P-02/P-05/P-07 (п. 53); P-10 портфеля — Σ по проєктах брутто (п. 11); знак etc.gap_hours = ETC_факт − ETC_прогноз (п. 15, H-02);
 --   executor: гроші не повертаються як ключі (п. 39), рентабельність у % лишається (п. 58); E-06/E-07 лишаються, суми актів і оплат — ні.
--- Ролі: owner, operator — повний набір; executor і pm — без грошей (рішення власника 04.12.2026: ПМ бачить як виконавець); інші ролі — {"ok":false,"denied":true,"reason":"role"}.
+-- Ролі: owner, operator, pm — повний набір (рішення власника 04.12.2026: ПМ має той самий доступ, що власник); executor — без грошей; інші ролі — {"ok":false,"denied":true,"reason":"role"}.
 -- Константа конверсії КП→договір 0,2 (FORMULAS P-06, власник 16.10.2026) тримається в коді як v_conv; перенесення в company_thresholds — борг (W1.5).
 
 CREATE OR REPLACE FUNCTION public.miniapp_tone(p numeric, p_dec int DEFAULT 0)
@@ -31,7 +31,7 @@ DECLARE
   kp_year numeric; a record; v_asof date; v_plan jsonb; v_wp jsonb; v_note text; v_list jsonb; v_sum jsonb;
   v_rent_plan numeric; v_rent_f numeric; v_rent_fc numeric; v_proj_fact numeric; v_proj_fc numeric; v_done_f numeric; v_done_fc numeric;
 BEGIN
-  IF p_role IN ('owner','operator') THEN v_money := true; ELSIF p_role IN ('executor','pm') THEN v_money := false;
+  IF p_role IN ('owner','operator','pm') THEN v_money := true; ELSIF p_role = 'executor' THEN v_money := false;
   ELSE RETURN jsonb_build_object('ok', false, 'denied', true, 'reason', 'role'); END IF;
   IF NOT EXISTS (SELECT 1 FROM public.companies c WHERE c.company_id = p_company) THEN
     RETURN jsonb_build_object('ok', false, 'denied', true, 'reason', 'access');
@@ -125,7 +125,7 @@ DECLARE
   ep numeric; ef numeric; ah numeric; gap numeric; stages jsonb := '[]'::jsonb; dls jsonb := '[]'::jsonb; bars jsonb := '[]'::jsonb;
   pdate date; fdate date; rdy numeric; blk jsonb; bl jsonb; help text; nstage text; hdr jsonb; weeks jsonb; acts jsonb; v_profit_fact numeric; mt jsonb := '[]'::jsonb;
 BEGIN
-  IF p_role IN ('owner','operator') THEN v_money := true; ELSIF p_role IN ('executor','pm') THEN v_money := false;
+  IF p_role IN ('owner','operator','pm') THEN v_money := true; ELSIF p_role = 'executor' THEN v_money := false;
   ELSE RETURN jsonb_build_object('ok', false, 'denied', true, 'reason', 'role'); END IF;
   SELECT * INTO m FROM public.project_metrics pm WHERE pm.company_id = p_company AND pm.project_id = p_project;
   IF NOT FOUND THEN RETURN jsonb_build_object('ok', false, 'denied', false, 'reason', 'not_found'); END IF;
@@ -263,7 +263,7 @@ BEGIN
   IF pr::text ~ 'DEMO-' THEN fails := fails || ' DEMO leak into ARCHIVE '; END IF;
   IF (miniapp_portfolio('11111111-1111-4111-8111-111111111111','owner',asof)->>'denied')::boolean IS NOT TRUE THEN fails := fails || ' unknown company not denied '; END IF;
   IF miniapp_project(ca, 'DEMO-07', 'owner', asof)->>'reason' <> 'not_found' THEN fails := fails || ' cross-company project leak '; END IF;
-  IF (miniapp_portfolio(c,'pm',asof)->>'ok')::boolean IS NOT TRUE OR miniapp_portfolio(c,'pm',asof)::text ~ '"uah"|owner_money|"profit"' THEN fails := fails || ' pm leak '; END IF;
+  IF miniapp_portfolio(c,'pm',asof)->'data' IS DISTINCT FROM po->'data' THEN fails := fails || ' pm != owner '; END IF;
   IF (miniapp_portfolio(c,'guest',asof)->>'denied')::boolean IS NOT TRUE THEN fails := fails || ' unknown role not denied '; END IF;
   rep := rep || jsonb_build_object('archive_total', pr->'data'->'projects_summary');
   IF fails <> '' THEN RAISE EXCEPTION 'REHEARSAL FAIL: % || %', fails, rep; END IF;
