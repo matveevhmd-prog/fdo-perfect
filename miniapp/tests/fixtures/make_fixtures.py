@@ -198,4 +198,13 @@ raci = {"status": "demo", "version_date": "2026-11-28", "roles": roles, "matrix"
     {"activity": "Прострочений акт", "A": ["Власник"], "R": ["ПМ"], "C": ["Представники замовника"], "I": []}]}
 write("raci.owner", env("raci", "owner", {"raci": raci}, "DEMO-07"))
 write("raci.executor", env("raci", "executor", {"raci": raci}, "DEMO-07"))
+# ---- Картка проєкту: план ширший або рівний прогнозу — смуга плану на всю ширину (дефект 05.12.2026: «592 год» над кінцем плану)
+wide_etc = {"plan_hours": 592, "fact_hours": 40, "forecast_hours": 40, "gap_hours": 0,
+            "tone": {"plan": "green", "fact": "neutral", "forecast": "neutral", "gap": "green"},
+            "bars": [{"kind": "plan", "label": "За планом", "spent": 552, "left": 40, "overrun": 0, "total": 592},
+                     {"kind": "forecast", "label": "За прогнозом ПМа", "spent": 552, "left": 40, "overrun": 0, "total": 592}],
+            "stages": [{"stage": "Р", **cell(592, 40, 40, 0, "hours")}], "total": cell(592, 40, 40, 0, "hours")}
+wide = dict(owner_proj)
+wide["etc"] = wide_etc
+write("project.owner.DEMO-WIDE", env("project", "owner", wide, "DEMO-WIDE"))
 print("ok")

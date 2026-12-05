@@ -36,6 +36,7 @@ a { color: var(--blue); text-decoration: none; }
 /* таблиці-сітки */
 .grid { display: grid; gap: 4px; align-items: baseline; white-space: nowrap; }
 .grid.hd { font-size: 11px; color: var(--mut); padding-bottom: 8px; }
+.grid.hd > span { white-space: normal; }
 .grid.row { padding: 12px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
 .grid > .r { text-align: right; }
 .grid > .lbl { white-space: normal; overflow-wrap: normal; hyphens: manual; }
@@ -124,7 +125,7 @@ details > summary::-webkit-details-marker { display: none; }
 
 /* сітки таблиць (ширини колонок — презентація) */
 .gcell { grid-template-columns: minmax(min-content, 1.5fr) .8fr .8fr .85fr 1.05fr; }
-.gweek { grid-template-columns: .8fr 1.1fr 1.1fr .7fr; }
+.gweek { grid-template-columns: .8fr 1.1fr 1.1fr .7fr; column-gap: 10px; }
 .gstage { grid-template-columns: .7fr 1fr 1fr 1fr 1fr; }
 .gdead { grid-template-columns: .6fr 1.1fr 1fr .9fr .8fr; }
 .gacts { grid-template-columns: 1.6fr .7fr .7fr .8fr; }
@@ -143,3 +144,12 @@ details > summary::-webkit-details-marker { display: none; }
 .chev { display: inline-flex; transition: transform .15s; }
 .chev.open { transform: rotate(180deg); }
 [hidden] { display: none !important; }
+
+/* вузькі екрани (≤ 380 px): менші поля й проміжки, щоб числові колонки не злипались */
+@media (max-width: 380px) {
+  .sec { padding-left: 16px; padding-right: 16px; }
+  .head { padding-left: 16px; padding-right: 16px; }
+  .grid { column-gap: 8px; }
+  .grid.row { font-size: 13px; }
+  .grid.hd { font-size: 10.5px; }
+}

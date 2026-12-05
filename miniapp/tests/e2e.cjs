@@ -27,6 +27,7 @@ const PAGES = [
   ['#/portfolio', 'portfolio', 'portfolio'],
   ['#/projects', 'portfolio', 'projects'],
   ['#/project/DEMO-07', 'project', 'project'],
+  ['#/project/DEMO-WIDE', 'project', 'project-wide', ['owner']], // смуга плану на всю ширину
   ['#/koshtorys/DEMO-06', 'koshtorys', 'koshtorys'],
   ['#/brief', 'brief', 'brief'],
   ['#/chat', 'chat', 'chat'],
@@ -52,7 +53,8 @@ const PAGES = [
         }
         if (u === GW) {
           const body = JSON.parse(route.request().postData() || '{}');
-          const f = path.join(FIX, `${body.page}.${role}.json`);
+          const f0 = path.join(FIX, `${body.page}.${role}.${body.project_id}.json`);
+          const f = fs.existsSync(f0) ? f0 : path.join(FIX, `${body.page}.${role}.json`);
           if (!fs.existsSync(f)) return route.fulfill({ status: 404, body: '{}' });
           return route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: fs.readFileSync(f) });
         }
@@ -61,7 +63,8 @@ const PAGES = [
       const page = await ctx.newPage();
       const errors = [];
       page.on('pageerror', (e) => errors.push(String(e)));
-      for (const [hash, key, name] of PAGES) {
+      for (const [hash, key, name, onlyRoles] of PAGES) {
+        if (onlyRoles && !onlyRoles.includes(role)) continue;
         await page.goto(base + hash);
         await page.waitForSelector('#app .head, #app .state', { timeout: 5000 });
         await page.waitForTimeout(150);
@@ -111,6 +114,22 @@ const PAGES = [
         check(barsOk, `${tag}: смуга ETC виходить за екран`);
         const endLbl = await page.$$eval('.bar-end span', (els) => els.every((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= document.documentElement.clientWidth; }));
         check(endLbl, `${tag}: підпис над кінцем плану зрізаний`);
+        // сусідні клітинки таблиць не злипаються (мін. зазор 6 px)
+        const tight = await page.$$eval('.grid.row, .grid.hd', (rows) => rows.flatMap((r) => {
+          const cells = Array.from(r.children).filter((c) => c.textContent.trim());
+          const bad = [];
+          for (let i = 1; i < cells.length; i++) {
+            const a = cells[i - 1], b = cells[i];
+            const ra = a.classList.contains('lbl') ? null : a.getBoundingClientRect();
+            if (!ra) continue;
+            const ta = document.createRange(); ta.selectNodeContents(a);
+            const tb = document.createRange(); tb.selectNodeContents(b);
+            const ea = ta.getBoundingClientRect(), eb = tb.getBoundingClientRect();
+            if (eb.left - ea.right < 6 && eb.left >= ea.left) bad.push(`${a.textContent}|${b.textContent}`);
+          }
+          return bad;
+        }));
+        check(tight.length === 0, `${tag}: клітинки таблиці злипаються: ${tight.slice(0, 3).join(', ')}`);
         await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
         const gap = await page.evaluate(() => { const nav = document.getElementById('nav'); const app = document.getElementById('app'); const last = app.lastElementChild; return nav.getBoundingClientRect().top - last.getBoundingClientRect().bottom; });
         check(gap >= 0, `${tag}: останній елемент під нижньою панеллю (${gap})`);
