@@ -7761,7 +7761,7 @@ release-плані).
 
 ---
 
-<!-- SOURCE docs/RELEASE_PLAN.md sha256=e969ce7788df902f86f606d22defce9801fddb066a6b58cf5e9af0b695da299a bytes=822133 -->
+<!-- SOURCE docs/RELEASE_PLAN.md sha256=ed8bffc11443921a1fcff461a734f89ba90b314d45625842df6f91567c81adab bytes=825260 -->
 **Джерело: `docs/RELEASE_PLAN.md` — Журнал усіх робіт і перевірок (розділи 1–199, найновіше в кінці)**
 
 # ARCHI — план від релізу назад до сьогодні (13.09.2026)
@@ -11011,10 +11011,18 @@ P0 1 · P1 5 · P2 11; інваріанти 3/5. Живий `27350d38` = реп�
 **Далі (дія власника):** Workers & Pages → Create → Pages → Connect to Git → `fdo-perfect`, гілка `main`, каталог виводу `miniapp`, команда збірки порожня. Кнопка бота на новий URL — окреме «так» (крок 5). `bot_username` у `config.json` порожній: ім'я бота не відоме.
 **Checkpoint:** крок 5 відкрито; хостинг ще не розгорнуто.
 
+## 256. W6.2 крок 5: кнопка перемкнута, приймання на телефоні, правки фронтенду (05.12.2026)
+
+**Що зроблено (за «так» власника 05.12.2026):** у ядрі `CKwCsGIwyw9feCY5` змінено лише URL кнопки у вузлі `Send MiniApp Open Button` на `https://fdo-perfect.fdo-perfect.workers.dev/`; активна версія `9d5c163d-3399-4d6f-92f5-340205cf6b55`, відкат — `1e4459ea-caca-4bdf-83f2-e2cd3a8cbaa5` (`restore_workflow_version`). Перед зміною `get_workflow_history` підтвердив, що `1e4459ea` — єдина версія. Побайтова звірка всієї чернетки не робилась (199 вузлів, вивід завеликий; зміна — одна операція `setNodeParameter`).
+**Приймання (live, виконання шлюзу 9860–9869, 05.12.2026):** підпис Telegram `initData` валідний і свіжий (`valid:true, hashValid:true, fresh:true`, виконання 9869); Портфель і «За чиї гроші працювала команда» відкрилися з живими даними (скріни власника); виконання шлюзу — success; старий Mini App не чіпано. Роль користувача в `user_access` — `operator` (live SQL, `company_id` порожній).
+**Знахідки з телефона й виправлення (цей PR):** (1) панель не показувала «Брифінг», бо фронтенд перевіряв `role === 'owner'`, а шлюз пускає на `brief` ролі `owner` і `operator` — виправлено; (2) сторінка «Чат» показувала «Доступ не надано», бо шлюз для `chat` віддає `bad_request` (SQL для чату немає, рішення власника 04.12.2026: чекає W15), а фронтенд зводив будь-яке `ok:false` до `denied` — тепер `denied` лише при `denied:true`, а для `chat` і `raci` показується «Розділ ще не готовий»; (3) «Проєкти» і «Портфель» показують ту саму сторінку (розбіжність (6) §252: окремої сторінки в макеті немає) — **потрібне рішення власника**, не змінено.
+**Перевірка:** `lint.cjs` 0 зауважень; `e2e.cjs` (фікстури) — усі перевірки пройдено; `check_docs.py`, `check_handover.py` — див. коміт. **Не перевірено:** виклик `brief` з ролі `operator` на телефоні після правки; роль `executor` на телефоні (у `user_access` немає такого користувача, п. 35).
+**Checkpoint:** крок 3 прийнято частково (підпис і Портфель на живих даних); крок 5 виконано; відкрито — сторінка «Проєкти», чат (W15), RACI (W13).
+
 
 ---
 
-<!-- SOURCE docs/TRANSITION_PROMPT_2026-11-02.md sha256=f75b33d825d849644d715ac7032ff2ad56c8ba98089ab5fb4b292866fcd3ea31 bytes=17708 -->
+<!-- SOURCE docs/TRANSITION_PROMPT_2026-11-02.md sha256=4a16f11f4dc8147858bbefd2ecbab02c58dbe4aa62b656aac77c6f22e973eed4 bytes=18278 -->
 **Джерело: `docs/TRANSITION_PROMPT_2026-11-02.md` — Перехідний промпт v5: живий стан**
 
 # ARCHI — перехідний промпт v5
@@ -11030,6 +11038,7 @@ P0 1 · P1 5 · P2 11; інваріанти 3/5. Живий `27350d38` = реп�
 
 **Доповнення 15 02.12.2026 (`RELEASE_PLAN` §236):** Morning Brief `activeVersionId 30daf2a7-10a3-47ec-8aa1-31fe0c3871c4` (live 04.12.2026; відкат `3b19f8b6-1a00-492a-ac03-fab2c53e1529`, раніше `55fa9ffd-9c64-475d-90ae-5882e7224065`); Supabase — `archi_morning_brief` v5 (відкат `sql/2026-12-02_archi_morning_brief_v5_rollback.sql`); групи актів і звітів, без 🟡, адресат ПМ (п. 54); Telegram не перевірено.
 **Доповнення 14 30.11.2026 (`RELEASE_PLAN` §235):** Morning Brief `activeVersionId 55fa9ffd-9c64-475d-90ae-5882e7224065` (відкат `5ce3435d-e3da-4411-9396-172f8fff0168`); `Add Portfolio Block` без 🟡; перший автоматичний запуск 9787 успішний, 12 вузлів.
+**Доповнення 05.12.2026 (`RELEASE_PLAN` §253, останній розділ — шлюз і кнопка):** core `CKwCsGIwyw9feCY5` — `activeVersionId 9d5c163d-3399-4d6f-92f5-340205cf6b55` (змінено лише URL кнопки у вузлі `Send MiniApp Open Button` на новий Mini App; відкат `1e4459ea-caca-4bdf-83f2-e2cd3a8cbaa5`, 199 вузлів); новий workflow шлюзу `DEMO Archi MiniApp API` `JvJkgUArCzHO9pY4` (`a94e74e7-e5bc-47a9-8db1-de484a96ea68`, 6 вузлів); хостинг — Cloudflare Workers `fdo-perfect`.
 **Доповнення 13 29.11.2026 (`RELEASE_PLAN` §233):** Morning Brief `activeVersionId 5ce3435d-e3da-4411-9396-172f8fff0168` (відкат `7f0fdeb7-8655-44b7-bf0e-f4c67ebc9ba0`; раніше `fe1f6c7e`, `7be5da7d`); блок Rework, дія Rework, без ліміту 5 дій, кілька повідомлень (`Split Messages`, 12 вузлів); Supabase — `archi_morning_brief` v4 (відкат — зворотне перейменування, `sql/2026-11-29_archi_morning_brief_v4_rollback.sql`); Telegram не перевірено.
 **Доповнення 12 29.11.2026 (`RELEASE_PLAN` §231):** Morning Brief `activeVersionId fe1f6c7e-05f3-4b05-b799-fae393f759eb` (відкат `7be5da7d-b963-4153-be89-11c9d33c19f3`); змінено `Add Portfolio Block` (колір за знаком, п. 15) і `Validate And Render` (коментар п. 49); Telegram не перевірено.
 **Доповнення 11 28.11.2026 (`RELEASE_PLAN` §228):** n8n `ARCHI: Morning Brief` `J3Oqcaa2YBEsVSng` — `activeVersionId 7be5da7d-b963-4153-be89-11c9d33c19f3` (відкат `c6737c47-00eb-4822-abb8-fba77fda752e`; змінено вузол `Add Portfolio Block`: блок «Усі проєкти», п. 48); Supabase: міграція `morning_brief_deviations_p48` — ключ `deviations[]` у `archi_morning_brief` (відкат `sql/2026-11-28_morning_brief_deviations_rollback.sql`); core `1e4459ea` без змін. Telegram-вигляд не перевірено; credential `Anthropic account` недійсний (§226).
