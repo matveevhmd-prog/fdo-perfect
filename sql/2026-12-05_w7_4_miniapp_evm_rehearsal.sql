@@ -1,0 +1,11 @@
+-- Репетиція W7.4 (V4b, V5, маскування, ізоляція компаній). ЗАПИС у транзакції, що скасовується: виконувати ЛИШЕ за явним «так» власника.
+-- Структура: DO-блок створює miniapp_evm (текст з sql/2026-12-05_w7_4_miniapp_evm.sql виконується перед ним у тому самому виклику),
+-- перевіряє пункти A1…A8 нижче і в кінці RAISE EXCEPTION 'REHEARSAL OK' — усе відкочується.
+-- A1 V4b: UPDATE wr_weekly_snapshots (готовність) для DEMO-01 → evm_classic_at без змін по всіх колонках.
+-- A2 V4b: INSERT evm_package_done(done, event_date<=статусна дата) для пакета DEMO-01 → ev зріс рівно на budget_uah; тотожності V2 виконуються.
+-- A3 V5: INSERT проєкту без пакетів → miniapp_evm.data = {has_baseline:false, note}, ключа values немає; evm_classic_at: усі показники NULL.
+-- A4 executor: у data.values немає ключів bac, pv, ev, ac, cv, sv, eac, etc, vac; cpi, spi, tcpi є.
+-- A5 ключ tone та рядок "yellow" у виході відсутні; жодного терміна Archi (скан тексту виходу по списку з v7_names.sh).
+-- A6 чужа компанія: miniapp_evm(ARCHIVE, 'DEMO-01') → denied/not_found; невідома компанія → denied/access; роль 'x' → denied/role.
+-- A7 АН (contract_type='visit') → denied/not_applicable.
+-- A8 після відкату: evm_packages = 100? (перерахувати SELECT-ом ДО), evm_package_done = 0, project_metrics = 18, wr_weekly_snapshots — без змін.
