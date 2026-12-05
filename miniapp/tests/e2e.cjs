@@ -25,6 +25,7 @@ const MONEY_WORDS = /грн|тис\.|млн|Прибуток|Собіварті�
 // [hash, fixtureKey, файл]
 const PAGES = [
   ['#/portfolio', 'portfolio', 'portfolio'],
+  ['#/projects', 'portfolio', 'projects'],
   ['#/project/DEMO-07', 'project', 'project'],
   ['#/koshtorys/DEMO-06', 'koshtorys', 'koshtorys'],
   ['#/brief', 'brief', 'brief'],
@@ -79,6 +80,7 @@ const PAGES = [
           check(navN === 4, `${tag}: панель власника має ${navN} пунктів`);
         }
         if (key === 'chat' && role === 'executor') check(!/грошей на ЗП|касового розриву|річний план по прибутку/.test(text), `${tag}: питання про гроші`);
+        if (name === 'projects') check((await page.locator('#app button.kv').count()) > 0, `${tag}: порожній список проєктів`);
         // тон: план зелений, мінус червоний
         if (key === 'portfolio' && role === 'owner') {
           const planGreen = await page.$$eval('.g5.row > span:nth-child(2)', (els) => els.every((e) => e.classList.contains('t-green')));
