@@ -17,8 +17,8 @@
 | W6.5 | `session_01RSwaMUVV4XCuZGpkttX2tN` | не відомий | в роботі (чекає відповіді власника: порядок блоків картки проєкту) | 27–28.11.2026 | Портфель погоджено (п. 53) |
 | W2.4, W2.7 | `session_01RSwaMSbi3nXhwBQe25gTJw`, `session_01RSwaMTAHsQgWpsz6x1okwg` | `claude/phase3-line-conclusion` | закрито (PR #172 злито 27.11.2026) | 21–25.11.2026 | M5a/M5b/M6, парсер K6sm, K6sm через чернетку версії; `RELEASE_PLAN` §215–§219; не перевірено наживо: затвердження через n8n, шлях нагляду, Telegram |
 | W6.2 | `session_01RSwaMSgWHKZiKpn5bmk2oF`, `session_01RSwaMT1kQo1zbGuzSieCw9` | `node/W6.2-sql-functions`, `node/W6.2-frontend` | в роботі (Штаб-3 · Вик-3.1 крок 2 SQL; Вик-3.2 крок 4 фронтенд; без живих записів до «так» власника) | 04.12.2026 | очікуються PR [W6.2] і звіти |
+| W7.4, W6.4 | `session_01RSwaMS2azbhgNCt64yFtEJ` | `node/W7.4-evm-verify` | закрито (Штаб-3 · Вик-3.5: V1–V5, V7 пройдено; `miniapp_evm` застосовано; демо-факти «видано» DEMO-01…10; V6, V8, V9 відкриті) | 05.12.2026 | PR [W7.4] |
 | W15.4 | `session_01RSwaMU9ZkEGdd48Uh7cjnA` | `node/W15.4-m3-n8n` | закрито (Штаб-3 · Вик-3.3 M3: PR #214 і #217 злито 05.12.2026; міграції `no_report_dates`, `profit_diff`, `ordinals` застосовано; Morning Brief опубліковано) | 04–05.12.2026 | `RELEASE_PLAN` §250, §260, §261; далі: M4 (чат Q1) |
-| W7.4, W6.4 | `session_01RSwaMS2azbhgNCt64yFtEJ` | не відомий | в роботі (Штаб-3 · Вик-3.5: перевірка математики EVM V1–V7, JSON-контракт і SQL `miniapp_evm`; екран — після макета власника) | 05.12.2026 | очікуються PR [W7.4] і звіт |
 | W15.8 | `session_01RSwaMU96TpXYxWwwgmEb9y` | `node/W15.8-validator-layer1` | закрито (PR #227 злито 05.12.2026; код у n8n опубліковано, PR #229 — журнал) | 05.12.2026 | далі: M4 (validateChat), критерії 6 і 7 в n8n, синхронізація з W15.4-m3-n8n |
 | W15.9 | `session_01RSwaMTkySbSkTHqqWZ4mQm` | не відомий | в роботі (Штаб-3 · Вик-3.7: вимір якості на золотому наборі, пороги [X],[Y],[Z]; офлайн) | 05.12.2026 | очікуються PR [W15.9] і звіт |
 | W6.2 | `session_01RSwaMTzDR7bwkimF62uUuK` | `node/W6.2-gateway-contract` | закрито (Штаб-3 · Вик-3.4 крок 3: шлюз уже створила паралельна сесія, PR #219 злито 04.12.2026; тут виправлено `initData`, PR #221) | 04.12.2026 | живе приймання з Telegram і крок 5 (Cloudflare Pages) — за окремим «так» власника |
@@ -44,7 +44,7 @@
 | Штаб-3 · Вик-3.2 | `session_01RSwaMT1kQo1zbGuzSieCw9` (W6.2 крок 4 фронтенд) | Штаб-3 | в роботі |
 | Штаб-3 · Вик-3.3 | `session_01RSwaMU9ZkEGdd48Uh7cjnA` (W15.4 M3) | Штаб-3 | в роботі |
 | Штаб-3 · Вик-3.4 | `session_01RSwaMTzDR7bwkimF62uUuK` (W6.2 крок 3 шлюз) | Штаб-3 | закрито |
-| Штаб-3 · Вик-3.5 | `session_01RSwaMS2azbhgNCt64yFtEJ` (W7.4, W6.4 EVM) | Штаб-3 · Вик-3.4 (за словами власника 05.12.2026) | в роботі |
+| Штаб-3 · Вик-3.5 | `session_01RSwaMS2azbhgNCt64yFtEJ` (W7.4, W6.4 EVM) | Штаб-3 | закрито |
 | Штаб-3 · Вик-3.6 | `session_01RSwaMU96TpXYxWwwgmEb9y` (W15.8) | Штаб-3 · Вик-3.4 | закрито |
 | Штаб-3 · Вик-3.7 | `session_01RSwaMTkySbSkTHqqWZ4mQm` (W15.9) | Штаб-3 · Вик-3.4 | в роботі |
 | Штаб-3 · Вик-3.8 | `session_01RSwaMQMaC6pPzA84AoMUdy` (W15.4 M4: чат Q1 читає `archi_brief_doc`) | Штаб-3 (прохання Вик-3.3, 05.12.2026) | в роботі |
