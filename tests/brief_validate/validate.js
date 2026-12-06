@@ -91,7 +91,7 @@ function validateDoc(doc, opts) {
     if (!(s.insight && s.insight.length) && !(s.impact && s.impact.length)) bad(7, s.project_id + ': немає Insight/Impact');
     if (typeof a.proposal !== 'boolean') bad(8, s.project_id + ': немає позначки proposal (адресат за правилом чи пропозиція)');
     if (!a.slot || !a.slot.id) bad(10, s.project_id + ': немає слота');
-    if (!a.slot || typeof a.slot.max_len !== 'number' || !(a.slot.allowed_numbers instanceof Array)) bad(5, s.project_id + ': слот без max_len/allowed_numbers');
+    if (!a.slot || typeof a.slot.max_len !== 'number' || !Array.isArray(a.slot.allowed_numbers)) bad(5, s.project_id + ': слот без max_len/allowed_numbers');
   });
   if (ids.length !== new Set(ids).size) bad(9, 'дубль проєкту в історіях');
   var tl = ac && ac.tail;
