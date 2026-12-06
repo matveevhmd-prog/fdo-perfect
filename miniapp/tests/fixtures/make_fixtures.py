@@ -105,6 +105,11 @@ owner_proj["owner_money"] = {"weeks": [
     {"week_start": "2026-10-12", "budget_uah": 28080, "owner_money_uah": 0, "idx": 1.15, "tone_idx": "green"},
     {"week_start": "2026-10-05", "budget_uah": 16848, "owner_money_uah": 0, "idx": 1.13, "tone_idx": "green"}]}
 owner_proj["koshtorys_link"] = {"page": "koshtorys"}
+owner_proj["documents"] = {
+    "contract": {"title": "Договір", "url": "https://example.invalid/contract", "signed_date": "2026-01-10", "status": "signed"},
+    "addenda": {"count": 2, "items": [
+        {"id": 2, "number": "ДУ-2", "agreement_date": "2026-05-01", "description": "тест", "status": "preparing", "url": None},
+        {"id": 1, "number": "ДУ-1", "agreement_date": "2026-03-01", "description": "тест", "status": "signed", "url": "https://example.invalid/addendum-1"}]}}
 write("project.owner", env("project", "owner", owner_proj, "DEMO-07"))
 exec_proj = dict(proj_common)
 exec_proj["header"] = {"money_hidden_note": "Гроші приховано для вашої ролі. Години, терміни й готовність доступні."}
@@ -206,6 +211,9 @@ wide_etc = {"plan_hours": 592, "fact_hours": 40, "forecast_hours": 40, "gap_hour
             "stages": [{"stage": "Р", **cell(592, 40, 40, 0, "hours")}], "total": cell(592, 40, 40, 0, "hours")}
 wide = dict(owner_proj)
 wide["etc"] = wide_etc
+empty_docs = dict(owner_proj)
+empty_docs["documents"] = {"contract": None, "addenda": {"count": 0, "items": []}}
+write("project.owner.DEMO-EMPTY", env("project", "owner", empty_docs, "DEMO-EMPTY"))
 write("project.owner.DEMO-WIDE", env("project", "owner", wide, "DEMO-WIDE"))
 print("ok")
 

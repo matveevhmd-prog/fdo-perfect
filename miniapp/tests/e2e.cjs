@@ -28,6 +28,7 @@ const PAGES = [
   ['#/projects', 'portfolio', 'projects'],
   ['#/project/DEMO-07', 'project', 'project'],
   ['#/project/DEMO-WIDE', 'project', 'project-wide', ['owner']], // смуга плану на всю ширину
+  ['#/project/DEMO-EMPTY', 'project', 'project-docs-empty', ['owner']], // «Договір» і «Додаткові угоди»: порожній стан
   ['#/koshtorys/DEMO-06', 'koshtorys', 'koshtorys'],
   ['#/brief', 'brief', 'brief'],
   ['#/chat', 'chat', 'chat'],
@@ -89,7 +90,19 @@ const PAGES = [
           check((await page.locator('#app svg[role="img"][aria-label^="Тижневий графік"]').count()) === 1, `${tag}: немає тижневого графіка`);
           check((await page.locator('#app svg polyline').count()) === 2, `${tag}: графік без двох ліній`);
         }
-        if (name === 'project' && role === 'owner') check((await page.locator('#app a.link').count()) === 2, `${tag}: немає посилань «Контракт» і «ДУ»`);
+        if (key === 'project' && role === 'owner') {
+          const rows = await page.locator('#app .card-row .link').allInnerTexts();
+          const flat = rows.map((x) => x.replace(/\s+/g, ' '));
+          check(flat.some((x) => x.startsWith('Договір')), `${tag}: немає рядка «Договір»`);
+          check(flat.some((x) => /^Додаткові угоди/.test(x)), `${tag}: немає рядка «Додаткові угоди»`);
+          check(!flat.some((x) => /^(Контракт|ДУ)\b/.test(x)), `${tag}: лишився рядок «Контракт» або «ДУ»`);
+          if (name === 'project-docs-empty') check(flat.filter((x) => /не додано/.test(x)).length === 2, `${tag}: порожній стан без двох «не додано»`);
+          else if (name === 'project') {
+            check(flat.some((x) => /^Додаткові угоди, 2$/.test(x)), `${tag}: немає «Додаткові угоди, 2»`);
+            check((await page.locator('#app .card-row a.link').count()) === 2, `${tag}: очікувалось 2 посилання (договір і ДУ-1)`);
+            check(flat.filter((x) => /не додано/.test(x)).length === 1, `${tag}: ДУ-2 без файлу має показати «не додано»`);
+          }
+        }
         if (name === 'raci' && role === 'owner') check((await page.locator('#app .raci-row').count()) === 7, `${tag}: RACI без 7 рядків`);
         if (name === 'projects') check((await page.locator('#app button.kv').count()) > 0, `${tag}: порожній список проєктів`);
         // тон: план зелений, мінус червоний

@@ -49,10 +49,35 @@ export function renderProject(env, { navigate }) {
   if (d.koshtorys_link || env.role === 'executor') {
     out.push(h('section', { class: 'card-row' }, linkRow(Pj.koshtorys, null, () => navigate(`#/koshtorys/${encodeURIComponent(pid)}`))));
   }
-  const docs = d.documents || {};
-  const docLinks = [externalLink(Pj.contractLink, docs.contract_url), externalLink(Pj.addendaLink, docs.addenda_url)].filter(Boolean);
-  if (docLinks.length) out.push(h('section', { class: 'card-row' }, docLinks));
+  if (d.documents) out.push(h('section', { class: 'card-row' }, documentRows(d.documents)));
   return out;
+}
+
+// «Договір» і «Додаткові угоди, N» під «Кошторис проєкту» (п. 41, 53): посилання на першоджерело або «не додано».
+function docRow(title, sub, url) {
+  const Pj = D.project;
+  if (url && /^https:\/\//.test(url)) return externalLink(title, url, sub);
+  return h('div', { class: 'link' },
+    h('span', { class: 'grow' }, h('span', null, title), sub ? h('small', null, sub) : null),
+    h('span', { class: 'mut' }, Pj.notAdded));
+}
+
+function documentRows(docs) {
+  const Pj = D.project;
+  const c = docs.contract || null;
+  const add = docs.addenda || { count: 0, items: [] };
+  const items = Array.isArray(add.items) ? add.items : [];
+  const rows = [docRow(Pj.contractLink, c && c.signed_date ? isoDate(c.signed_date) : null, c && c.url)];
+  if (!add.count) {
+    rows.push(docRow(Pj.addendaLink, null, null));
+  } else {
+    rows.push(h('div', { class: 'link' }, h('span', { class: 'grow' }, h('span', null, `${Pj.addendaLink}, ${add.count}`))));
+    items.forEach((a) => rows.push(docRow(
+      `${Pj.addendumNo} ${a.number}`,
+      [a.agreement_date ? isoDate(a.agreement_date) : null, Pj.addendumStatus[a.status] || a.status].filter(Boolean).join(' · '),
+      a.url)));
+  }
+  return rows;
 }
 
 const MONTHS = ['січ', 'лют', 'бер', 'кві', 'тра', 'чер', 'лип', 'серп', 'вер', 'жов', 'лис', 'гру'];

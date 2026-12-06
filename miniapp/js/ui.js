@@ -71,8 +71,8 @@ export function stateBox(title, text, retry) {
     retry ? h('button', { class: 'btn', type: 'button', onclick: retry }, D.retry) : null);
 }
 
-export function externalLink(label, url) {
+export function externalLink(label, url, sub) {
   if (!url || !/^https:\/\//.test(url)) return null;
   return h('a', { class: 'link', href: url, target: '_blank', rel: 'noopener noreferrer' },
-    h('span', { class: 'grow' }, h('span', null, label)), h('span', { class: 'mut' }, D.open));
+    h('span', { class: 'grow' }, h('span', null, label), sub ? h('small', null, sub) : null), h('span', { class: 'mut' }, D.open));
 }
