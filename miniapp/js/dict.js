@@ -211,6 +211,7 @@ export const D = {
     noPlanHint: 'Показники з’являться, коли для проєкту буде розписано пакети робіт.',
     unitMoney: 'грн',
     cols: ['Проєкт', 'CPI', 'SPI', 'VAC'],
+    groups: [['Бюджет і план', ['bac', 'pv']], ['Факт', ['ev', 'ac', 'cv', 'sv']], ['Прогноз', ['eac', 'etc', 'vac', 'tcpi']]], // макет погоджено власником 06.12.2026
     order: ['bac', 'pv', 'ev', 'ac', 'cv', 'sv', 'eac', 'etc', 'vac', 'tcpi'],
     names: { bac: 'BAC', pv: 'PV', ev: 'EV', ac: 'AC', cv: 'CV', sv: 'SV', eac: 'EAC', etc: 'ETC', vac: 'VAC', tcpi: 'TCPI', cpi: 'CPI', spi: 'SPI' },
     sources: { demo: 'демо', koshtorys: 'Кошторис' },

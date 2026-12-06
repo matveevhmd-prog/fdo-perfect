@@ -161,3 +161,5 @@ details > summary::-webkit-details-marker { display: none; }
 .grid.row.full { width: 100%; }
 .evm-nobase { grid-column: 2 / -1; font-size: 12px; white-space: normal; }
 .evm-kv .v { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.evm-grp { font-size: 11px; color: var(--mut); letter-spacing: .06em; text-transform: uppercase; padding: 12px 0 2px; border-top: 1px solid var(--line); }
+.evm-grp + .kv { border-top: 0; }

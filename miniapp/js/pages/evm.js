@@ -24,9 +24,18 @@ function indexTiles(values) {
 }
 
 function valueRows(values) {
-  const rows = E.order.filter((k) => Object.prototype.hasOwnProperty.call(values, k)).map((k) =>
-    h('div', { class: 'kv evm-kv' }, h('span', { class: 'k' }, E.names[k]),
-      h('span', { class: 'v' }, k === 'tcpi' ? idx(values[k]) : money(values[k]))));
+  const has = (k) => Object.prototype.hasOwnProperty.call(values, k);
+  const row = (k) => h('div', { class: 'kv evm-kv' }, h('span', { class: 'k' }, E.names[k]),
+    h('span', { class: 'v' }, k === 'tcpi' ? idx(values[k]) : money(values[k])));
+  const rows = [];
+  // Групи показуються лише з ключами, які прийшли зі шлюзу; виконавець (лише TCPI) бачить рядок без заголовка групи.
+  const moneyKeys = E.order.filter((k) => k !== 'tcpi' && has(k));
+  E.groups.forEach(([title, keys]) => {
+    const present = keys.filter(has);
+    if (!present.length) return;
+    if (moneyKeys.length) rows.push(h('div', { class: 'evm-grp' }, title));
+    present.forEach((k) => rows.push(row(k)));
+  });
   return rows;
 }
 
