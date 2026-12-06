@@ -2,6 +2,7 @@ import { h } from '../dom.js';
 import { D } from '../dict.js';
 import { num, unitValue, toneClass, shortDate, isoDate } from '../fmt.js';
 import { pageHead, section, cellRow, table, kv, linkRow, foot } from '../ui.js';
+import { evmSlot } from './evm.js';
 
 const MONEY_SCALE = { profit: 'k', cost: 'k' }; // макет: «тис. грн»
 
@@ -36,6 +37,7 @@ export function renderProject(env, { navigate }) {
   if (d.owner_money) out.push(ownerMoneyBlock(d.owner_money));
   if (d.acts) out.push(actsBlock(d.acts));
   out.push(blockerBlock(d));
+  out.push(evmSlot(pid)); // EVM (класичний): окремий запит page=evm; після «Акти й оплати» і блокера, перед RACI
 
   const links = [];
   links.push(linkRow(Pj.raci, null, () => navigate(`#/raci/${encodeURIComponent(pid)}`)));
