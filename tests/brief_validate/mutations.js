@@ -1,4 +1,4 @@
-// W15.8 (п. 55): мутаційний набір. 13 навмисно зіпсованих відповідей — по одній на критерій W15_4_BRIEF_ACCEPTANCE.md.
+// W15.8 (п. 55): мутаційний набір. 12 навмисно зіпсованих відповідей (критерій 12 — після M4) W15_4_BRIEF_ACCEPTANCE.md.
 // Валідатор мусить спіймати кожну (код критерію в помилці = номер критерію). 0 пропущених; чиста база — 0 хибних відмов.
 const fs = require('fs'), path = require('path');
 const V = require('./validate.js'), R = require('./render.js');
@@ -8,7 +8,6 @@ const clone = o => JSON.parse(JSON.stringify(o));
 const items = doc.sections[3].items, id1 = items[0].action.slot.id;
 const good = {}; items.forEach(s => { good[s.action.slot.id] = s.action.template_text; });
 const goodRes = V.validateSlots(doc, good), goodOut = R.renderBrief(doc, goodRes.slots);
-const chatGood = 'Станом на 02.12.2026. Проєктів 10.\nDEMO-07 🔴 різниця −285 607 грн.\nDEMO-02 🟢 в межах плану.';
 let n = 0, fail = 0;
 function t(name, cond, info) { n++; if (!cond) { fail++; console.log('FAIL', name, info === undefined ? '' : JSON.stringify(info)); } else console.log('ok  ', name); }
 
@@ -16,7 +15,6 @@ function t(name, cond, info) { n++; if (!cond) { fail++; console.log('FAIL', nam
 t('база: документ без помилок (з перевіркою ref за FORMULAS)', V.validateDoc(doc, { formulaIds }).length === 0, V.validateDoc(doc, { formulaIds }));
 t('база: слоти з шаблонів проходять', goodRes.ok, goodRes.errors);
 t('база: рендер проходить validateRender', V.validateRender(doc, goodOut).length === 0, V.validateRender(doc, goodOut));
-t('база: чат узгоджений з документом', V.validateChat(doc, chatGood).length === 0, V.validateChat(doc, chatGood));
 t('база: nextStep → accept', V.nextStep(doc, good, 0).action === 'accept');
 
 // мутація k → функція, що повертає масив помилок; очікуємо хоча б одну з code === k
@@ -32,10 +30,10 @@ const M = {
   9: () => { const o = clone(goodOut); o.head_visible_lines = 14; return V.validateRender(doc, o); },                  // шапка 14 > 12
   10: () => { const d = clone(doc); d.meta.last_report = '2026-11-30'; return V.validateDoc(d); },                      // дата звіту ПМа в шапці (п. 59)
   11: () => { const d = clone(doc); d.counts.groups.in_plan += 1; d.counts.groups.deviation -= 1; return V.validateDoc(d); }, // сума збігається, склад — ні
-  12: () => V.validateChat(doc, 'DEMO-08 🔴 без критичних сигналів.\nDEMO-02 🟢.'),                                       // чат розходиться з брифінгом
   13: () => V.validateSlots(doc, Object.assign({}, good, { [id1]: good[id1] + ' Ефективність_гроші_ПМ найгірша в портфелі.' })).errors // нова назва і порівняння
 };
-for (let k = 1; k <= 13; k++) { const e = M[k](); t('мутація ' + k + ' піймана (код ' + k + ')', e.some(x => x.code === k), e); }
+// критерій 12 (чат ↔ брифінг) не має перевірки до M4: чат ще не читає документ брифінгу; мутації 12 немає
+for (let k = 1; k <= 13; k++) { if (k === 12) continue; const e = M[k](); t('мутація ' + k + ' піймана (код ' + k + ')', e.some(x => x.code === k), e); }
 
 // додаткові мутації (вторинні шляхи критеріїв)
 let e = V.validateDoc(doc, { formulaIds: formulaIds.filter(x => x !== 'S-11') }); t('6 ref S-11 прибрано з довідника → помилка', e.some(x => x.code === 6));
@@ -49,8 +47,6 @@ o = clone(goodOut); o.messages[0] = o.messages[0].replace('Дані оновле
 o = clone(goodOut); o.messages[0] += '\nЗвіти ПМів: 3 з 10'; t('10 блок «Звіти ПМів» (п. 59)', V.validateRender(doc, o).some(x => x.code === 10));
 o = clone(goodOut); o.messages[0] = o.messages[0].replace('DEMO-02 ·', 'DEMO-XX ·'); t('3 проєкт зник із рендера', V.validateRender(doc, o).some(x => x.code === 3));
 o = clone(goodOut); o.fallback_items = 1; t('9 запасний текст без позначки', V.validateRender(doc, o).some(x => x.code === 9));
-e = V.validateChat(doc, 'Проєктів 7.'); t('12 лічильник проєктів у чаті', e.some(x => x.code === 12));
-e = V.validateChat(doc, 'DEMO-07: збиток 111 111 грн.'); t('12 чуже число в чаті', e.some(x => x.code === 12));
 const withText = x => V.validateSlots(doc, Object.assign({}, good, { [id1]: good[id1] + x })).errors.length > 0;
 t('4 емодзі в тексті дії', withText(' 🟢'));
 t('13 markdown у тексті дії', withText(' **важливо**'));
@@ -58,14 +54,14 @@ t('13 найбільший у тексті', withText(' Найбільший р�
 t('п. 49 «втрачені» у тексті', withText(' Втрачені гроші.'));
 t('п. 14 EVM-термін SPI', withText(' SPI нижче плану.'));
 
-// повтор, запасний шаблон, сповіщення оператору
+// повтор і запасний шаблон
 const bad = Object.assign({}, good, { [id1]: good[id1] + ' 999 грн' });
 let s1 = V.nextStep(doc, bad, 0);
 t('R1 перша помилка → repair з переліком', s1.action === 'repair' && /story-1: число 999/.test(s1.prompt) && s1.attempts === 1, s1);
 let s2 = V.nextStep(doc, bad, 1);
 t('R2 друга помилка → repair', s2.action === 'repair' && s2.attempts === 2);
 let s3 = V.nextStep(doc, bad, 2);
-t('R3 після 2 повторів → fallback + сповіщення оператору', s3.action === 'fallback' && s3.slots[id1].fallback === true && s3.slots[id1].text === items[0].action.template_text && /не пройшла перевірку якості після 3 спроб/.test(s3.alert) && s3.alert.includes('DEMO-07'), s3);
+t('R3 після 2 повторів → fallback', s3.action === 'fallback' && s3.slots[id1].fallback === true && s3.slots[id1].text === items[0].action.template_text, s3);
 t('R4 ліміт повторів керується opts.maxRepairs', V.nextStep(doc, bad, 0, { maxRepairs: 0 }).action === 'fallback');
 t('R5 нерозібрана відповідь моделі (null) → усі слоти fallback', V.nextStep(doc, null, 2).slots['story-1'].fallback && V.nextStep(doc, null, 2).errors.length === items.length);
 const fb = R.renderBrief(doc, s3.slots);

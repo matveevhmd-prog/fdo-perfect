@@ -56,4 +56,6 @@ t('R11 запит до моделі: слот на кожну історію, б
 t('R12 розбір відповіді моделі', JSON.stringify(R.parseLlmSlots([{ type: 'text', text: '```json\n{"items":[{"id":"story-1","message":"x"}]}```' }])) === '{"story-1":"x"}' && R.parseLlmSlots([{ type: 'text', text: 'не json' }]) === null);
 t('R13 запит на виправлення містить помилки', JSON.parse(R.buildRepairRequest(body, 'old', [{ slot: 'story-1', msg: 'число 999' }])).messages.length === 3);
 t('R14 п. 59: немає «Звіти ПМів» і дати звіту ПМа', !/Звіти ПМів|Останній звіт|Звітів немає/.test(all0) && /Дані оновлено/.test(all0));
+// R15: у пісочниці n8n масиви документа з іншого контексту (vm): instanceof Array хибний, Array.isArray вірний (виявлено в чаті Q1 05.12.2026)
+{ const vm = require('vm'); const foreign = vm.runInNewContext('(' + JSON.stringify(doc) + ')'); t('R15 документ з чужого контексту проходить validateDoc', validateDoc(foreign).length === 0, validateDoc(foreign)); }
 console.log(n - fail + '/' + n + ' passed'); process.exit(fail ? 1 : 0);

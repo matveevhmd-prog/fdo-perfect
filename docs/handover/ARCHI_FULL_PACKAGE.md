@@ -85,7 +85,7 @@
 
 ---
 
-<!-- SOURCE docs/handover/00_START_HERE.md sha256=ab80585f70e387857281d81f71291d9dd14d9974250b9d8952dde3f7207be18c bytes=13427 -->
+<!-- SOURCE docs/handover/00_START_HERE.md sha256=08317e1f23e4a07a8a04a741a656a0faecd5afb2c127240eed5039a0e8276dc2 bytes=13427 -->
 **Джерело: `docs/handover/00_START_HERE.md` — Навігація, стан, чек-лист передачі**
 
 # ARCHI — пакет передачі розробки IT-компанії
@@ -144,7 +144,7 @@ ARCHI — це **контроль майбутньої рентабельнос�
 | `docs/ARCHI_Obraz_Idealnoho_Rezultatu.md` | методологія й концепція |
 | `docs/W1_DESIGN.md` | дизайн багатоклієнтності (company_id, ролі, пороги на клієнта) |
 | `docs/EVM_CLASSIC_PLAN.md`, `docs/EVM_CLASSIC_DESIGN.md` | окрема гілка «EVM (класичний)» |
-| `docs/NODE_MAP.md` | карта 199 вузлів core workflow (генерується скриптом) |
+| `docs/NODE_MAP.md` | карта 202 вузлів core workflow (генерується скриптом) |
 | `docs/FEATURE_IDEAS.md` | ідеї власника: ARCHI у чаті проєкту, виконавці |
 | `docs/OWNER_MORNING_TEST.md` | тест для власника: 4 дії + 10 питань |
 | `SECURITY.md` | відомі ризики безпеки й прийняті рішення |
@@ -160,7 +160,7 @@ ARCHI — це **контроль майбутньої рентабельнос�
 |---|---|---|
 | Фаза | Робочий прототип на демо-даних; **реальних клієнтів немає**. Мета — три перші клієнти без переробки архітектури | `CLAUDE.md` п. 20 |
 | Дані в системі | Усі вигадані демо-дані з арифметично порахованими значеннями (SQL); це свідомий актив для показів, не дефект | `CLAUDE.md` п. 18 |
-| Стек | n8n Cloud (логіка, 199 вузлів у core), Supabase Postgres (дані й обчислення), Telegram (бот і Mini App), Anthropic Claude (чат, брифінг), OpenAI gpt-4o (звіти, імпорт, фото, голос) | `TECH_SPEC` §6 |
+| Стек | n8n Cloud (логіка, 202 вузлів у core), Supabase Postgres (дані й обчислення), Telegram (бот і Mini App), Anthropic Claude (чат, брифінг), OpenAI gpt-4o (звіти, імпорт, фото, голос) | `TECH_SPEC` §6 |
 | Багатоклієнтність | База готова (`company_id`, ключ `(company_id, project_id)`, ролі в `user_access`, пороги на клієнта). **Ізоляцію доведено тестом на рівні БД; на рівні n8n — ні.** RLS свідомо вимкнений до першого платного клієнта | `RELEASE_PLAN` §165–§171, `CLAUDE.md` п. 28 |
 | Безпека | Відкриті свідомі ризики: токен бота в живому workflow, RLS вимкнений. Авторизація з таблиці `user_access` реалізована в n8n 03.11.2026, але в Telegram не прогнана (до цього чат і WR-бот були без allowlist, `SECURITY.md` п. 7). Рішення власника: токен міняти останнім кроком перед презентацією першому клієнтові | `SECURITY.md`, `CLAUDE.md` п. 25, 28 |
 | Реліз | Дат релізів і показів немає (скасовано власником) | `CLAUDE.md` п. 24, 26 |
@@ -180,7 +180,7 @@ ARCHI — це **контроль майбутньої рентабельнос�
 | 8 | Юрист: пункт договору про згоду на знеособлені патерни, строки зберігання знань із чатів | `CLAUDE.md` п. 28, OD-20 |
 
 ## 7. Як перевірити, що середовище живе (перші 2 години)
-1. Відкрити `docs/NODE_MAP.md` і порівняти з живим core workflow `CKwCsGIwyw9feCY5` у n8n (`activeVersionId` `e1176fb0-c3f8-499d-82bd-fac02c2a8c98`, 199 вузлів на 25.11.2026, §222; раніше §190). Якщо розходяться — довіряти живому n8n, експорт перезробити (правило `CLAUDE.md`).
+1. Відкрити `docs/NODE_MAP.md` і порівняти з живим core workflow `CKwCsGIwyw9feCY5` у n8n (`activeVersionId` `e779e43b-3c7a-4d0d-acdd-627cda2616e1`, 202 вузлів на 25.11.2026, §222; раніше §190). Якщо розходяться — довіряти живому n8n, експорт перезробити (правило `CLAUDE.md`).
 2. У боті `@archi_demo_bot` пройти `docs/OWNER_MORNING_TEST.md` (15 хв).
 3. Запустити `python3 scripts/check_docs.py` — очікується 0 помилок.
 4. Запустити незалежну звірку F-02, F-13, F-15 з сирих таблиць проти `project_metrics` (запит у `docs/CTO_CHECKPOINT_PROMPT.md`, перевірка C-3).
@@ -465,7 +465,7 @@ Q1–Q10 (LOCKED): що відбувається; де запалає; чи по
 
 ---
 
-<!-- SOURCE docs/handover/02_BUSINESS_REQUIREMENTS.md sha256=b731750ef29a7404f3778071eefd47a053978fc3692e153a15cb3c8069a20561 bytes=32775 -->
+<!-- SOURCE docs/handover/02_BUSINESS_REQUIREMENTS.md sha256=c6a1982f15e84e141562adf48eb3f54186f6917708c74be59c7fa4edec1ac2b5 bytes=32775 -->
 **Джерело: `docs/handover/02_BUSINESS_REQUIREMENTS.md` — Бізнес-вимоги**
 
 # ARCHI — бізнес-вимоги
@@ -654,7 +654,7 @@ Q1–Q10 (LOCKED): що відбувається; де запалає; чи по
 |---|---|---|---|
 | RK-1 | Реальних клієнтів ще не було: вимір ефекту, ціни й навантаження невідомі | висока невизначеність | [Припущення] ціна $500/міс. не перевірена ринком |
 | RK-2 | Токен бота в живому n8n; RLS вимкнений; резолвер ролей `user_access` у n8n не прогнаний у Telegram | витік або неавторизований доступ | свідомо прийнято до першого платного клієнта (п. 25, 28) |
-| RK-3 | Монолітний workflow (199 вузлів) складно тестувати й супроводжувати | швидкість змін, регресії | OD-14 |
+| RK-3 | Монолітний workflow (202 вузлів) складно тестувати й супроводжувати | швидкість змін, регресії | OD-14 |
 | RK-4 | Якість прогнозу = якість звіту ПМа; без свіжого звіту прогнозу немає | знижується цінність | сигналу немає; показується дата оновлення |
 | RK-5 | Залежність від LLM (Anthropic, OpenAI): вартість, зміна поведінки | якість звітів і брифінгу | кодова валідація чисел, шаблони-запас |
 | RK-6 | Персональні дані у знаннях із чатів (замовник, підрядники) | юридичний ризик | потрібен юрист до першого клієнта (OD-20) |
@@ -686,7 +686,7 @@ Q1–Q10 (LOCKED): що відбувається; де запалає; чи по
 
 ---
 
-<!-- SOURCE docs/handover/03_TECHNICAL_CTO.md sha256=f0a3bd2992bc59eef710de3249ac10cf25924f77011ac7c6a21e70a3164835c4 bytes=37697 -->
+<!-- SOURCE docs/handover/03_TECHNICAL_CTO.md sha256=14705b9de1735ee8837c92b278b2cfcdf82e1590d8637f4ea32987ea4771248c bytes=37825 -->
 **Джерело: `docs/handover/03_TECHNICAL_CTO.md` — Технічний документ для CTO**
 
 # ARCHI — технічний документ для CTO
@@ -696,12 +696,12 @@ Q1–Q10 (LOCKED): що відбувається; де запалає; чи по
 | Питання | Відповідь |
 |---|---|
 | Що це | Оркестраційний шар над проєктними даними: план + факт + прогноз → метрики, сигнали, відповіді |
-| Де логіка | n8n Cloud: core workflow на 199 вузлів, плюс 3 допоміжні workflow. Обчислення — в SQL (Supabase Postgres) і частково в Code-вузлах n8n |
+| Де логіка | n8n Cloud: core workflow на 202 вузлів, плюс 3 допоміжні workflow. Обчислення — в SQL (Supabase Postgres) і частково в Code-вузлах n8n |
 | Де дані | Supabase проєкт `bxawceksdkqlbkdgjvyz`, схема `public` |
 | Клієнтські канали | Telegram-бот (чат, звіт, імпорт, брифінг), Telegram Mini App (Owner View, Weekly Render), xlsx |
 | LLM | Anthropic `claude-sonnet-4-6` (чат, брифінг), OpenAI `gpt-4o` (звіт, імпорт, зустрічі, фото), OpenAI transcribe (голос) |
 | Стан | Прототип на демо-даних; один демо-тенант; безпека — свідомі прийняті ризики (розділ 9) |
-| Найбільші технічні питання | Моноліт на 199 вузлів в n8n (OD-14); частина формул ще поза SQL (W1.8); безпека (токен, RLS); відсутність автотестів на більшості вузлів; відсутність моніторингу |
+| Найбільші технічні питання | Моноліт на 202 вузлів в n8n (OD-14); частина формул ще поза SQL (W1.8); безпека (токен, RLS); відсутність автотестів на більшості вузлів; відсутність моніторингу |
 | Перша рекомендація | Розділ 12 |
 
 ## 2. Архітектура
@@ -731,7 +731,7 @@ Q1–Q10 (LOCKED): що відбувається; де запалає; чи по
 | Компонент | Ідентифікатор | Примітка |
 |---|---|---|
 | n8n | `osbbcopilot.app.n8n.cloud` | хмарний; проєкт власника |
-| Core workflow | `CKwCsGIwyw9feCY5` «DEMO Archi Agent» | `activeVersionId` `1e4459ea-caca-4bdf-83f2-e2cd3a8cbaa5` (W6.5a нічна тема, 26.11.2026, §223; попередня `e1176fb0-c3f8-499d-82bd-fac02c2a8c98`, 199 вузлів (W2.3, 25.11.2026, §222; раніше 4a5df71b, V10, 11.11.2026, §190; раніше 978db8b8 DR-14; відкат — попередня версія `a4c89c3c`, на 2 вузли менше) (05.11.2026) |
+| Core workflow | `CKwCsGIwyw9feCY5` «DEMO Archi Agent» | `activeVersionId` `e779e43b-3c7a-4d0d-acdd-627cda2616e1` (W15.4 M4: чат Q1 читає `archi_brief_doc`, 05.12.2026, §268; попередня `1e4459ea-caca-4bdf-83f2-e2cd3a8cbaa5`: W6.5a нічна тема, 26.11.2026, §223; попередня `e1176fb0-c3f8-499d-82bd-fac02c2a8c98`, 202 вузлів (W2.3, 25.11.2026, §222; раніше 4a5df71b, V10, 11.11.2026, §190; раніше 978db8b8 DR-14; відкат — попередня версія `a4c89c3c`, на 2 вузли менше) (05.11.2026) |
 | Koshtorys Ingest | `K6smBd5xWZLWx9rr` | 16 вузлів, активна `cf904641`; експорт `workflows/Archi_Koshtorys_Ingest_K6sm.json`; спадковий адаптер |
 | Document Intake | `RC7HNVlJtuPLtvYV` | 5 вузлів, `d86d127a`; експорт `workflows/Archi_Document_Intake_RC7H.json` |
 | **Error Alert** | `JZ5htUtbMaWTagoC` «ARCHI: Error Alert» | 2 вузли (`Error Trigger` → `Alert Operator`), опублікований; Error Workflow для core і Morning Brief; надсилає оператору workflow, вузол, помилку (до 300 символів), id виконання |
@@ -878,7 +878,7 @@ Manual Test → Test Recipient ──────┴─► Load Brief → Build 
 | № | Борг | Вузол карти |
 |---|---|---|
 | T-1 | Формули/пороги/кольори частково в n8n і браузері, не в SQL | W1.8 |
-| T-2 | Моноліт 199 вузлів; код у JSON, а не у файлах | W8.1, W8.2 |
+| T-2 | Моноліт 202 вузлів; код у JSON, а не у файлах | W8.1, W8.2 |
 | T-3 | ~~DDL на кожне повідомлення~~ **усунено:** вузли `WR: Ensure Mode Table` і `WR: Ensure Plan Table` виконують лише `SELECT 1 AS ok` (експорт core `a4c89c3c`, перевірка аудитом 05.11.2026); самі вузли — зайві, можна видалити | W1.6 |
 | T-4 | 21 Postgres-вузол інтерполює `'{{ … }}'` (лише `chat.id` і регулярно перевірений `project_id`); за кодом ризик низький, параметризація не планується (рішення `RELEASE_PLAN` §117, варіант A) | W1.6 |
 | T-5 | `WR: Schedule Reminder (Fri 10:00)` без вихідних з'єднань: нагадування не надсилається (D1) | W5.3 |
@@ -915,7 +915,7 @@ Manual Test → Test Recipient ──────┴─► Load Brief → Build 
 4. Запустити `sql/tests/w1_5_threshold_override.sql` у SQL Editor.
 5. Перевірити автозапуск ранкового брифінгу 08:30 за київським часом (`executions` workflow `J3Oqcaa2YBEsVSng`, `owner_prefs.last_sent_on`).
 **Далі за залежностями карти:** W1.8 (формули в SQL) → W1.2/W1.4 завершення → W2 (модуль плану в ARCHI) → W3.10 (імпорт XLSX/CSV) → W4.5/W8 (інженерія, продуктивність) → W6.1/W6.4 (drill-down, вкладка EVM) → W10 (знання проєкту) → W11. Порядок обґрунтовано: усе, що зберігає дані клієнтів, залежить від W1.
-**Рішення OD-14 (n8n чи власний бекенд).** Рекомендація: не вирішувати до завершення W1–W3. Критерії для рішення (G5): кількість клієнтів, вартість підтримки, ролі й RLS, навантаження, тестованість, прив'язка до вендора. Аргументи за міграцію, відомі з коду: 199 вузли в одному workflow, код у JSON, DDL на кожне повідомлення, обмежена тестованість. Аргументи проти: працююча бізнес-логіка зашита у вузлах, а SQL-ядро (`archi_*`, `evm_*`) переносимо без змін. [Припущення] SQL-ядро — найцінніша переносима частина.
+**Рішення OD-14 (n8n чи власний бекенд).** Рекомендація: не вирішувати до завершення W1–W3. Критерії для рішення (G5): кількість клієнтів, вартість підтримки, ролі й RLS, навантаження, тестованість, прив'язка до вендора. Аргументи за міграцію, відомі з коду: 202 вузли в одному workflow, код у JSON, DDL на кожне повідомлення, обмежена тестованість. Аргументи проти: працююча бізнес-логіка зашита у вузлах, а SQL-ядро (`archi_*`, `evm_*`) переносимо без змін. [Припущення] SQL-ядро — найцінніша переносима частина.
 **Що переносимо найпершим:** `archi_recalc*`, вʼю й функції — вони вже в Postgres і не залежать від n8n.
 
 
@@ -3489,7 +3489,7 @@ R0 → R5 (швидкі) → R1, R2 → R3 → R4 → R6 → вердикт. Т�
 
 ---
 
-<!-- SOURCE CLAUDE.md sha256=b38cacc71e45dd5ea67642091b024046e89df317360602f8e58f46a8bca0c778 bytes=154837 -->
+<!-- SOURCE CLAUDE.md sha256=582a41d94dc6c864b685896bf70fc6b4a382b8e1bf89edc64b3a788eb3c36917 bytes=156141 -->
 **Джерело: `CLAUDE.md` — Закриті рішення власника п. 1–37, ритуал і правила сесії**
 
 # ARCHI — ЗАФІКСОВАНІ РІШЕННЯ ВЛАСНИКА (закриті, НЕ перепитувати)
@@ -4050,6 +4050,10 @@ WBS = `docs/ROADMAP_TO_RELEASE.md` (з 02.11.2026) — головна карта
     (г) `scripts/build_handover_bundle.py` — один раз перед комітом, не після кожної правки.
     (д) Демо-дані — звіряти з Archi (`archi_report_today`, готовність ПМа, акти) до першого запису, не після; формули вибору — у SQL-файлі.
     (е) Перед `git add -A` після `git merge` — `git status` і `grep '^<<<<<<<'`: конфлікт ≠ готово до коміту. Перед кожним пушем — `git fetch origin main` (правило 12), не лише перед PR.
+    (ж) Перед злиттям PR — `gh api …/commits/<sha>/check-runs`; стан `unstable` означає, що перевірки ще йдуть: чекати або прямо сказати власнику.
+    (з) Питання власнику — лише в чаті; в Artifact — макет і аудит елементів. Аудит для повторного макета того ж типу — як різниця від попереднього. У повідомленнях між сесіями не посилатись на приватні Artifact, лише на файли репозиторію.
+    (и) Скіл `perfection-test` викликати на початку кожного блоку змін, а не писати чотири рядки вручну.
+    (і) Нова функція чи таблиця в `public`: перевірити `has_function_privilege` / RLS живим викликом від імені `anon` (`set local role anon` у `DO`-блоці зі скасуванням) і занести результат у `SECURITY.md`; після зміни схеми Supabase оновити «Живий стан» у `TRANSITION_PROMPT` і статус у `README.md` (розділ «Після будь-якої зміни…»).
 
 
 ---
@@ -4186,7 +4190,7 @@ WBS = `docs/ROADMAP_TO_RELEASE.md` (з 02.11.2026) — головна карта
 
 ---
 
-<!-- SOURCE docs/ROADMAP_TO_RELEASE.md sha256=04fda71f43a961cc0f7ab235634b2ec048ff4277fe814e7b0522de6bcfc1cdb7 bytes=101402 -->
+<!-- SOURCE docs/ROADMAP_TO_RELEASE.md sha256=b7e4a4ed168bb21aa3b52ce8c5e2fb8cc3845d70798080b4d57c7b1e179e1d8f bytes=101985 -->
 **Джерело: `docs/ROADMAP_TO_RELEASE.md` — Єдина карта розробки до релізу**
 
 # ARCHI — ROADMAP_TO_RELEASE (WBS, єдина карта)
@@ -4445,11 +4449,11 @@ DATA TOTAL    Postgres/Supabase: company_id у кожній таблиці; RLS-
 | W15.1 Стенд оцінки | `scripts/eval/`: фікстури, автоперевірки, базова лінія | ✅ 18.11.2026 (автоперевірки C1–C15, базова лінія 9 з 15; відповіді моделей з тестового workflow — W15.1б ✅ 19.11.2026 probe `IjaLbSxFozcL5zj7`, не опублікований) |
 | W15.2 Правила картки B-28 | код вузлів чату + SQL (кілька дій на проєкт) | ⬜ ⛔ «так» на міграцію |
 | W15.3 Промпти: чат Q1–Q10 | переписати за шаблоном §4; пари площин, чотири ситуації, rework (п. 45) | ⬜ |
-| W15.4 Промпти: ранковий брифінг | те саме; еталон `BRIEF_ETALON_2026-11-23.md`; Н-1 P-10 rework | 🟡 28.11.2026: крок 1 (текстові правки n8n, Н-6) опубліковано, `RELEASE_PLAN` §226; 29.11.2026: дизайн кроку 2 — `PROMPT_COO_ANALYST_DESIGN` §11, `RELEASE_PLAN` §228; 29.11.2026: SQL v3 застосовано (`deviations[].rows`, `rework[]`, коментар п. 49), `RELEASE_PLAN` §229; не зроблено: рендер n8n, ситуації P-10 (після годин), пакет сценаріїв; 28.11.2026 (інша сесія): перелік усіх проєктів за п. 48, `RELEASE_PLAN` §230; 29.11.2026: виправлено колір рядка (п. 15) і коментар п. 49 у n8n, `RELEASE_PLAN` §231; 29.11.2026: блок Rework у брифінгу, без ліміту 5 дій, кілька повідомлень, дія Rework, `RELEASE_PLAN` §233; 02.12.2026: групи актів і звітів, без 🟡 у діях, дії за збитком S-03, адресат ПМ замість Фіндиректора (п. 54), `RELEASE_PLAN` §236; 03.12.2026: репетиція M1 + M1б у транзакції — дефект `archi_fmt_abs` у M1, M6 не прогнано, до живого запису не готово, `RELEASE_PLAN` §241; 03.12.2026: повторна репетиція після виправлень `archi_fmt_abs` і порядку M6 — пройдена, живий запис за штабом, `RELEASE_PLAN` §242; 04–05.12.2026: M3 виконано — Morning Brief читає `archi_brief_doc`, валідатор, 1 повтор, сповіщення оператору, без блоку «Звіти ПМів» (п. 59), `RELEASE_PLAN` §250, §260, §261; не зроблено: M4 (чат Q1 читає `archi_brief_doc`, критерій 12; `W15_4_BRIEF_DOC_DESIGN` §M4), частота повторів валідатора (вимір після 5–7 запусків) |
+| W15.4 Промпти: ранковий брифінг | те саме; еталон `BRIEF_ETALON_2026-11-23.md`; Н-1 P-10 rework | 🟡 28.11.2026: крок 1 (текстові правки n8n, Н-6) опубліковано, `RELEASE_PLAN` §226; 29.11.2026: дизайн кроку 2 — `PROMPT_COO_ANALYST_DESIGN` §11, `RELEASE_PLAN` §228; 29.11.2026: SQL v3 застосовано (`deviations[].rows`, `rework[]`, коментар п. 49), `RELEASE_PLAN` §229; не зроблено: рендер n8n, ситуації P-10 (після годин), пакет сценаріїв; 28.11.2026 (інша сесія): перелік усіх проєктів за п. 48, `RELEASE_PLAN` §230; 29.11.2026: виправлено колір рядка (п. 15) і коментар п. 49 у n8n, `RELEASE_PLAN` §231; 29.11.2026: блок Rework у брифінгу, без ліміту 5 дій, кілька повідомлень, дія Rework, `RELEASE_PLAN` §233; 02.12.2026: групи актів і звітів, без 🟡 у діях, дії за збитком S-03, адресат ПМ замість Фіндиректора (п. 54), `RELEASE_PLAN` §236; 03.12.2026: репетиція M1 + M1б у транзакції — дефект `archi_fmt_abs` у M1, M6 не прогнано, до живого запису не готово, `RELEASE_PLAN` §241; 03.12.2026: повторна репетиція після виправлень `archi_fmt_abs` і порядку M6 — пройдена, живий запис за штабом, `RELEASE_PLAN` §242; 04–05.12.2026: M3 виконано — Morning Brief читає `archi_brief_doc`, валідатор, 1 повтор, сповіщення оператору, без блоку «Звіти ПМів» (п. 59), `RELEASE_PLAN` §250, §260, §261; не зроблено: M4 (чат Q1 читає `archi_brief_doc`, критерій 12; `W15_4_BRIEF_DOC_DESIGN` §M4), частота повторів валідатора (вимір після 5–7 запусків); 05.12.2026: M4 — власник обрав варіант A (Q1 = той самий `renderBrief`, шаблонні тексти з SQL, без моделі), код вузла готовий і перевірений офлайн, живий запис — за «так», `RELEASE_PLAN` §268. **Беклог (власник 05.12.2026):** рендер брифінгу дубльовано в двох workflow (Morning Brief і core) — спільний підпроцес (потрібна зміна опублікованого Morning Brief) |
 | W15.5 Промпти: звіт ПМа, імпорт, наради, скрін, договір | те саме | ⬜ |
 | W15.6 Токени й незалежність від моделі | метрики, налаштування моделі окремо від тексту, Ollama | ⬜ |
 | W15.7 Брифінг ПМа: ролі за RACI | `CLAUDE.md` п. 54 (02.12.2026): ПМ описує проблему й за матрицею RACI вказує ролі, що можуть її вирішити; варіанти пропонує брифінг; ескалація — на наступний рівень RACI. Залежить від W13.1–W13.3; дизайн до коду | ⬜ (дизайн) |
-| W15.8 Ревізор-Валідатор, шар 1: код-валідатор відповідей моделі | `CLAUDE.md` п. 55 (02.12.2026): перевірка відповіді до відправки в Telegram за критеріями `docs/W15_4_BRIEF_ACCEPTANCE.md` (ті самі пункти = автотест і захист): числа, назви з `FORMULAS`, лічильники, колір, п. 49, тип/адресат/термін Action. Збій → повернення моделі з переліком помилок; після вичерпання спроб — запасний шаблонний текст і сповіщення оператору. Залежить від W15.4 (SQL-документ і шаблон). Критичний шлях відео: так | 🟡 04.12.2026: код-валідатор `tests/brief_validate/validate.js` (`validateDoc`, `validateSlots`) + 20 тестів на реальному документі M1 (CI); не зроблено: вузол n8n `Validate Slots` (M3), повтор до моделі зі списком помилок, сповіщення оператору, перевірка довжини шапки ≤ 12 рядків (потрібен рендер M3), `RELEASE_PLAN` останній §; **05.12.2026 (§258):** `validateRender`, `validateChat`, `nextStep` (повтор → запасний текст → сповіщення), мутаційний набір 13/13 у CI; **код у вузлі n8n `Validate And Render` опубліковано 05.12.2026 (§259, версія `f5897802`, відкат `8d397667`)**, 2 повтори й сповіщення в цей бот — рішення власника; лишилось: `validateChat` у чат (M4), критерії 6 і 7 у n8n, синхронізація з гілкою `W15.4-m3-n8n`, `Build Repair Request` → `buildRetryPrompt`, живе виконання 08:30 |
+| W15.8 Ревізор-Валідатор, шар 1: код-валідатор відповідей моделі | `CLAUDE.md` п. 55 (02.12.2026): перевірка відповіді до відправки в Telegram за критеріями `docs/W15_4_BRIEF_ACCEPTANCE.md` (ті самі пункти = автотест і захист): числа, назви з `FORMULAS`, лічильники, колір, п. 49, тип/адресат/термін Action. Збій → повернення моделі з переліком помилок; після вичерпання спроб — запасний шаблонний текст і сповіщення оператору. Залежить від W15.4 (SQL-документ і шаблон). Критичний шлях відео: так | 🟡 04.12.2026: код-валідатор `tests/brief_validate/validate.js` (`validateDoc`, `validateSlots`) + 20 тестів на реальному документі M1 (CI); не зроблено: вузол n8n `Validate Slots` (M3), повтор до моделі зі списком помилок, сповіщення оператору, перевірка довжини шапки ≤ 12 рядків (потрібен рендер M3), `RELEASE_PLAN` останній §; **05.12.2026 (§258):** `validateRender`, `validateChat`, `nextStep` (повтор → запасний текст → сповіщення), мутаційний набір 13/13 у CI; **код у вузлі n8n `Validate And Render` опубліковано 05.12.2026 (§259, версія `f5897802`, відкат `8d397667`)**, 2 повтори й сповіщення в цей бот — рішення власника; лишилось: `validateChat` у чат (M4), критерії 6 і 7 у n8n, синхронізація з гілкою `W15.4-m3-n8n`, (зроблено: `Build Repair Request` → `retry_prompt`, 05.12.2026), живе виконання 08:30 |
 | W15.9 Ревізор-Валідатор, шар 2: ревізор-аналітик (коментар рівня PhD) | `CLAUDE.md` п. 55: ревізор читає чернетку моделі, оцінює за рубрикою `PLAN_ANALYTICS_RACI` §2.3 (причинні зв'язки, придатність дії, обмеження, пріоритизація, нова інформація) і метод `PROMPT_COO_ANALYST_DESIGN` §4; нижче порога — ставить моделі уточнювальні питання й докручує до видачі; сам додає глибину (процеси проєктування, проектний менеджмент, зв'язки, патерни, наслідки; п. 44, п. 45); числа не вигадує. Спершу офлайн на стенді W15.1 (золотий набір, п. 7 дизайну), у брифінг о 08:30 — за виміром вартості ($80, п. 33). Пороги прийняття [X], [Y], [Z] — власник не визначив. Залежить від W15.8 | ⬜ |
 
 ### W16 · Комерційна пропозиція з опитування («Кошторис з нуля»; кілер-фіча; `CLAUDE.md` п. 42)
@@ -4988,7 +4992,7 @@ DATA TOTAL    Postgres/Supabase: company_id у кожній таблиці; RLS-
 
 ---
 
-<!-- SOURCE docs/ARCHI_TECH_SPEC_v3_1.md sha256=8e26f74f6b0ca0c5813d8ee4ea757ddbdd11a91559a86c79960e6e2b017071cb bytes=46270 -->
+<!-- SOURCE docs/ARCHI_TECH_SPEC_v3_1.md sha256=95609091c77236f491b2434c5a6969a605ce3fe3bf02df7d5d4276ec04f530eb bytes=46414 -->
 **Джерело: `docs/ARCHI_TECH_SPEC_v3_1.md` — Технічна специфікація v3.1**
 
 # ARCHI — ТЕХНІЧНА СПЕЦИФІКАЦІЯ v3.1
@@ -5208,7 +5212,7 @@ numeric, note — FORMULAS §6), `payment_schedule` (RLS увімкнено), `r
 | Компонент | ID |
 |---|---|
 | n8n | `osbbcopilot.app.n8n.cloud` |
-| Core workflow | `CKwCsGIwyw9feCY5`, `1e4459ea-caca-4bdf-83f2-e2cd3a8cbaa5` (W6.5a нічна тема, 26.11.2026, §223; попередня `e1176fb0-c3f8-499d-82bd-fac02c2a8c98` (W2.3, §222, 199 вузлів; попередня `8f4a823f-3fd5-491b-a60c-50116b40cfbf`: П2h, §204; попередня `77dd745b-3589-4ac8-a207-3726ce25a98a`: П2g; попередня `17c47202-2baf-457e-a201-20b4e7236667`: W1.8 крок 3, §203; попередня `730b080f-3a60-4703-adbc-e5f3b613a79c`, П2f.2: діагностика блоку «Висновок»; попередня `3cd872a8-49a4-4a34-be8a-18509fb77e74` (П2f.1: Sanitize без відкидання блоку; попередня `db831301-d3fd-40c2-b49f-035a12c7845c` (19.11.2026, 197 вузлів, П2f: B-28, дії по маршрутах, розбиття повідомлень, §202; раніше `a42e90b8-3c61-4613-8174-0d77ee720ccd` (17.11.2026, 197 вузлів, П2e крок 1: Sonnet 4.6, 2400 токенів, розбір обірваного JSON, §200; раніше `d9496182-7b70-4150-8808-1618a53f4e62` П2e: ШІ-аналітик картки чату, дата оновлення по проєкту; версія `918ee03b-2f3c-4330-af0e-6938074f1eeb` з haiku-5-5 опублікована і відкочена того ж дня, 400 «temperature is deprecated»; раніше `34f82ff5-89dd-4c6f-bd8e-8de89a229cba` 16.11.2026, П2d: потреба блокера в промпті картки, §198; потреба блокера в промпті картки, §198; раніше `d04ef8a0-edf0-4fc7-af08-2471d859a310` 15.11.2026, П2c, §197; раніше `5b0dd3e2-3afe-47f0-adee-05299acc3da1` 15.11.2026, П2b: картка чату від коду, B-17 валідатор відповіді чату, §196; раніше `c9a11286-ba6d-4406-a832-61917a7de21b` 13.11.2026, §195; раніше `d97dbabe-a47c-43f7-b832-65ee41820ca3` 13.11.2026, B-20 швидкий Щотижневий рендер; раніше `4a5df71b-ba97-42a8-bbdd-179ce53fdfeb` 11.11.2026, V10, §190; раніше `eb57069b-a23e-4879-959f-9c0516c178d9` 08.11.2026 (V5 формат чисел, V9; §191–§192); раніше `978db8b8-1193-4db9-acb7-84cd21d61214` 05.11.2026, DR-14; раніше `a4c89c3c-3892-40d0-91e6-7e9ba5eb49d9` 04.11.2026, 191 вузол, W1.5; ще раніше `40abff53` 03.11.2026, 179 вузлів; §160; попередня `bc449cbd`, 30.10.2026, §141) |
+| Core workflow | `CKwCsGIwyw9feCY5`, `e779e43b-3c7a-4d0d-acdd-627cda2616e1` (W15.4 M4: чат Q1 читає `archi_brief_doc`, 202 вузли, 05.12.2026, §268; попередня `9d5c163d-3399-4d6f-92f5-340205cf6b55`; W6.5a нічна тема, 26.11.2026, §223; попередня `e1176fb0-c3f8-499d-82bd-fac02c2a8c98` (W2.3, §222, 199 вузлів; попередня `8f4a823f-3fd5-491b-a60c-50116b40cfbf`: П2h, §204; попередня `77dd745b-3589-4ac8-a207-3726ce25a98a`: П2g; попередня `17c47202-2baf-457e-a201-20b4e7236667`: W1.8 крок 3, §203; попередня `730b080f-3a60-4703-adbc-e5f3b613a79c`, П2f.2: діагностика блоку «Висновок»; попередня `3cd872a8-49a4-4a34-be8a-18509fb77e74` (П2f.1: Sanitize без відкидання блоку; попередня `db831301-d3fd-40c2-b49f-035a12c7845c` (19.11.2026, 197 вузлів, П2f: B-28, дії по маршрутах, розбиття повідомлень, §202; раніше `a42e90b8-3c61-4613-8174-0d77ee720ccd` (17.11.2026, 197 вузлів, П2e крок 1: Sonnet 4.6, 2400 токенів, розбір обірваного JSON, §200; раніше `d9496182-7b70-4150-8808-1618a53f4e62` П2e: ШІ-аналітик картки чату, дата оновлення по проєкту; версія `918ee03b-2f3c-4330-af0e-6938074f1eeb` з haiku-5-5 опублікована і відкочена того ж дня, 400 «temperature is deprecated»; раніше `34f82ff5-89dd-4c6f-bd8e-8de89a229cba` 16.11.2026, П2d: потреба блокера в промпті картки, §198; потреба блокера в промпті картки, §198; раніше `d04ef8a0-edf0-4fc7-af08-2471d859a310` 15.11.2026, П2c, §197; раніше `5b0dd3e2-3afe-47f0-adee-05299acc3da1` 15.11.2026, П2b: картка чату від коду, B-17 валідатор відповіді чату, §196; раніше `c9a11286-ba6d-4406-a832-61917a7de21b` 13.11.2026, §195; раніше `d97dbabe-a47c-43f7-b832-65ee41820ca3` 13.11.2026, B-20 швидкий Щотижневий рендер; раніше `4a5df71b-ba97-42a8-bbdd-179ce53fdfeb` 11.11.2026, V10, §190; раніше `eb57069b-a23e-4879-959f-9c0516c178d9` 08.11.2026 (V5 формат чисел, V9; §191–§192); раніше `978db8b8-1193-4db9-acb7-84cd21d61214` 05.11.2026, DR-14; раніше `a4c89c3c-3892-40d0-91e6-7e9ba5eb49d9` 04.11.2026, 191 вузол, W1.5; ще раніше `40abff53` 03.11.2026, 179 вузлів; §160; попередня `bc449cbd`, 30.10.2026, §141) |
 | Koshtorys Ingest | `K6smBd5xWZLWx9rr` (JSON не в репо; з 17.10.2026 — 16 нод, гілка `AN:` для вкладок `<id>-АН`, RELEASE_PLAN §64). **29.10.2026:** гілка `AN:` (7 вузлів, збережена 17.10.2026) лишалась неопублікованою (активна була `84a8e8b0` від 11.10.2026); опубліковано `f2eb3887` 29.10.2026 за рішенням власника (§135), відкат — `84a8e8b0`. Перевірка `кошторис DEMO-0X-АН` у Telegram — відкрито | **29.10.2026, §139:** `AN: Read Tab` — `onError: continueRegularOutput` (відсутня вкладка → повідомлення «Вкладку … не знайдено»), активна версія `cf904641`, відкат `f2eb3887`.
 | Document Intake | `RC7HNVlJtuPLtvYV` (JSON не в репо; live 29.10.2026 — 5 нод) |
 | Sheets Helper | `nGcSyWfuMO7vjTn6` (ручний, inactive, 7 нод; правки Кошторису) |
@@ -5341,7 +5345,7 @@ Render і /status порогів не застосовують; резервні
 
 ---
 
-<!-- SOURCE docs/FORMULAS.md sha256=43797cc54eafc72e59d8ff921a69197fd2f3fa5b2615e57d143b3ab3c2f7e033 bytes=71974 -->
+<!-- SOURCE docs/FORMULAS.md sha256=9d6e03e7e3fc6b6c1b1973154e8a8bafd10e2200860b809c33ff9c44d0fe1daa bytes=73263 -->
 **Джерело: `docs/FORMULAS.md` — Довідник формул і порогів**
 
 # ARCHI — довідник формул (єдине джерело визначень показників)
@@ -5626,6 +5630,9 @@ Archi (основна) — формули цього довідника від �
 | K-10 | ETC | EAC − AC | EAC NULL → NULL | |
 | K-11 | VAC | BAC − EAC | EAC NULL → NULL | |
 | K-12 | TCPI | (BAC − EV) ÷ (BAC − AC) | BAC − AC ≤ 0 → NULL | |
+| K-13 | Портфель: BAC, PV, EV, AC | Σ K-01…K-04 по проєктах зі стадіями, що мають базовий план; CV = EV − AC (K-05), SV = EV − PV (K-06) на сумах | проєкт без плану виключається з сум, підпис «враховано N з M» (D9); АН не входять (п. 16) | рішення власника 05.12.2026 (макет портфеля); SQL `miniapp_evm_portfolio` |
+| K-14 | Портфель: CPI, SPI, TCPI | K-07, K-08, K-12 на сумах K-13 (EV ÷ AC, EV ÷ PV, (BAC − EV) ÷ (BAC − AC)); не середнє індексів проєктів | AC = 0 / PV = 0 → NULL; BAC − AC ≤ 0 → TCPI NULL | `evm_classic_indices` на сумах; 05.12.2026 |
+| K-15 | Портфель: EAC, ETC, VAC | EAC = Σ EAC проєктів (K-09); ETC = EAC − AC (K-10); VAC = BAC − EAC (K-11) | EAC хоч одного врахованого проєкту NULL (EV = 0) → EAC, ETC, VAC портфеля NULL з приміткою (не заниження суми) | рішення власника 05.12.2026: сума проєктів, не BAC ÷ CPI портфеля; різниця способів на DEMO 29.11.2026 ≈ 246 728 грн (розрахунок вручну) |
 
 **Перевірено 01.11.2026 (`live SQL`):** V3 (еталон 1000/500/400/450) збігається; V2 (тотожності) 14 з 14; V1 (BAC, PV, AC проти незалежного запиту) 14 з 14; V5 (проєкт без пакетів → усі NULL, тест у відкоченій транзакції) пройдено; V4(а) `grep` заборонених входів = 0. **Зауваження:** EV = 0 у всіх 14 проєктах, бо `evm_package_done` порожня (факти «видано» з'являться в Ф3); тому CPI і SPI зараз 0 — це результат формули, не помилка.
 
@@ -5642,7 +5649,7 @@ Archi (основна) — формули цього довідника від �
 
 ---
 
-<!-- SOURCE SECURITY.md sha256=6ff6cf1bb47e4efa5f58e78c5dd633bd5cf6d1f4d7c81914c186ee945a3710d0 bytes=28506 -->
+<!-- SOURCE SECURITY.md sha256=8863b4fbc77f4291cd0db9c3ea51ae72d8e26bebd8d2907c4bd057ac634a066e bytes=31367 -->
 **Джерело: `SECURITY.md` — Відомі ризики безпеки**
 
 # Відомі проблеми безпеки — ARCHI
@@ -5842,6 +5849,10 @@ Call Anthropic → Send Reply` перевірки відправника не м
 **05.11.2026 (W5.7 крок 1):** нова таблиця `owner_prefs` — RLS увімкнено без політик (як `companies`, `user_access`, `company_thresholds`); читає й пише лише n8n (роль postgres) і SQL Editor. Публічний ключ за RLS без політик доступу не повинен мати (запитом з anon-ключем не перевірено).
 
 **07.11.2026 (W1.8 крок 1):** нові функції `archi_threshold_req`, `archi_project_signals` — `SECURITY INVOKER`, `search_path = public`; читають `project_metrics`, `wr_weekly_snapshots` та інші таблиці без RLS (п. 5); `EXECUTE` за замовчуванням у PUBLIC (як у інших `archi_*`); нових даних вони не відкривають, але `anon` може викликати їх з довільним `company_id` (ізоляція — як у п. 5, рішення власника OD-4). Відкликати `EXECUTE` — рішення власника.
+
+**Функції `miniapp_evm`, `miniapp_evm_portfolio` (05–06.12.2026, RELEASE_PLAN §262, §264):** `SECURITY INVOKER`, `search_path = public`; `EXECUTE` за замовчуванням у PUBLIC (live SQL `has_function_privilege`, 06.12.2026: `anon`, `authenticated`, `service_role` — так), як у `miniapp_portfolio`, `miniapp_project`, `koshtorys_tab_data`. **Перевірено живим викликом від імені `anon` (транзакція зі скасуванням):** обидві функції повертають `denied / access`, бо `companies` закрита RLS; `evm_packages` для `anon` — 0 рядків; тобто суми EVM через публічний ключ не віддаються. Лишається відомий виняток п. 5: `project_metrics` читається `anon` (18 рядків). Параметр `p_role` передає викликач; маскування грошей для виконавця тримає шлюз, який бере роль із `user_access` (п. 39, 56). Відкликати `EXECUTE` і прив'язати роль до підпису — рішення власника перед першим платним клієнтом (п. 25, 28, 56).
+
+**Функції `miniapp_portfolio`, `miniapp_project`, `koshtorys_tab_data`, `koshtorys_tab_data_exec` — перевірка від імені `anon` (06.12.2026, RELEASE_PLAN §269):** `EXECUTE` у PUBLIC (live SQL `pg_proc`), `SECURITY INVOKER`. Метод: `DO`-блок у `execute_sql`, `set local role anon`, виклик з `p_role='owner'`, у кінці `RAISE EXCEPTION` (транзакція скасована, записів немає). Результат (live SQL): `miniapp_portfolio` — `denied=true` (довжина відповіді 49 символів); `miniapp_project('DEMO-01','owner')` — `ok=true`, 4 553 символи (дані проєкту віддаються без підпису Telegram); `koshtorys_tab_data` — `ok=true`, 59 символів, `koshtorys_tab_data_exec` — `ok=true`, 79 символів (за `koshtorys_versions` 0 видимих рядків для `anon` відповідь, ймовірно, порожня; вміст не розбирався); таблиці: `project_metrics` 18 рядків, `money_log` 160 рядків, `koshtorys_versions` 0 рядків. Висновок: роль `p_role` передає виклик, а не база, тому з публічним ключем Supabase можна викликати `miniapp_project` з `owner`; це наслідок рішення п. 28 (RLS не вмикати до першого платного клієнта) і п. 39; нового рішення тут немає. Повернення — перед першим платним клієнтом (п. 56).
 
 
 # ЧАСТИНА IV — Додаткові специфікації й методологія
@@ -7219,22 +7230,22 @@ n8n Cloud `osbbcopilot.app.n8n.cloud` (credentials: «Postgres account» `9RgEys
 
 ---
 
-<!-- SOURCE docs/NODE_MAP.md sha256=b22cbf9cf3a6c853a9e28d569a6a7fa41b59c33d35ad91fb71e9266836d22da1 bytes=20199 -->
+<!-- SOURCE docs/NODE_MAP.md sha256=1277e00897b6505350e60ee55db37488f1304dc02fe33825fe18e00c203a387e bytes=20393 -->
 **Джерело: `docs/NODE_MAP.md` — Карта вузлів core workflow (генерується)**
 
 # ARCHI — карта вузлів core workflow (згенеровано)
 
 > **Не редагувати руками.** Джерело — `workflows/DEMO_Archi_Agent_Core.json`; генератор — `scripts/gen_node_map.py` (`CLAUDE.md` п. 14, рішення 6).
-> Workflow `CKwCsGIwyw9feCY5`, `versionId 1e4459ea-caca-4bdf-83f2-e2cd3a8cbaa5`, вузлів: 199, груп за префіксом: 11.
+> Workflow `CKwCsGIwyw9feCY5`, `versionId e779e43b-3c7a-4d0d-acdd-627cda2616e1`, вузлів: 202, груп за префіксом: 11.
 
 ## Типи вузлів
 
 | Тип | Кількість |
 |---|---|
 | `postgres` | 52 |
-| `telegram` | 43 |
-| `code` | 41 |
-| `if` | 24 |
+| `telegram` | 44 |
+| `code` | 42 |
+| `if` | 25 |
 | `respondToWebhook` | 8 |
 | `webhook` | 5 |
 | `set` | 4 |
@@ -7438,16 +7449,16 @@ n8n Cloud `osbbcopilot.app.n8n.cloud` (credentials: «Postgres account» `9RgEys
 | Xlsx: Is Valid InitData | `if` | Xlsx: Validate InitData | [0] Resolve Company (Xlsx), [1] Respond Xlsx Unauthorized |
 | Xlsx: Validate InitData | `code` | Xlsx Export Webhook | Xlsx: Is Valid InitData |
 
-## (без префікса) (61)
+## (без префікса) (64)
 
 | Вузол | Тип | Звідки | Куди |
 |---|---|---|---|
 | Attach Company (Telegram) | `code` | Has Access (Telegram) | WR: Ensure Mode Table, Doc Intake: Is Set Command?, Doc Intake: Is Contract Content?, KP Log: Is Count Command? |
 | Attach Koshtorys Block | `code` | AN: Attach Block | Is Chat Request? |
-| Attach Meeting Log | `code` | Fetch Meeting Log (Chat) | Build Request Body |
+| Attach Meeting Log | `code` | Fetch Meeting Log (Chat) | Is Q1 Brief? |
 | Build MiniApp Data | `code` | AN: Split Stage Rows | AN: Attach Block |
 | Build MiniApp HTML | `code` | MiniApp Page Webhook | AN: Patch HTML |
-| Build Request Body | `code` | Attach Meeting Log | Send Thinking Ack, Call Anthropic |
+| Build Request Body | `code` | Is Q1 Brief? | Send Thinking Ack, Call Anthropic |
 | Build Status Text | `code` | Fetch Status Metrics | Send Status Reply |
 | Build Weekly Render Data | `code` | Fetch Weekly Snapshots For Grid | Respond Weekly Render Data |
 | Build Weekly Render HTML | `code` | Weekly Render Page Webhook | Respond Weekly Render HTML |
@@ -7470,12 +7481,14 @@ n8n Cloud `osbbcopilot.app.n8n.cloud` (credentials: «Postgres account» `9RgEys
 | Is Fixed Question? | `if` | Sanitize Reply | [0] Send Reply (Questions), [1] Send Reply |
 | Is Owner View Request? | `if` | Is Questions Menu? | [0] Send MiniApp Open Button, [1] Fetch KP Log Sum (Chat) |
 | Is Parallel Cmd? | `if` | WR: Determine Route | [1] WR: Is WR Flow? |
+| Is Q1 Brief? | `if` | Attach Meeting Log | [0] Render Q1 Brief, [1] Build Request Body |
 | Is Questions Menu? | `if` | Is Weekly Render Request? | [0] Send Questions Menu, [1] Is Owner View Request? |
 | Is Status Command? | `if` | WR: Is WR Flow? | [0] Fetch Status Metrics, [1] Is Weekly Render Request? |
 | Is Valid InitData | `if` | Validate InitData | [0] Resolve Company (Owner View), [1] Respond Unauthorized |
 | Is Weekly Render Request? | `if` | Is Status Command? | [0] Send Weekly Render Button, [1] Is Questions Menu? |
 | MiniApp Data Webhook | `webhook` | — | Validate InitData |
 | MiniApp Page Webhook | `webhook` | — | Build MiniApp HTML |
+| Render Q1 Brief | `code` | Is Q1 Brief? | Send Q1 Brief |
 | Resolve Company (Owner View) | `postgres` | Is Valid InitData | Has Access (Owner View) |
 | Resolve Company (Telegram) | `postgres` | Telegram Trigger | Has Access (Telegram) |
 | Resolve Company (Weekly Render) | `postgres` | WR-Render: Is Valid InitData | Has Access (Weekly Render) |
@@ -7492,6 +7505,7 @@ n8n Cloud `osbbcopilot.app.n8n.cloud` (credentials: «Postgres account» `9RgEys
 | Send Access Denied | `telegram` | Has Access (Telegram) | — |
 | Send LLM Fallback | `telegram` | Call Anthropic | — |
 | Send MiniApp Open Button | `telegram` | Is Owner View Request? | — |
+| Send Q1 Brief | `telegram` | Render Q1 Brief | — |
 | Send Questions Menu | `telegram` | Is Questions Menu? | — |
 | Send Reply | `telegram` | Is Fixed Question? | — |
 | Send Reply (Questions) | `telegram` | Is Fixed Question? | — |
@@ -7547,10 +7561,12 @@ message — залежить від advice.action_type, до 320 символі�
 
 ---
 
-<!-- SOURCE README.md sha256=a8bb50048ec5426e3544b0c22006ceec409709dfe759fe18c9969ca24c23c3fc bytes=12498 -->
+<!-- SOURCE README.md sha256=bc45cea746a2b1a4287b5b759492a718a940cd883d804f23b5a06716dc344470 bytes=13022 -->
 **Джерело: `README.md` — Корінь репозиторію: стан і навігація**
 
 # ARCHI — репозиторій продукту
+
+**Доповнення 05.12.2026 (`RELEASE_PLAN` §268):** core `e779e43b-3c7a-4d0d-acdd-627cda2616e1` (202 вузли; W15.4 M4: чат Q1 читає `archi_brief_doc`, відкат `9d5c163d-3399-4d6f-92f5-340205cf6b55`).
 
 **Доповнення 25.11.2026 (`RELEASE_PLAN` §221):** Supabase — проєкти 22-24, 24-11, 24-37, 24-52 перенесено в компанію `ARCHIVE` (п. 49); відкат `sql/2026-11-25_archive_4_projects_p49_rollback.sql`. n8n без змін.
 
@@ -7574,6 +7590,8 @@ message — залежить від advice.action_type, до 320 символі�
 **Доповнення 13.11.2026 (`RELEASE_PLAN` §195):** core `c9a11286-ba6d-4406-a832-61917a7de21b` (197 вузлів; B-20 Щотижневий рендер — одноразове обчислення вʼю, було 166 с у вузлі, `d97dbabe`; B-17 валідатор відповіді чату); відкат `d97dbabe`, далі `4a5df71b`; відкат даних DEMO-01; беклог і план правок за тестами Telegram — `docs/DEMO_BACKLOG_2026-11-13.md`, `docs/DEMO_FIX_PLAN_2026-11-13.md`.
 
 **Доповнення 11.11.2026 (V5, V9, W12; `RELEASE_PLAN` §191–§193):** формат чисел Weekly Render і Owner View, рішення V9 (1А 2А 3Б 4Б), перевизначення плану `company_thresholds` для DEMO; карта доповнена потоком W12 «Фінансова ліквідність власника» (лише зафіксовано, не реалізовано; `CLAUDE.md` п. 36). Ці зміни входять у core `4a5df71b`.
+
+**Стан на 06.12.2026 (EVM класичний, W7.4, `RELEASE_PLAN` §262–§264): у Supabase функції `miniapp_evm`, `miniapp_evm_portfolio`; макети проєкту й портфеля погоджено; шлюз і фронтенд (W6.6) — далі. n8n без змін.**
 
 **Стан на 05.11.2026 (DR-14, §180): core `CKwCsGIwyw9feCY5` `978db8b8` (193 вузли; ack «⏳ Готую відповідь», fallback чату, повтор і таймаут `Call Anthropic`, Error Workflow `JZ5htUtbMaWTagoC`); відкат `a4c89c3c`. Раніше (W5.7, §174): додано workflow «ARCHI: Morning Brief» `J3Oqcaa2YBEsVSng` (11 вузлів, опублікований, розсилка 08:30 пн–пт ввімкнена (§175); експорт — `workflows/Archi_Morning_Brief.sdk.ts`); core без змін. Попередньо — **Стан на 03.11.2026 (W1, §165): core `a4c89c3c-3892-40d0-91e6-7e9ba5eb49d9` (191 вузлів, пороги по компанії §171, колір hero-карток §166, колір таблиць §167, `company_id` у всіх запитах, резолвер компанії), K6sm `23c5765e`, RC7H `6a8d9dbe`; Supabase M0–M6 застосовано. Попередньо: core `40abff53` (179 вузлів; виправлено `WR: Detect Doc Type`, `RELEASE_PLAN` §160; відкат `bc449cbd`); `CLAUDE.md` п. 26 (дати релізів скасовано; свіжість = дата оновлення). K6sm і RC7H експортовано в `workflows/` (§158); CTO Checkpoint 02.11 (§159). Попередньо — стан на 02.11.2026: створено єдину карту `docs/ROADMAP_TO_RELEASE.md` і стартовий промпт сесії-штабу `docs/START_PROMPT_HQ.md` (RELEASE_PLAN §149; `CLAUDE.md` п. 19–20). Попередньо — стан на 01.11.2026 (місія EVM, сесія EVM-2: Supabase — джерело плану, `CLAUDE.md` п. 17; `evm_packages`, `evm_package_done` з 100 демо-пакетами (§143), функції й в'ю `evm_classic_*` (§144); n8n не змінювався). Попередньо — стан на 31.10.2026 (сесія EVM-1, §142) і 30.10.2026:** n8n `CKwCsGIwyw9feCY5` `bc449cbd`, 179 вузлів (§141: п. 15 на індекси, план тижня й узгодженість, колонка «Різниця»; §140: п. 15 — від'ємна розбіжність 🔴, план зелений; §139: колір ⛔/Q8 з коду, K6sm `cf904641`); аудит документації — `docs/DOC_AUDIT_29.10.2026.md`.
 
@@ -7772,7 +7790,7 @@ release-плані).
 
 ---
 
-<!-- SOURCE docs/RELEASE_PLAN.md sha256=0d48ea93c3cdb60c057b51c008b63ae1dced65f0722834a9894acdf05d3bf4b4 bytes=854785 -->
+<!-- SOURCE docs/RELEASE_PLAN.md sha256=6dace7b385b968d224bf52ff732ffe20d7bd17f5828fc6aa5454fe61949b1510 bytes=878985 -->
 **Джерело: `docs/RELEASE_PLAN.md` — Журнал усіх робіт і перевірок (розділи 1–199, найновіше в кінці)**
 
 # ARCHI — план від релізу назад до сьогодні (13.09.2026)
@@ -11038,7 +11056,7 @@ P0 1 · P1 5 · P2 11; інваріанти 3/5. Живий `27350d38` = реп�
 **Що зроблено (Штаб-3 · Вик-3.6; лише код і тести, жодної зміни живого n8n/Supabase):** `tests/brief_validate/validate.js` (між маркерами `<validate>`): (1) `validateDoc(doc, {formulaIds})` — додано порядок переліку проєктів (групи, `order_key`, різниця прибутку за зростанням; критерій 3), лічильники проти фактичного складу переліку, а не лише суму (11), `ref` проти `docs/FORMULAS.md` (6), `proposal` обов'язковий (8), `visible_lines_max = 12` (9), заборона дат звіту ПМа в `meta` (10, п. 59); (2) `validateSlots` — коди помилок тепер за критерієм (4, 5, 7, 9, 13), додано заборону емодзі, markdown/HTML, назв із підкресленням, найвищих ступенів порівняння, тези «— » лише для типу `call`; (3) `validateRender(doc, out)` — шапка ≤ 12 видимих рядків, повідомлення ≤ 4000, баланс тегів, усі проєкти в «Усі проєкти», «адресат запропоновано системою», «Дані оновлено», немає «Звіти ПМів»; (4) `validateChat(doc, text)` — критерій 12: числа, колір, «без критичних сигналів» і лічильники чату проти того самого документа; (5) `buildRetryPrompt`, `buildOperatorAlert`, `nextStep(doc, slots, attempt, {maxRepairs})` — автомат `accept | repair | fallback`; (6) `tests/brief_validate/mutations.js` — 13 мутацій (по одній на критерій) і вторинні шляхи, у CI.
 **Результат перевірки (live SQL фікстури `archi_brief_doc` 02.12.2026, DEMO, 10 проєктів; не нові живі числа):** `node tests/brief_validate/mutations.js` — 43/43; `run.js` — 36/36. 13 з 13 мутацій піймано, 0 пропущених; чиста база — 0 хибних відмов.
 **Таблиця «критерій → функція → тест» (покриття коду в репозиторії; у n8n — див. «Дірки» в §259):** 1 `validateDoc` (порядок, tail) / `run.js`, мутація 1 · 2 `validateDoc` / мутація 2, `R8–R9` · 3 `validateDoc` (порядок), `validateRender` (усі проєкти) / мутація 3 · 4 `validateDoc`, `validateSlots` / мутація 4 · 5 `validateSlots` (числа) / мутація 5 · 6 `validateDoc(…, {formulaIds})` / мутація 6 · 7 `validateDoc`, `validateSlots` / мутація 7 · 8 `validateDoc`, `validateRender` / мутація 8 · 9 `validateRender`, `validateDoc` / мутація 9 · 10 `validateDoc`, `validateRender` / мутація 10 · 11 `validateDoc` / мутація 11 · 12 `validateChat` / мутація 12 · 13 `validateSlots` / мутація 13.
-**Не перевірено (відкрито):** (а) ~~вузол n8n містить стару версію~~ — замінено і опубліковано, див. §259; (б) `validateChat` не підключено до чату — чат читає документ у M4 (критерій 12 у SQL ще не виконано); (в) кількість повторів `maxRepairs = 2` — **рішення власника 05.12.2026 («1.2»)**; M3 зараз робить 1 повтор, вирівняти при заміні коду вузла; (г) адресат сповіщення оператору — **рішення власника 05.12.2026: «у цей бот»** (той самий Telegram-чат ARCHI, що й брифінг; окремого каналу немає); текст сповіщення готовий; (д) перевірка по всіх живих проєктах за межами DEMO — немає (у `archi_brief_doc` лише DEMO).
+**Не перевірено (відкрито):** (а) ~~вузол n8n містить стару версію~~ — замінено і опубліковано, див. §259; (б) `validateChat` не підключено до чату — чат читає документ у M4 (критерій 12 у SQL ще не виконано); (в) кількість повторів `maxRepairs = 2` — **рішення власника 05.12.2026 («1.2»)**; M3 зараз робить 1 повтор, вирівняти при заміні коду вузла; (г) адресат сповіщення оператору — **рішення власника 05.12.2026: «у цей бот»** (той самий Telegram-чат ARCHI, що й брифінг; окремого каналу немає); сповіщення шле наявний вузол `Alert Operator`; (д) перевірка по всіх живих проєктах за межами DEMO — немає (у `archi_brief_doc` лише DEMO).
 **Checkpoint:** код і тести прийнято (13 мутацій піймано, 0 хибних відмов на фікстурі); дірки покриття — у §259.
 
 ## 259. W15.8: код-валідатор опубліковано в n8n `ARCHI: Morning Brief` (05.12.2026, «так» власника)
@@ -11068,6 +11086,10 @@ P0 1 · P1 5 · P2 11; інваріанти 3/5. Живий `27350d38` = реп�
 **Не перевірено:** частоту повторів на кількох запусках брифінгу (вимір після наступних 5–7 запусків); n8n не змінювався.
 **Checkpoint:** SQL застосовано й перевірено; повтор на «варіант 1/2» має зникнути — підтвердить журнал виконань.
 
+**Таблиця «критерій → функція → тест»:** 1 `validateDoc` (порядок, tail) / `run.js`, мутація 1 · 2 `validateDoc` / мутація 2, `R8–R9` · 3 `validateDoc` (порядок), `validateRender` (усі проєкти) / мутація 3 · 4 `validateDoc`, `validateSlots` / мутація 4 · 5 `validateSlots` (числа) / мутація 5 · 6 `validateDoc(…, {formulaIds})` / мутація 6 · 7 `validateDoc`, `validateSlots` / мутація 7 · 8 `validateDoc`, `validateRender` / мутація 8 · 9 `validateRender`, `validateDoc` / мутація 9 · 10 `validateDoc`, `validateRender` / мутація 10 · 11 `validateDoc` / мутація 11 · 12 `validateChat` / мутація 12 · 13 `validateSlots` / мутація 13.
+**Не перевірено (відкрито):** (а) вузол n8n `Validate And Render` (M3, `8d397667`) ще містить попередню версію коду між `<validate>`; заміна — окремий пакет після «так» власника й розрахунку виконань (правило 14: нових вузлів немає, виконань не додається); (б) `validateChat` не підключено до чату — чат читає документ у M4 (критерій 12 у SQL ще не виконано); (в) кількість повторів `maxRepairs = 2` — **рішення власника 05.12.2026 («1.2»)**; M3 зараз робить 1 повтор, вирівняти при заміні коду вузла; (г) адресат сповіщення оператору — **рішення власника 05.12.2026: «у цей бот»** (той самий Telegram-чат ARCHI, що й брифінг; окремого каналу немає); сповіщення шле наявний вузол `Alert Operator`; (д) перевірка по всіх живих проєктах за межами DEMO — немає (у `archi_brief_doc` лише DEMO).
+**Checkpoint:** код і тести прийнято (13/13, 0 хибних відмов); публікація в n8n — відкрито.
+
 ## 262. W7.4 / W6.4: перевірка математики EVM (класичний), шар даних вкладки, самоаудит і виправлення (05.12.2026)
 **Місце:** W7.4 (метод V1–V7 `EVM_CLASSIC_PLAN` §6) і W6.4 (шар даних); Штаб-3 · Вик-3.5. Екран вкладки — лише після макета власника (п. 50). **Тест правила 17:** технічно — незалежний розрахунок і виконувані тести замість віри в функції; технологічно — нічого; методологічно — K-01…K-12 (`FORMULAS` §9), п. 13, 14, 34 (D7); концептуально — «EVM у чистому вигляді», EV від пакетів, не від ПМа.
 **Зроблено:** (1) `tests/evm_classic/` — виконувані файли `v1_v2_all_projects.sql`, `v3_fixture.sql`, `v4a_no_archi_inputs.sql`, `v4b_v5_rehearsal.sql` (завжди відкочується), `v7_names.sh`; (2) `miniapp_evm(company, project, role, asof)` застосовано (`w7_4_miniapp_evm`, потім `w7_4_miniapp_evm_v2_asof_lastsunday`; файли `sql/2026-12-05_w7_4_miniapp_evm*.sql`); (3) демо-факти «видано» DEMO-01…10 (v2, `sql/2026-12-05_w7_4_evm_demo_done_v2.sql`, 52 рядки); (4) `W6_2_JSON_CONTRACT` §11; (5) `FORMULAS` Н-1…Н-3 — окремий PR.
@@ -11088,7 +11110,63 @@ P0 1 · P1 5 · P2 11; інваріанти 3/5. Живий `27350d38` = реп�
 
 **Додаток (за рішенням власника 05.12.2026, відповіді на самоаудит №2):** (1) файл `sql/2026-12-05_w7_4_evm_demo_done.sql` (v1) видалено, PR #230 закрито, його зміни перенесено сюди: `FORMULAS` Н-1 (рядки про класичний EVM більше не описують «EV = BAC × готовність»), Н-2 (F-27: «CPI» → «Ефективність виконання»; **колонки й SQL `archi_recalc_visit` не змінювались** — розбіжність документ ↔ код лишається, закривається разом з реалізацією), Н-3 (K-09: підпис при EV = 0); (2) у `CLAUDE.md` додано правило 23 (шість правил дисципліни живих змін і гілок); (3) перевірено споживачів в'ю `evm_classic_today` (після зміни): у функціях і в'ю БД 0, у `workflows/DEMO_Archi_Agent_Core.json` 0 — зміна була безпечною, але перевірка мала передувати їй.
 
-## 263. W6.2: верстка Mini App — переноси слів, смуги ETC, відступ від панелі (05.12.2026)
+## 263. W7.4 / W6.6: макет EVM (класичний) на двох рівнях і корекція демо DEMO-05 (05.12.2026)
+**Місце:** W7.4, завдання штабу (два рівні EVM: розділ у картці проєкту й сторінка портфеля; п. 50, 52, правило 18). Живі зміни — лише п. 3 нижче. **Тест правила 17:** технічно — портфельні числа більше не визначає один аномальний демо-проєкт; методологічно — K-01…K-12 на сумах, п. 14 (класичні назви), п. 18 (правдоподібні сценарії); концептуально — «чи доїдемо» на рівні портфеля (п. 19).
+1. **Макет рівня проєкту** (Artifact, DEMO-07 live SQL, станом на 29.11.2026): CPI і SPI вгорі, далі BAC, PV, EV, AC, CV, SV, EAC, ETC, VAC, TCPI; виконавцю лише CPI, SPI, TCPI; без плану — «Базовий план не заданий». Рішення власника 05.12.2026: розділ після «Акти й оплати» перед RACI; CV, SV, TCPI показуємо; від'ємні без кольору; індекси з трьома знаками.
+2. **Макет рівня портфеля:** індекси з сум проєктів, EAC = Σ EAC проєктів (рішення власника), проєкти без плану виключаються з сум і підпис «враховано N з M», список проєктів розгорнутий і відсортований за CPI від меншого (рішення власника). Функція `miniapp_evm_portfolio` **не створена**; створення — за окремим «так» після погодження макета.
+3. **Корекція демо (за «так» власника, п. 18, правило 23д):** `sql/2026-12-05_w7_4_evm_demo_done_v3.sql` (+ відкат): DEMO-05 раніше мав EV 6,5% при готовності ПМа 23,1% (Archi CPI 0,88), EVM CPI 0,249 і EAC у 4 рази більший за BAC; додано 2 факти «видано» (П·КР, П·ІС → 22,5% бюджету). Після зміни (live SQL, 29.11.2026): DEMO-05 CPI 0,858, SPI 0,225, EAC 1 026 261 грн; портфель (10 проєктів): CPI 0,964, SPI 0,667, TCPI 1,072, EAC Σ 5 999 802 грн; V1/V2 — розбіжностей 0 у 14 з 14. Раніше (до зміни): CPI 0,925, EAC Σ 8 510 083 грн.
+**Не перевірено:** вигляд макетів на телефоні (візуально не перевірявся); `miniapp_evm_portfolio` (не існує); агрегація по портфелю в `FORMULAS` не описана — потрібно внести розділ після погодження макета; EV/PV інших проєктів не змінювались і з Archi по актах не звірялись; V6, V8, V9.
+**Checkpoint:** відкрито — погодження макета портфеля власником, функція `miniapp_evm_portfolio`, шлюз і фронтенд (W6.6).
+
+## 264. W7.4 / W6.6: SQL `miniapp_evm_portfolio` застосовано, формули портфеля K-13…K-15 (06.12.2026)
+**Місце:** W7.4, портфельний рівень EVM (рішення власника 05.12.2026: два рівні; макет погоджено; «так» на створення функції). **Тест правила 17:** технічно — одне місце обчислення портфеля (SQL), фронтенд лише показує (п. 51); методологічно — K-01…K-12 на сумах, нової формули немає, правило агрегації в `FORMULAS` K-13…K-15 (було «пропозиція»); концептуально — «чи доїдемо» на рівні портфеля без усереднення, що ховає проблемний проєкт (п. 19).
+**Зроблено:** міграція `w7_4_miniapp_evm_portfolio` (`sql/2026-12-06_w7_4_miniapp_evm_portfolio.sql`, відкат `…_rollback.sql`): нова функція, наявні об'єкти не змінювались (споживачів немає — функція нова). `FORMULAS` §9 +K-13, K-14, K-15; `W6_2_JSON_CONTRACT` §12; тест `tests/evm_classic/v8_portfolio_rehearsal.sql` (завжди відкочується).
+**Перевірено (live SQL, 06.12.2026, статусна дата 29.11.2026):** репетиція V8, A1–A11 — усі true: суми й Σ EAC проти незалежного розрахунку з `evm_classic_at`; CPI, SPI, TCPI з сум; тотожності CV, SV, ETC, VAC; список із 10 проєктів, CPI не спадає; `executor` без 9 грошових ключів і без `vac` у списку; у виході немає `tone`, `yellow`, назв Archi; `as_of` = 03.12.2026 (дата оновлення), `as_of_status` = 29.11.2026; `role`, `access`; ARCHIVE (EV = 0) → EAC `null` з приміткою; проєкт без пакетів виключено з сум і стоїть останнім у списку; усі пакети видалено → «Базовий план не заданий». Після відкату: `evm_packages` 100, `evm_package_done` 54, `project_metrics` 18. Вихід функції (owner, DEMO): BAC 5 544 353, PV 5 313 903, EV 3 546 230, AC 3 679 730, CV −133 500, SV −1 767 672, CPI 0,964, SPI 0,667, EAC 5 999 802, ETC 2 320 072, VAC −455 450, TCPI 1,072 — збігається з макетом.
+**Не перевірено:** ролі `operator` і `pm` (код ідентичний `owner`, прогін лише `owner` і `executor`); шлюз n8n і фронтенд (сторінка `evm_portfolio` не підключена); візуально макети на телефоні; V6, V8 (екран), V9; AC субпідряду за оплатою (п. 34, О-3, W7.6).
+**Checkpoint:** відкрито — підключення сторінок `evm` і `evm_portfolio` у шлюзі й фронтенді (W6.6, окреме «так»).
+
+## 265. W15.8: малий пакет — `retry_prompt` у повтор, мертвий код прибрано (05.12.2026, «так» власника)
+**Що зроблено:** (1) `Validate And Render` віддає `retry_prompt` (текст `buildRetryPrompt` з автомата `nextStep`); `Build Repair Request` бере його, а при відсутності — старий шаблон; (2) прибрано `buildOperatorAlert` (не використовувався: сповіщення оператору шле вузол `Alert Operator`); (3) `validateChat` вилучено з `tests/brief_validate/validate.js` і мутаційного набору: чат читає документ у M4 — критерій 12 **не має перевірки до M4** (мутація 12 відсутня; було 13 мутацій, стало 12 — це чесніше, ніж тест коду, що не працює в продакшені).
+**Версії n8n (`J3Oqcaa2YBEsVSng`):** активна `bd06b70c-47aa-42d9-97c3-a92d02f71294`; відкат `f5897802-10d2-4f10-825c-b4d3c73672c3` (раніше `8d397667-25d5-4cd8-a4c7-dddc6b190939`). Змінено лише `Validate And Render` і `Build Repair Request`; 16 вузлів, `connections` без змін; виконань на місяць без змін (30, тригер щодня).
+**Перевірка:** офлайн (макет): `mutations.js` 39/39, `run.js` 36/36; код вузла `Build Repair Request` — текст повтору береться з `retry_prompt`, без нього — старий; повтор → 2 спроби → запасний текст. Чернетку звірено з передбаченим **візуально** (побайтове порівняння неможливе без файлу). **Не перевірено:** живе виконання 08:30; відповідь реальної моделі на новий текст повтору.
+**Checkpoint:** опубліковано; живе виконання — відкрито.
+
+## 266. W7.4: самоаудит №3 — виправлення процесу (06.12.2026, лише документація)
+**Знайдено:** (1) PR #238 і #239 злито у стані `unstable` без перегляду check-runs — перевірено після злиття: `Workers Builds` і `checks` у #226, #238, #239 — success (live GitHub API); (2) після зміни схеми Supabase (§262–§264) не оновлено «Живий стан» у `TRANSITION_PROMPT`, `README` і `SECURITY.md` — виправлено цим комітом; (3) гіпотеза «нові функції доступні `anon` і віддають суми» — перевірена живим викликом від `anon` (транзакція зі скасуванням): `denied / access` для обох, `evm_packages` 0 рядків — **не підтвердилась**, записано в `SECURITY.md`. **Правило сесії 23** доповнено пунктами (ж)–(і). **Не перевірено:** права `operator`, `pm`; інші `miniapp_*` функції від `anon` окремо не викликались.
+
+## 267. W15.4 / M4: чат Q1 читає `archi_brief_doc` — офлайн-розвідка і рішення до запису (05.12.2026, живу систему не змінено)
+**Зроблено (лише читання, live):** (1) core `CKwCsGIwyw9feCY5`: `versionId` = `activeVersionId` = `9d5c163d-3399-4d6f-92f5-340205cf6b55` (**ID відкату**), 199 вузлів; від репо-експорту (`1e4459ea…`) відрізняються лише `Send MiniApp Open Button` і `M: Send Project Picker`; `Build Request Body` (43 785 символів) і `Sanitize Reply` (12 250) збігаються з репо. (2) `archi_card_facts` викликає лише вузол `Fetch Meeting Log (Chat)` (SQL: `meeting_log` + `archi_card_facts`); `Build Request Body` читає `data.facts`. (3) Живий `archi_brief_doc` (DEMO, as_of 05.12.2026, data_date 03.12.2026): 4 секції, `projects_total` 10, групи 5+4+1, статуси 5+5, 5 історій, `doc_hash` 968576eb….
+**Знахідки:** (а) чат Q1 зараз: `Fetch Meeting Log (Chat)` → `Attach Meeting Log` → `Build Request Body` (режим картки: 3 проєкти, статуси з `Build MiniApp Data`, не з документа) → `Call Anthropic` → `Sanitize Reply` → `Is Fixed Question?` → `Send Reply (Questions)`; (б) **валідатор W15.8 у чаті не працює**: `Sanitize Reply` містить лише `validateReply` (прибирає дублі «Станом на» і мета-рядки), числа й назви не перевіряються; (в) у чаті Q1 групи й лічильники рахує `Build MiniApp Data` (JS), у брифінгу — SQL: причина розбіжності критерію 12; (г) зміна «лише `Build Request Body`» (дизайн §5 M4) **недостатня**: рендер картки живе й у `Sanitize Reply`, а рендер брифінгу (`renderBrief`, `validateSlots`) існує лише в n8n `Morning Brief`.
+**Рішення до запису:** варіанти A (Q1 = той самий `renderBrief` із шаблонними текстами дій з SQL, без моделі; нові вузли: перемикач Q1, рендер, відправка; `Fetch Meeting Log (Chat)` додає `archi_brief_doc`) і Б (модель формулює слоти, валідатор W15.8 у чаті). Вибір і вартість передачі коду (≈ 12 КБ рендера + запит) — за власником; живий запис не виконано.
+**Не перевірено:** виконання по Q1 після зміни; кількість виконань n8n (Q1 без моделі дає ≈ −1 HTTP-вузол на запит); дубль коду рендера в двох workflow (борг: спільний підпроцес не проєктувався); чи інші питання Q2…Q10 читають `archi_card_facts` (не зачеплено).
+**Checkpoint:** відкрито — чекаємо вибору A/Б і «так» власника на запис.
+
+## 268. W15.4 / M4: рішення власника і офлайн-код чату Q1 (05.12.2026, живу систему не змінено)
+**Рішення власника 05.12.2026:** (1) варіант **A**: Q1 у чаті = той самий `renderBrief` над `archi_brief_doc`, тексти дій — шаблонні з SQL, без виклику моделі; (2) дубль коду рендера в двох workflow — **у беклог W15.4** (запис у `ROADMAP_TO_RELEASE` картка W15.4).
+**Дизайн вузлів (ще не записано в core `CKwCsGIwyw9feCY5`, відкат — `9d5c163d-3399-4d6f-92f5-340205cf6b55`):** `Fetch Meeting Log (Chat)` додає `public.archi_brief_doc($1::uuid) AS doc`; `Attach Meeting Log` передає `doc`; новий `Is Q1 Brief?` (текст питання збігається з шаблоном Q1 і `doc.sections` є — інакше шлях без змін через `Build Request Body`); новий Code-вузол `Render Q1 Brief` (рендер і `validateDoc`/`validateRender` із `tests/brief_validate`, ≈ 28 КБ); новий Telegram-вузол відправки (HTML, клавіатура питань, як `Send Reply (Questions)`). Режим «generic» і Q2…Q10 не зачеплено. Виконань n8n на питання Q1: без `Call Anthropic`, `Sanitize Reply`.
+**Перевірка (офлайн, живий документ DEMO 05.12.2026, розрахунок скриптом):** `node scripts/chat_card/verify_q1_doc.js <doc.json>` — 10 з 10 проєктів: колір, «в межах плану», різниця прибутку, тексти дій = SQL, групи 5+4+1 і статуси 5+5 = 10; розбіжностей 0; `validateDoc` і `validateRender` — 0 помилок; `node tests/brief_validate/run.js` — 36/36.
+**Спостереження (не дефект M4):** `validateChat` на готовому брифінгу дає хибні спрацювання («План проєктів: 18,7%» читається як «18 проєктів»; ⛔ у історії DEMO-01 при green у переліку) — призначений для вільного тексту моделі, у Q1 (A) не застосовується.
+**Не перевірено:** живе виконання Q1 у Telegram (`/start`, одне питання, журнал); `Is Q1 Brief?` на реальному повідомленні; credentials нових вузлів (правило 11).
+**Виконано живим записом (за «так» власника 05.12.2026):** `update_workflow` → чернетка `2c269e07-e5f8-447b-a314-7b8cefc9ad08` (202 вузли), `publish_workflow` → `activeVersionId` = `2c269e07…`; відкат — `9d5c163d-3399-4d6f-92f5-340205cf6b55`. Звірка до публікації (Python, `get_workflow_details` чернетки): нових вузлів 3, змінених 2 (`Fetch Meeting Log (Chat)`, `Attach Meeting Log`), інші 197 вузлів без змін; `jsCode` `Render Q1 Brief` == надісланому (16 065 символів); запит `Fetch` == старий + `archi_brief_doc`; `connections` змінено лише для `Attach Meeting Log`, `Is Q1 Brief?`, `Render Q1 Brief`; `settings` без змін; credentials: Telegram `Telegram account 4` (`jDGC5deJSU6Bjk2J`) на `Send Q1 Brief`, Postgres без змін; клавіатура `Send Q1 Brief` == `Send Reply (Questions)`. Експорт `workflows/DEMO_Archi_Agent_Core.json` (токен-заглушка, grep токена = 0), `NODE_MAP`, `README`, `TECH_SPEC`, `TRANSITION_PROMPT` оновлено.
+**Відомий побічний ефект:** `archi_brief_doc` обчислюється на кожне повідомлення чату (не лише Q1) через `Fetch Meeting Log (Chat)`; вартість у SQL не виміряно.
+**Живий тест Q1 (власник, 05.12.2026 21:29 Kyiv, виконання 9909, `Render Q1 Brief` 47 мс):** відповідь прийшла двома повідомленнями; шапка, «Усі проєкти (10)», 5 історій і тексти дій збігаються з брифінгом (скріни власника). **Дефект:** в останньому повідомленні позначка «не пройшов перевірку якості»: `errors` = 5 × «слот без max_len/allowed_numbers» (DEMO-07, 03, 06, 05, 01). Причина (факт: виконання 9909 + перевірка в `vm`): `validateDoc` перевіряє `allowed_numbers instanceof Array`; масиви документа з Postgres у пісочниці n8n належать іншому контексту, `instanceof Array` = false, `Array.isArray` = true. У документі `max_len` і `allowed_numbers` є (live SQL 05.12.2026). Критерій 5 по суті виконано, хибне спрацювання валідатора.
+**Виправлено в репозиторії (офлайн):** `tests/brief_validate/validate.js` — `Array.isArray`; `run.js` R15 (документ з чужого контексту через `vm`; на старому коді тест падає, на новому — 37/37; `mutations.js` 43/43).
+**Виправлено живим записом (за «так» власника 06.12.2026: «1. Так. 2. так. 3. так»):**
+1. Core `CKwCsGIwyw9feCY5`: `Render Q1 Brief` → `activeVersionId` `e779e43b-3c7a-4d0d-acdd-627cda2616e1` (відкат `2c269e07-e5f8-447b-a314-7b8cefc9ad08`). Звірка до публікації (Python): змінено лише `Render Q1 Brief` (`jsCode` == `render_q1_fix` побайтово), нових і видалених вузлів 0, `connections` і `settings` без змін; `M: Send Project Picker` відрізняється від експорту лише заглушкою токена.
+2. Morning Brief `J3Oqcaa2YBEsVSng`: `Validate And Render` → `3e5d061f-d397-4f41-9253-f066da9461dd` (відкат `bd06b70c-47aa-42d9-97c3-a92d02f71294`). Підтверджено в живому коді (`get_workflow_details`): `instanceof Array` був у `validateDoc`; наслідок — `doc_errors` ≥ 1 і сповіщення оператору щоранку. Звірка: `get_workflow_versions_diff` — змінено один вузол, один рядок (`!(a.slot.allowed_numbers instanceof Array)` → `!Array.isArray(a.slot.allowed_numbers)`), вузлів і `connections` не додано й не видалено.
+3. Репо: `tests/brief_validate` (R15), експорт core, `NODE_MAP`, версії в `README`, `TECH_SPEC`, пакеті передачі.
+**Урок (запропоновано правило сесії 24, потребує «так»):** у Code-вузлах n8n перевіряти масив через `Array.isArray`, не `instanceof Array`; тест із даними з іншого контексту (`vm.runInNewContext`).
+**Не перевірено:** живе виконання Q1 після виправлення (позначка має зникнути) і брифінг о 08:30 (`doc_errors` = 0, оператору без сповіщення) — потрібне питання Q1 від власника й спостереження за 08:30 07.12.2026.
+**Checkpoint:** виправлення опубліковано; живу перевірку відкрито.
+
+## 269. W6.2: перевірка `miniapp_*` і `koshtorys_tab_data*` від імені `anon` (06.12.2026, лише читання)
+**Що зроблено (штаб):** за повідомленням Вик-3.5 (рішення власника «Так» 06.12.2026, не перевірено мною) прогнано той самий метод, що для `miniapp_evm`: `DO`-блок, `set local role anon`, виклик з `p_role='owner'`, `RAISE EXCEPTION` наприкінці. Записів немає, транзакція скасована.
+**Результат (live SQL):** `miniapp_portfolio` — `denied=true`; `miniapp_project('DEMO-01','owner')` — `ok=true`, 4 553 символи; `koshtorys_tab_data` — `ok=true`, 59 символів; `koshtorys_tab_data_exec` — `ok=true`, 79 символів; `project_metrics` 18 рядків, `money_log` 160 рядків, `koshtorys_versions` 0 рядків для `anon`.
+**Висновок:** роль у викликі задає клієнт; захист лише в шлюзі n8n (`user_access`). Ризик відомий і прийнятий (п. 28, 39); запис у `SECURITY.md`.
+**Не перевірено:** вміст відповідей `koshtorys_tab_data*` (59 і 79 символів — ймовірно, «версії немає»); `miniapp_cell`, `miniapp_tone` (допоміжні, дані не читають); ролі `pm`, `operator`, `executor`.
+**Checkpoint:** перевірку `anon` виконано для всіх чотирьох функцій; змін у живих системах немає.
+
+## 270. W6.2: верстка Mini App — переноси слів, смуги ETC, відступ від панелі (05.12.2026)
 **Дефекти (скріни власника 05.12.2026, не live SQL):** слова рвались посеред слова («Рентабельніст/ь»); підписи смуг ETC обрізались («лиш…»); підпис над кінцем плану зрізався; рядок «Лишилось за прогнозом ПМа: N = a + b» дублював смугу.
 **Зроблено (лише `miniapp/`):**
 1. `app.css`: перша колонка сітки `gcell` — `minmax(min-content, 1.5fr)`, підписи без `overflow-wrap:anywhere`; відступ контенту від нижньої панелі 112 px; на ≤ 380 px менші поля й проміжки колонок; заголовки таблиць переносяться по словах.
@@ -11106,7 +11184,7 @@ P0 1 · P1 5 · P2 11; інваріанти 3/5. Живий `27350d38` = реп�
 
 ---
 
-<!-- SOURCE docs/TRANSITION_PROMPT_2026-11-02.md sha256=91cfc4060d3df682fa4f3ee446350109b9ec14e035ddf4cdccd2b3aa3e2c0349 bytes=18984 -->
+<!-- SOURCE docs/TRANSITION_PROMPT_2026-11-02.md sha256=47fa2926ef7e64d6b2a8e4d5ec6eb583bce24bf9183c11dbf13b6b202f7324bc bytes=20302 -->
 **Джерело: `docs/TRANSITION_PROMPT_2026-11-02.md` — Перехідний промпт v5: живий стан**
 
 # ARCHI — перехідний промпт v5
@@ -11116,7 +11194,11 @@ P0 1 · P1 5 · P2 11; інваріанти 3/5. Живий `27350d38` = реп�
 
 ## 1. Живий стан (02.11.2026)
 
-**Доповнення 16 05.12.2026 (`RELEASE_PLAN` §258, §259):** Morning Brief `J3Oqcaa2YBEsVSng` — `activeVersionId f5897802-10d2-4f10-825c-b4d3c73672c3` (відкат `8d397667-25d5-4cd8-a4c7-dddc6b190939`), 16 вузлів; змінено лише `Validate And Render` (валідатор W15.8: критерії 1–13, `validateRender`, до 2 повторів, запасний текст із позначкою; сповіщення оператору — вузол `Alert Operator`); Supabase без змін; перевірено на живому `archi_brief_doc(DEMO)` 05.12.2026 (0 помилок), живе виконання 08:30 не перевірено; дірки — §259.
+**Доповнення 17 05.12.2026 (`RELEASE_PLAN` §268):** core `CKwCsGIwyw9feCY5` — `activeVersionId e779e43b-3c7a-4d0d-acdd-627cda2616e1` (відкат `2c269e07-e5f8-447b-a314-7b8cefc9ad08`, раніше `9d5c163d-3399-4d6f-92f5-340205cf6b55`), 202 вузли; Morning Brief `J3Oqcaa2YBEsVSng` — `3e5d061f-d397-4f41-9253-f066da9461dd` (відкат `bd06b70c-47aa-42d9-97c3-a92d02f71294`, `Array.isArray`); нові `Is Q1 Brief?`, `Render Q1 Brief`, `Send Q1 Brief`; чат Q1 читає `archi_brief_doc`.
+
+**Доповнення 17 06.12.2026 (`RELEASE_PLAN` §262–§264):** Supabase `bxawceksdkqlbkdgjvyz` — нові функції `miniapp_evm`, `miniapp_evm_portfolio` (EVM класичний, проєкт і портфель; відкат `sql/2026-12-05_w7_4_miniapp_evm_rollback.sql`, `sql/2026-12-06_w7_4_miniapp_evm_portfolio_rollback.sql`); в'ю `evm_classic_today` — статусна дата «остання завершена неділя»; 54 демо-факти `evm_package_done` DEMO-01…10 (відкат `sql/2026-12-05_w7_4_evm_demo_done_rollback.sql`); n8n не змінювався; шлюз і фронтенд сторінок `evm`, `evm_portfolio` ще немає (W6.6).
+
+**Доповнення 16 05.12.2026 (`RELEASE_PLAN` §258, §259):** Morning Brief `J3Oqcaa2YBEsVSng` — `activeVersionId bd06b70c-47aa-42d9-97c3-a92d02f71294` (відкат `f5897802-10d2-4f10-825c-b4d3c73672c3`, раніше `8d397667-25d5-4cd8-a4c7-dddc6b190939`), 16 вузлів; змінено лише `Validate And Render` і `Build Repair Request` (`retry_prompt`) (валідатор W15.8: критерії 1–13, `validateRender`, до 2 повторів, запасний текст із позначкою; сповіщення оператору — вузол `Alert Operator`); Supabase без змін; перевірено на живому `archi_brief_doc(DEMO)` 05.12.2026 (0 помилок), живе виконання 08:30 не перевірено; дірки — §259.
 
 **Доповнення 11 29.11.2026 (`RELEASE_PLAN` §229):** Supabase — функція `archi_morning_brief(uuid,date)` замінена на v3 (нові ключі `deviations[].rows`, `rework[]`, `portfolio.rework`, `facts.comment`); попередня збережена як `archi_morning_brief_pre_v3`; схема таблиць без змін; n8n без змін.
 
