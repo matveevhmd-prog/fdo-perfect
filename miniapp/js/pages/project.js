@@ -4,7 +4,7 @@ import { num, unitValue, toneClass, shortDate, isoDate } from '../fmt.js';
 import { lineChart } from '../icons.js';
 import { pageHead, section, cellRow, table, kv, linkRow, foot } from '../ui.js';
 
-const MONEY_SCALE = { profit: 'k', cost: 'k' }; // макет: «тис. грн»
+const MONEY_SCALE = { profit: 'k', cost: 'k', team: 'k', sub: 'k' }; // макет: «тис. грн»
 
 export function renderProject(env, { navigate }) {
   const d = env.data;

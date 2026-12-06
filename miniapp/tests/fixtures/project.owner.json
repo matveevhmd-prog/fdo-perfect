@@ -300,6 +300,36 @@
             "forecast": "red",
             "diff": "red"
           }
+        },
+        {
+          "row": "team",
+          "plan": 519277,
+          "fact": 448690,
+          "forecast": 804884,
+          "diff": -285607,
+          "unit": "uah",
+          "tone": {
+            "plan": "green",
+            "fact": "neutral",
+            "forecast": "red",
+            "diff": "red"
+          },
+          "label": "Команда"
+        },
+        {
+          "row": "sub",
+          "plan": 78000,
+          "fact": 17550,
+          "forecast": 78000,
+          "diff": 0,
+          "unit": "uah",
+          "tone": {
+            "plan": "green",
+            "fact": "neutral",
+            "forecast": "green",
+            "diff": "green"
+          },
+          "label": "Підрядники"
         }
       ]
     },
