@@ -74,8 +74,8 @@
 | `plan_year.rent_contract` | `cell` (pct, diff в pp) | P-07 (рентабельність від контракту); АН входять у базу (п. 53) | ост. (відсоток, рішення 04.12.2026) | п. 15 |
 | `plan_year.kp_sent` | `cell` (pcs) | P-06 («КП, надіслано»); факт `kp_log`; прогноз — немає (`null`) | ост. (кількості) | diff не рахується, якщо `forecast` = `null` |
 | `plan_year.contracts_signed` | `cell` (pcs) | P-06 («Договори, підписано»); прогноз = КП × конверсія | ост. (кількості) | diff = прогноз − план |
-| `weekly_progress[]` | масив рядків | P-10, `archi_weekly_progress` (п. 11, 12): `week_start`, `budget_uah`, `owner_money_uah`, `idx`, `signal` | **маск. весь блок** | `idx` < 1,00 → red; `idx` = `null` → «годин за період не внесено, індекс не рахується» (`note`) |
-| `weekly_progress_note` | string | пояснення «09.11 — годин за період не внесено…» (як у макеті) | маск. разом із блоком | — |
+| `weekly_progress[]` | масив рядків | P-10, `archi_weekly_progress` (п. 11, 12): `week_start`, `prev_week`, `span_weeks` (> 1 → інтервал «ДД.ММ–ДД.ММ», 06.12.2026), `no_hours_projects[]` (бюджет > 0 при 0 годин), `budget_uah`, `owner_money_uah`, `idx`, `signal` | **маск. весь блок** | `idx` < 1,00 → red; `idx` = `null` → «годин за період не внесено, індекс не рахується» (`note`) |
+| `weekly_progress_note` | string | пояснення «09.11 — годин за період не внесено…» і «ДД.ММ — DEMO-09: приріст без списаних годин» (рядки через перенос) | маск. разом із блоком | — |
 | `projects_summary` | `{ total, below_plan, in_plan, no_forecast }` | P-11 (кількості); S-03 по проєктах | ост. (кількості); суми — **маск.** | — |
 | `projects[]` (згорнутий список) | масив | `id`, `status` (`red|green`), `profit_diff` (P-08/S-03) | `profit_diff` **маск.** | S-03: різниця < 0 → red |
 Порядок проєктів у списку — п. 48 (збиток зверху, далі за прострочкою акта E-06, далі за кодом); порядок задає SQL (`order_key`, як у `archi_brief_doc.projects`).

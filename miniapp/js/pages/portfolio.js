@@ -2,6 +2,11 @@ import { h } from '../dom.js';
 import { D } from '../dict.js';
 import { icon, SIZE } from '../icons.js';
 import { num, unitValue, toneClass, shortDate } from '../fmt.js';
+
+// Підпис періоду P-10: якщо між двома сусідніми звітами більше тижня — показуємо інтервал, а не «тиждень» (рішення власника 06.12.2026).
+function weekLabel(w) {
+  return w.span_weeks > 1 && w.prev_week ? `${shortDate(w.prev_week)}–${shortDate(w.week_start)}` : shortDate(w.week_start);
+}
 import { pageHead, section, cellHeader, cellRow, foot, linkRow } from '../ui.js';
 
 const ROWS = ['projects', 'workload', 'done_to_spent', 'profit', 'rent_contract', 'kp_sent', 'contracts_signed'];
@@ -20,7 +25,7 @@ export function renderPortfolio(env, { navigate, openProjects }) {
   if (Array.isArray(d.weekly_progress)) {
     const W = P.weekCols;
     const rows = d.weekly_progress.map((w) => h('div', { class: 'grid row gweek' },
-      h('span', { class: 'mut' }, shortDate(w.week_start)),
+      h('span', { class: 'mut' }, weekLabel(w)),
       h('span', { class: 'r' }, num(w.budget_uah)),
       h('span', { class: 'r ' + (w.owner_money_uah ? 't-red' : 'mut') }, num(w.owner_money_uah)),
       h('span', { class: 'r ' + (w.idx === null || w.idx === undefined ? 'mut' : toneClass(w.tone_idx)) }, unitValue(w.idx, 'index'))));
