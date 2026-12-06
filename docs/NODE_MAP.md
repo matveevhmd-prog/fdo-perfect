@@ -1,7 +1,7 @@
 # ARCHI — карта вузлів core workflow (згенеровано)
 
 > **Не редагувати руками.** Джерело — `workflows/DEMO_Archi_Agent_Core.json`; генератор — `scripts/gen_node_map.py` (`CLAUDE.md` п. 14, рішення 6).
-> Workflow `CKwCsGIwyw9feCY5`, `versionId 2c269e07-e5f8-447b-a314-7b8cefc9ad08`, вузлів: 202, груп за префіксом: 11.
+> Workflow `CKwCsGIwyw9feCY5`, `versionId e779e43b-3c7a-4d0d-acdd-627cda2616e1`, вузлів: 202, груп за префіксом: 11.
 
 ## Типи вузлів
 
