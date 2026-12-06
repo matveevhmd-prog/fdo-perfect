@@ -41,7 +41,8 @@
 | Штаб-2 | `session_01RSwaMU8AQLbETeE5jK9r3H` | Штаб-1 | закрито (передача `HANDOVER_HQ_2026-12-04.md`) |
 | Штаб-2 · Вик-2.1 | `session_01RSwaMT4xtCVGn2vYiG3ZEq` (W6.2 крок 1) | Штаб-2 | закрито |
 | Штаб-2 · Вик-2.2 | `session_01RSwaMQ2EMHKQVrvGsD83c7` (W15.4 репетиція) | Штаб-2 | закрито |
-| Штаб-3 | `session_01RSwaMU8dw3N78yVLETyQBr` | Штаб-2 | закривається передачею `HANDOVER_HQ_2026-12-06.md`; наступник — Штаб-4 |
+| Штаб-3 | `session_01RSwaMU8dw3N78yVLETyQBr` | Штаб-2 | закрито (передача `HANDOVER_HQ_2026-12-06.md`) |
+| Штаб-4 | `session_01RSwaMSQ6oU5mvVfarj3Fyz` | Штаб-3 | в роботі (06.12.2026) |
 | Штаб-3 · Вик-3.1 | `session_01RSwaMSgWHKZiKpn5bmk2oF` (W6.2 крок 2 SQL) | Штаб-3 | закрито |
 | Штаб-3 · Вик-3.2 | `session_01RSwaMT1kQo1zbGuzSieCw9` (W6.2 крок 4 фронтенд) | Штаб-3 | закрито |
 | Штаб-3 · Вик-3.3 | `session_01RSwaMU9ZkEGdd48Uh7cjnA` (W15.4 M3) | Штаб-3 | закрито |
@@ -52,6 +53,6 @@
 | Штаб-3 · Вик-3.8 | `session_01RSwaMQMaC6pPzA84AoMUdy` (W15.4 M4: чат Q1 читає `archi_brief_doc`) | Штаб-3 (прохання Вик-3.3, 05.12.2026) | в роботі |
 | Штаб-3 · Вик-3.10 | `session_01RSwaMScwDZycVLASYct8Qf` (W6.4 EVM: шлюз і фронтенд) | Штаб-3 (передача Вик-3.5, 06.12.2026) | в роботі |
 | Штаб-3 · Вик-3.9 | `session_01RSwaMU1HR3wcn5H6E7UMKs` (W6.2 верстка ETC і підписів: PR #235 злито 06.12.2026) | Штаб-3 | закрито |
-| Штаб-3 · Вик-3.11 | `session_01RSwaMUAG9w5rfXtCyBPep9` (W6.2 відповідність погодженим дошкам: графік тижнів, RACI) | Штаб-3 | в роботі |
+| Штаб-3 · Вик-3.11 | `session_01RSwaMUAG9w5rfXtCyBPep9` (W6.2 відповідність погодженим дошкам: графік тижнів, RACI) | Штаб-3 | завершив роботу: PR #243 чекає приймання на телефоні й «так» на merge |
 
 Сесії `session_01RSwaMQbSN83se7TtMgySaq` («Креслення квартири») і `session_01RSwaMRKArRtN22nRCXt8cR` («Відео») — не штаб ARCHI, номерів не мають.
