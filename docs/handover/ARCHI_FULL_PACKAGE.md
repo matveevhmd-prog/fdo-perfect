@@ -5649,7 +5649,7 @@ Archi (основна) — формули цього довідника від �
 
 ---
 
-<!-- SOURCE SECURITY.md sha256=b8460a23b767ce1e80d5ebb2e39d4dc230f06d465314c7d4d0d4467d5a596ca8 bytes=29767 -->
+<!-- SOURCE SECURITY.md sha256=a90f1144cd672c66f8ed431382da84871d37243c19c146906873210e3529cde1 bytes=31367 -->
 **Джерело: `SECURITY.md` — Відомі ризики безпеки**
 
 # Відомі проблеми безпеки — ARCHI
@@ -5851,6 +5851,8 @@ Call Anthropic → Send Reply` перевірки відправника не м
 **07.11.2026 (W1.8 крок 1):** нові функції `archi_threshold_req`, `archi_project_signals` — `SECURITY INVOKER`, `search_path = public`; читають `project_metrics`, `wr_weekly_snapshots` та інші таблиці без RLS (п. 5); `EXECUTE` за замовчуванням у PUBLIC (як у інших `archi_*`); нових даних вони не відкривають, але `anon` може викликати їх з довільним `company_id` (ізоляція — як у п. 5, рішення власника OD-4). Відкликати `EXECUTE` — рішення власника.
 
 **Функції `miniapp_evm`, `miniapp_evm_portfolio` (05–06.12.2026, RELEASE_PLAN §262, §264):** `SECURITY INVOKER`, `search_path = public`; `EXECUTE` за замовчуванням у PUBLIC (live SQL `has_function_privilege`, 06.12.2026: `anon`, `authenticated`, `service_role` — так), як у `miniapp_portfolio`, `miniapp_project`, `koshtorys_tab_data`. **Перевірено живим викликом від імені `anon` (транзакція зі скасуванням):** обидві функції повертають `denied / access`, бо `companies` закрита RLS; `evm_packages` для `anon` — 0 рядків; тобто суми EVM через публічний ключ не віддаються. Лишається відомий виняток п. 5: `project_metrics` читається `anon` (18 рядків). Параметр `p_role` передає викликач; маскування грошей для виконавця тримає шлюз, який бере роль із `user_access` (п. 39, 56). Відкликати `EXECUTE` і прив'язати роль до підпису — рішення власника перед першим платним клієнтом (п. 25, 28, 56).
+
+**Функції `miniapp_portfolio`, `miniapp_project`, `koshtorys_tab_data`, `koshtorys_tab_data_exec` — перевірка від імені `anon` (06.12.2026, RELEASE_PLAN §267):** `EXECUTE` у PUBLIC (live SQL `pg_proc`), `SECURITY INVOKER`. Метод: `DO`-блок у `execute_sql`, `set local role anon`, виклик з `p_role='owner'`, у кінці `RAISE EXCEPTION` (транзакція скасована, записів немає). Результат (live SQL): `miniapp_portfolio` — `denied=true` (довжина відповіді 49 символів); `miniapp_project('DEMO-01','owner')` — `ok=true`, 4 553 символи (дані проєкту віддаються без підпису Telegram); `koshtorys_tab_data` — `ok=true`, 59 символів, `koshtorys_tab_data_exec` — `ok=true`, 79 символів (за `koshtorys_versions` 0 видимих рядків для `anon` відповідь, ймовірно, порожня; вміст не розбирався); таблиці: `project_metrics` 18 рядків, `money_log` 160 рядків, `koshtorys_versions` 0 рядків. Висновок: роль `p_role` передає виклик, а не база, тому з публічним ключем Supabase можна викликати `miniapp_project` з `owner`; це наслідок рішення п. 28 (RLS не вмикати до першого платного клієнта) і п. 39; нового рішення тут немає. Повернення — перед першим платним клієнтом (п. 56).
 
 
 # ЧАСТИНА IV — Додаткові специфікації й методологія
@@ -7783,7 +7785,7 @@ release-плані).
 
 ---
 
-<!-- SOURCE docs/RELEASE_PLAN.md sha256=3a3e301215e463316731bbf7602f84d784c9bc10c6a4bd79632343c1fb818bd6 bytes=861530 -->
+<!-- SOURCE docs/RELEASE_PLAN.md sha256=20e82d744e674dc5ca50689225514b3c9e83ddffccf3ebee561cce21343f41eb bytes=863142 -->
 **Джерело: `docs/RELEASE_PLAN.md` — Журнал усіх робіт і перевірок (розділи 1–199, найновіше в кінці)**
 
 # ARCHI — план від релізу назад до сьогодні (13.09.2026)
@@ -11126,6 +11128,13 @@ P0 1 · P1 5 · P2 11; інваріанти 3/5. Живий `27350d38` = реп�
 
 ## 266. W7.4: самоаудит №3 — виправлення процесу (06.12.2026, лише документація)
 **Знайдено:** (1) PR #238 і #239 злито у стані `unstable` без перегляду check-runs — перевірено після злиття: `Workers Builds` і `checks` у #226, #238, #239 — success (live GitHub API); (2) після зміни схеми Supabase (§262–§264) не оновлено «Живий стан» у `TRANSITION_PROMPT`, `README` і `SECURITY.md` — виправлено цим комітом; (3) гіпотеза «нові функції доступні `anon` і віддають суми» — перевірена живим викликом від `anon` (транзакція зі скасуванням): `denied / access` для обох, `evm_packages` 0 рядків — **не підтвердилась**, записано в `SECURITY.md`. **Правило сесії 23** доповнено пунктами (ж)–(і). **Не перевірено:** права `operator`, `pm`; інші `miniapp_*` функції від `anon` окремо не викликались.
+
+## 267. W6.2: перевірка `miniapp_*` і `koshtorys_tab_data*` від імені `anon` (06.12.2026, лише читання)
+**Що зроблено (штаб):** за повідомленням Вик-3.5 (рішення власника «Так» 06.12.2026, не перевірено мною) прогнано той самий метод, що для `miniapp_evm`: `DO`-блок, `set local role anon`, виклик з `p_role='owner'`, `RAISE EXCEPTION` наприкінці. Записів немає, транзакція скасована.
+**Результат (live SQL):** `miniapp_portfolio` — `denied=true`; `miniapp_project('DEMO-01','owner')` — `ok=true`, 4 553 символи; `koshtorys_tab_data` — `ok=true`, 59 символів; `koshtorys_tab_data_exec` — `ok=true`, 79 символів; `project_metrics` 18 рядків, `money_log` 160 рядків, `koshtorys_versions` 0 рядків для `anon`.
+**Висновок:** роль у викликі задає клієнт; захист лише в шлюзі n8n (`user_access`). Ризик відомий і прийнятий (п. 28, 39); запис у `SECURITY.md`.
+**Не перевірено:** вміст відповідей `koshtorys_tab_data*` (59 і 79 символів — ймовірно, «версії немає»); `miniapp_cell`, `miniapp_tone` (допоміжні, дані не читають); ролі `pm`, `operator`, `executor`.
+**Checkpoint:** перевірку `anon` виконано для всіх чотирьох функцій; змін у живих системах немає.
 
 
 ---
