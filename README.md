@@ -1,5 +1,7 @@
 # ARCHI — репозиторій продукту
 
+**Доповнення 05.12.2026 (`RELEASE_PLAN` §268):** core `e779e43b-3c7a-4d0d-acdd-627cda2616e1` (202 вузли; W15.4 M4: чат Q1 читає `archi_brief_doc`, відкат `9d5c163d-3399-4d6f-92f5-340205cf6b55`).
+
 **Доповнення 25.11.2026 (`RELEASE_PLAN` §221):** Supabase — проєкти 22-24, 24-11, 24-37, 24-52 перенесено в компанію `ARCHIVE` (п. 49); відкат `sql/2026-11-25_archive_4_projects_p49_rollback.sql`. n8n без змін.
 
 **Доповнення 25.11.2026 (`RELEASE_PLAN` §222):** core `1e4459ea-caca-4bdf-83f2-e2cd3a8cbaa5` (W6.5a нічна тема, 26.11.2026, §223; попередня `e1176fb0-c3f8-499d-82bd-fac02c2a8c98` (199 вузлів; вкладка «Кошторис» в Owner View; відкат `8f4a823f-3fd5-491b-a60c-50116b40cfbf`); Supabase — функція `koshtorys_tab_data`.
