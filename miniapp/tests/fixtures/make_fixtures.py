@@ -198,6 +198,15 @@ raci = {"status": "demo", "version_date": "2026-11-28", "roles": roles, "matrix"
     {"activity": "Прострочений акт", "A": ["Власник"], "R": ["ПМ"], "C": ["Представники замовника"], "I": []}]}
 write("raci.owner", env("raci", "owner", {"raci": raci}, "DEMO-07"))
 write("raci.executor", env("raci", "executor", {"raci": raci}, "DEMO-07"))
+# ---- Картка проєкту: план ширший або рівний прогнозу — смуга плану на всю ширину (дефект 05.12.2026: «592 год» над кінцем плану)
+wide_etc = {"plan_hours": 592, "fact_hours": 40, "forecast_hours": 40, "gap_hours": 0,
+            "tone": {"plan": "green", "fact": "neutral", "forecast": "neutral", "gap": "green"},
+            "bars": [{"kind": "plan", "label": "За планом", "spent": 552, "left": 40, "overrun": 0, "total": 592},
+                     {"kind": "forecast", "label": "За прогнозом ПМа", "spent": 552, "left": 40, "overrun": 0, "total": 592}],
+            "stages": [{"stage": "Р", **cell(592, 40, 40, 0, "hours")}], "total": cell(592, 40, 40, 0, "hours")}
+wide = dict(owner_proj)
+wide["etc"] = wide_etc
+write("project.owner.DEMO-WIDE", env("project", "owner", wide, "DEMO-WIDE"))
 print("ok")
 
 # ---- EVM (класичний): демо-числа макетів 05.12.2026 (live SQL DEMO-07 і портфель 10 проєктів), лише для тестів; у продукті даних немає (п. 57)
@@ -214,4 +223,4 @@ plist_o = [{"id": i, "has_baseline": True, "cpi": c, "spi": s, "vac": v} for i, 
 plist_e = [{"id": i, "has_baseline": True, "cpi": c, "spi": s} for i, c, s, v in P_ROWS] + [{"id": "DEMO-11", "has_baseline": False, "cpi": None, "spi": None}]
 write("evm_portfolio.owner", env("evm_portfolio", "owner", {**pbase, "values": pv, "projects": plist_o}, None, as_of="2026-12-03"))
 write("evm_portfolio.executor", env("evm_portfolio", "executor", {**pbase, "values": {k: pv[k] for k in ("cpi", "spi", "tcpi")}, "projects": plist_e}, None, as_of="2026-12-03"))
-write("evm_noplan.owner", env("evm", "owner", {"has_baseline": False, "as_of_status": "2026-11-29", "note": "Базовий план не заданий"}, "DEMO-10", as_of="2026-12-03"))
+write("evm.owner.DEMO-10", env("evm", "owner", {"has_baseline": False, "as_of_status": "2026-11-29", "note": "Базовий план не заданий"}, "DEMO-10", as_of="2026-12-03"))

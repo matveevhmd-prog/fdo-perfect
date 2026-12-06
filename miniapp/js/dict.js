@@ -62,7 +62,6 @@ export const D = {
     leftCap: 'лишилось',
     overCap: 'перевитрата',
     hoursUnit: 'год',
-    forecastLeft: 'Лишилось за прогнозом ПМа',
     byStage: 'По стадіях, год',
     stageCols: ['Стадія', 'План', 'Факт', 'Прогноз', 'Різниця'],
     total: 'Разом',

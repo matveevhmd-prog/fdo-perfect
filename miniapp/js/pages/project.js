@@ -72,17 +72,12 @@ function etcBlock(etc) {
     if (b.overrun) segs.push({ cls: 'over', v: b.overrun, cap: Pj.overCap });
     const sum = segs.reduce((s, x) => s + x.v, 0) || 1;
     const widthPct = ((b.total || sum) / maxTotal) * 100;
-    const basis = (x) => `${(x.v / sum) * 100}%`;
     kids.push(h('div', { class: 'bar-block' },
       h('div', { class: 'bar-title' }, label),
       b.kind === 'plan' ? h('div', { class: 'bar-end', style: `width:${widthPct}%` }, h('span', null, `${num(b.total, { max: 1 })} ${Pj.hoursUnit}`)) : null,
-      h('div', { class: 'bar', style: `width:${widthPct}%` }, segs.map((x) => h('div', { class: 'seg ' + x.cls, style: `flex-grow:${x.v}` }, num(x.v, { max: 1 })))),
-      h('div', { class: 'bar-caps', style: `width:${widthPct}%` }, segs.map((x) => h('span', { style: `flex-grow:${x.v}` }, x.cap)))));
-    if (b.kind !== 'plan' && etc.forecast_hours !== null && etc.forecast_hours !== undefined) {
-      const parts = [num(b.left, { max: 1 })];
-      if (b.overrun) parts.push(num(b.overrun, { max: 1 }));
-      kids.push(h('div', { class: 'bar-sum' }, `${Pj.forecastLeft}: ${num(etc.forecast_hours, { max: 1 })} = ${parts.join(' + ')}`));
-    }
+      h('div', { class: 'bar', style: `width:${widthPct}%` }, segs.map((x) => h('div', { class: 'seg-col', style: `flex-grow:${x.v}` },
+        h('div', { class: 'seg ' + x.cls }, num(x.v, { max: 1 })),
+        h('div', { class: 'seg-cap' }, x.cap))))));
   });
 
   if (Array.isArray(etc.stages) && etc.stages.length) {
