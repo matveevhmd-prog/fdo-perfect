@@ -144,6 +144,25 @@ details > summary::-webkit-details-marker { display: none; }
 .chev { display: inline-flex; transition: transform .15s; }
 .chev.open { transform: rotate(180deg); }
 [hidden] { display: none !important; }
+.seg, .bar-caps span { flex-shrink: 1; flex-basis: 0; }
+
+/* EVM (класичний): без кольору за порогами (D8) */
+.evm-asof { font-size: 12px; color: var(--mut); margin: 0 0 12px; }
+.evm-idx { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 6px; }
+.evm-idx > div { padding: 12px 14px; }
+.evm-idx > div + div { border-left: 1px solid var(--line); }
+.evm-idx .k { color: var(--mut); font-size: 12px; letter-spacing: .04em; }
+.evm-idx .v { font-size: 26px; font-weight: 300; font-variant-numeric: tabular-nums; }
+.evm-src { font-size: 12px; color: var(--mut); padding: 10px 0 6px; }
+.evm-empty { color: var(--mut); padding: 4px 0 8px; }
+.evm-empty strong { display: block; color: var(--ink); font-weight: 400; font-size: 15px; margin-bottom: 2px; }
+.gevm4 { grid-template-columns: 1.2fr 1fr 1fr 1.3fr; }
+.gevm3 { grid-template-columns: 1.4fr 1fr 1fr; }
+.grid.row.full { width: 100%; }
+.evm-nobase { grid-column: 2 / -1; font-size: 12px; white-space: normal; }
+.evm-kv .v { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.evm-grp { font-size: 11px; color: var(--mut); letter-spacing: .06em; text-transform: uppercase; padding: 12px 0 2px; border-top: 1px solid var(--line); }
+.evm-grp + .kv { border-top: 0; }
 
 /* вузькі екрани (≤ 380 px): менші поля й проміжки, щоб числові колонки не злипались */
 @media (max-width: 380px) {

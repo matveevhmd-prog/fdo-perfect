@@ -208,3 +208,19 @@ wide = dict(owner_proj)
 wide["etc"] = wide_etc
 write("project.owner.DEMO-WIDE", env("project", "owner", wide, "DEMO-WIDE"))
 print("ok")
+
+# ---- EVM (класичний): демо-числа макетів 05.12.2026 (live SQL DEMO-07 і портфель 10 проєктів), лише для тестів; у продукті даних немає (п. 57)
+evm_vals = {"cpi": 0.687, "spi": 0.564, "tcpi": 1.998, "bac": 597277, "pv": 554377, "ev": 312438, "ac": 454695,
+            "cv": -142256, "sv": -241939, "eac": 869224, "etc": 414529, "vac": -271946}
+evm_base = {"has_baseline": True, "as_of_status": "2026-11-29", "baseline_no": 1, "packages": 8, "source": "demo", "unit": "uah", "notes": []}
+write("evm.owner", env("evm", "owner", {**evm_base, "values": evm_vals}, "DEMO-07", as_of="2026-12-03"))
+write("evm.executor", env("evm", "executor", {**evm_base, "values": {k: evm_vals[k] for k in ("cpi", "spi", "tcpi")}}, "DEMO-07", as_of="2026-12-03"))
+P_ROWS = [("DEMO-07", .687, .564, -271946), ("DEMO-06", .692, .580, -102507), ("DEMO-05", .858, .225, -145700), ("DEMO-08", 1.024, 1.0, 18059), ("DEMO-01", 1.237, 1.0, 105101)]
+pv = {"cpi": 0.964, "spi": 0.667, "tcpi": 1.072, "bac": 5544353, "pv": 5313903, "ev": 3546230, "ac": 3679730,
+      "cv": -133500, "sv": -1767672, "eac": 5999802, "etc": 2320072, "vac": -455450}
+pbase = {"has_baseline": True, "as_of_status": "2026-11-29", "projects_total": 6, "projects_counted": 5, "unit": "uah", "notes": []}
+plist_o = [{"id": i, "has_baseline": True, "cpi": c, "spi": s, "vac": v} for i, c, s, v in P_ROWS] + [{"id": "DEMO-11", "has_baseline": False, "cpi": None, "spi": None, "vac": None}]
+plist_e = [{"id": i, "has_baseline": True, "cpi": c, "spi": s} for i, c, s, v in P_ROWS] + [{"id": "DEMO-11", "has_baseline": False, "cpi": None, "spi": None}]
+write("evm_portfolio.owner", env("evm_portfolio", "owner", {**pbase, "values": pv, "projects": plist_o}, None, as_of="2026-12-03"))
+write("evm_portfolio.executor", env("evm_portfolio", "executor", {**pbase, "values": {k: pv[k] for k in ("cpi", "spi", "tcpi")}, "projects": plist_e}, None, as_of="2026-12-03"))
+write("evm.owner.DEMO-10", env("evm", "owner", {"has_baseline": False, "as_of_status": "2026-11-29", "note": "Базовий план не заданий"}, "DEMO-10", as_of="2026-12-03"))

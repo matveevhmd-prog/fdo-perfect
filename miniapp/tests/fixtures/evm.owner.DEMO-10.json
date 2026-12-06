@@ -1,0 +1,14 @@
+{
+ "schema": "miniapp/1",
+ "page": "evm",
+ "role": "owner",
+ "company_id": "00000000-0000-4000-8000-000000000001",
+ "project_id": "DEMO-10",
+ "as_of": "2026-12-03",
+ "ok": true,
+ "data": {
+  "has_baseline": false,
+  "as_of_status": "2026-11-29",
+  "note": "Базовий план не заданий"
+ }
+}
