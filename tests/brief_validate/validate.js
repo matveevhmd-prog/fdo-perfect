@@ -153,30 +153,6 @@ function validateRender(doc, out) {
   if (out.fallback_items > 0 && all.indexOf('не пройшов перевірку якості') < 0) bad(9, 'запасний текст без позначки (п. 55)');
   return e;
 }
-// критерій 12: відповідь чату на «на що звернути увагу» проти того самого документа
-function validateChat(doc, text) {
-  var e = [], t = String(text || ''), allowed = {}, byId = {}, flagsOf = {};
-  function bad(msg) { e.push({ code: 12, msg: msg }); }
-  briefNumbers(JSON.stringify(doc, function (k, v) { return (k === 'doc_hash' || k === 'company_id') ? undefined : (typeof v === 'number' ? String(v) : v); })).forEach(function (n) { allowed[n] = 1; });
-  ((doc.sections || []).filter(function (s) { return s.id === 'projects'; })[0] || { items: [] }).items.forEach(function (p) { byId[p.project_id] = p; flagsOf[p.project_id] = (p.flags || []).length; });
-  (JSON.stringify(doc).match(/\d{4}-\d{2}-\d{2}/g) || []).forEach(function (d) { var q = d.split('-'); allowed[q[2] + '.' + q[1] + '.' + q[0]] = 1; allowed[q[2] + '.' + q[1]] = 1; });
-  var ids = Object.keys(byId);
-  briefNumbers(ids.reduce(function (a, id) { return a.split(id).join(''); }, t)).forEach(function (n) { if (!allowed[n]) bad('число ' + n + ' немає в документі брифінгу'); });
-  t.split('\n').forEach(function (line) {
-    ids.forEach(function (id) {
-      if (line.indexOf(id) < 0) return;
-      var p = byId[id];
-      if (p.color === 'red' && /🟢/.test(line)) bad(id + ': у чаті 🟢, у документі red');
-      if (p.color === 'green' && /🔴|⛔/.test(line)) bad(id + ': у чаті 🔴, у документі green');
-      if (/без критичних сигналів/i.test(line) && (flagsOf[id] > 0 || p.group === 'deviation')) bad(id + ': «без критичних сигналів», а в документі відхилення');
-    });
-  });
-  var m, re = /(\d+)\s+проєкт/g, tot = doc.meta.projects_total, c = doc.counts || {}, okN = {};
-  okN[tot] = 1; ['groups', 'status'].forEach(function (k) { Object.keys(c[k] || {}).forEach(function (kk) { okN[c[k][kk]] = 1; }); });
-  var re2 = /проєкт\S*:?\s*(\d+)/gi, cn = []; while ((m = re.exec(t)) !== null) cn.push(m[1]); while ((m = re2.exec(t)) !== null) cn.push(m[1]);
-  cn.forEach(function (x) { m = [0, x]; if (!okN[Number(m[1])]) bad('«' + m[1] + ' проєктів» не збігається з лічильниками документа'); });
-  return e;
-}
 // п. 55: повернення моделі з переліком помилок
 function buildRetryPrompt(errors) {
   var by = {};
@@ -184,21 +160,13 @@ function buildRetryPrompt(errors) {
   var lines = Object.keys(by).map(function (k) { return '- ' + k + ': ' + by[k].join('; '); });
   return 'Перевірка не пройшла. Виправ лише зазначені слоти й поверни той самий JSON повністю. Не додавай чисел, назв, порівнянь, емодзі та розмітки, яких немає у вхідних даних. Помилки:\n' + lines.join('\n');
 }
-function buildOperatorAlert(doc, errors, attempts) {
-  var slots = {}; (errors || []).forEach(function (x) { if (x.slot) slots[x.slot] = 1; });
-  var items = ((doc.sections || []).filter(function (s) { return s.id === 'actions'; })[0] || { items: [] }).items;
-  var bad = items.filter(function (s) { return slots[s.action.slot.id]; }).map(function (s) { return s.project_id; });
-  return 'ARCHI · брифінг за ' + doc.meta.as_of + ': відповідь моделі не пройшла перевірку якості після ' + attempts + ' ' + (attempts === 1 ? 'спроби' : 'спроб') +
-    '. Власнику надіслано запасний шаблонний текст з позначкою. Слотів із запасним текстом: ' + Object.keys(slots).length + ' з ' + items.length +
-    (bad.length ? ' (' + bad.join(', ') + ')' : '') + '. Перша помилка: ' + ((errors && errors[0]) ? errors[0].msg : 'не вказано') + '.';
-}
-// Крок автомата: accept | repair | fallback. attempt = скільки повторів до моделі вже зроблено (0 після першої відповіді). Максимум повторів — opts.maxRepairs (за замовчуванням 2: [Припущення]).
+// Крок автомата: accept | repair | fallback. attempt = скільки повторів до моделі вже зроблено (0 після першої відповіді). Максимум повторів — opts.maxRepairs (за замовчуванням 2, рішення власника 05.12.2026). Сповіщення оператору шле вузол n8n `Alert Operator`.
 function nextStep(doc, slots, attempt, opts) {
   var max = (opts && typeof opts.maxRepairs === 'number') ? opts.maxRepairs : 2;
   var r = validateSlots(doc, slots, opts);
   if (r.ok) return { action: 'accept', slots: r.slots, errors: [], attempts: attempt + 1 };
   if (attempt < max) return { action: 'repair', slots: r.slots, errors: r.errors, prompt: buildRetryPrompt(r.errors), attempts: attempt + 1 };
-  return { action: 'fallback', slots: r.slots, errors: r.errors, alert: buildOperatorAlert(doc, r.errors, attempt + 1), attempts: attempt + 1 };
+  return { action: 'fallback', slots: r.slots, errors: r.errors, attempts: attempt + 1 };
 }
 // </validate>
-if (typeof module !== 'undefined') module.exports = { validateDoc: validateDoc, validateSlots: validateSlots, briefNumbers: briefNumbers, validateRender: validateRender, validateChat: validateChat, buildRetryPrompt: buildRetryPrompt, buildOperatorAlert: buildOperatorAlert, nextStep: nextStep, hasEmoji: hasEmoji };
+if (typeof module !== 'undefined') module.exports = { validateDoc: validateDoc, validateSlots: validateSlots, briefNumbers: briefNumbers, validateRender: validateRender, buildRetryPrompt: buildRetryPrompt, nextStep: nextStep, hasEmoji: hasEmoji };
