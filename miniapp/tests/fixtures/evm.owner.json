@@ -1,0 +1,32 @@
+{
+ "schema": "miniapp/1",
+ "page": "evm",
+ "role": "owner",
+ "company_id": "00000000-0000-4000-8000-000000000001",
+ "project_id": "DEMO-07",
+ "as_of": "2026-12-03",
+ "ok": true,
+ "data": {
+  "has_baseline": true,
+  "as_of_status": "2026-11-29",
+  "baseline_no": 1,
+  "packages": 8,
+  "source": "demo",
+  "unit": "uah",
+  "notes": [],
+  "values": {
+   "cpi": 0.687,
+   "spi": 0.564,
+   "tcpi": 1.998,
+   "bac": 597277,
+   "pv": 554377,
+   "ev": 312438,
+   "ac": 454695,
+   "cv": -142256,
+   "sv": -241939,
+   "eac": 869224,
+   "etc": 414529,
+   "vac": -271946
+  }
+ }
+}

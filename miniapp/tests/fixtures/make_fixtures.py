@@ -105,6 +105,11 @@ owner_proj["owner_money"] = {"weeks": [
     {"week_start": "2026-10-12", "budget_uah": 28080, "owner_money_uah": 0, "idx": 1.15, "tone_idx": "green"},
     {"week_start": "2026-10-05", "budget_uah": 16848, "owner_money_uah": 0, "idx": 1.13, "tone_idx": "green"}]}
 owner_proj["koshtorys_link"] = {"page": "koshtorys"}
+owner_proj["documents"] = {
+    "contract": {"title": "Договір", "url": "https://example.invalid/contract", "signed_date": "2026-01-10", "status": "signed"},
+    "addenda": {"count": 2, "items": [
+        {"id": 2, "number": "ДУ-2", "agreement_date": "2026-05-01", "description": "тест", "status": "preparing", "url": None},
+        {"id": 1, "number": "ДУ-1", "agreement_date": "2026-03-01", "description": "тест", "status": "signed", "url": "https://example.invalid/addendum-1"}]}}
 write("project.owner", env("project", "owner", owner_proj, "DEMO-07"))
 exec_proj = dict(proj_common)
 exec_proj["header"] = {"money_hidden_note": "Гроші приховано для вашої ролі. Години, терміни й готовність доступні."}
@@ -198,4 +203,32 @@ raci = {"status": "demo", "version_date": "2026-11-28", "roles": roles, "matrix"
     {"activity": "Прострочений акт", "A": ["Власник"], "R": ["ПМ"], "C": ["Представники замовника"], "I": []}]}
 write("raci.owner", env("raci", "owner", {"raci": raci}, "DEMO-07"))
 write("raci.executor", env("raci", "executor", {"raci": raci}, "DEMO-07"))
+# ---- Картка проєкту: план ширший або рівний прогнозу — смуга плану на всю ширину (дефект 05.12.2026: «592 год» над кінцем плану)
+wide_etc = {"plan_hours": 592, "fact_hours": 40, "forecast_hours": 40, "gap_hours": 0,
+            "tone": {"plan": "green", "fact": "neutral", "forecast": "neutral", "gap": "green"},
+            "bars": [{"kind": "plan", "label": "За планом", "spent": 552, "left": 40, "overrun": 0, "total": 592},
+                     {"kind": "forecast", "label": "За прогнозом ПМа", "spent": 552, "left": 40, "overrun": 0, "total": 592}],
+            "stages": [{"stage": "Р", **cell(592, 40, 40, 0, "hours")}], "total": cell(592, 40, 40, 0, "hours")}
+wide = dict(owner_proj)
+wide["etc"] = wide_etc
+empty_docs = dict(owner_proj)
+empty_docs["documents"] = {"contract": None, "addenda": {"count": 0, "items": []}}
+write("project.owner.DEMO-EMPTY", env("project", "owner", empty_docs, "DEMO-EMPTY"))
+write("project.owner.DEMO-WIDE", env("project", "owner", wide, "DEMO-WIDE"))
 print("ok")
+
+# ---- EVM (класичний): демо-числа макетів 05.12.2026 (live SQL DEMO-07 і портфель 10 проєктів), лише для тестів; у продукті даних немає (п. 57)
+evm_vals = {"cpi": 0.687, "spi": 0.564, "tcpi": 1.998, "bac": 597277, "pv": 554377, "ev": 312438, "ac": 454695,
+            "cv": -142256, "sv": -241939, "eac": 869224, "etc": 414529, "vac": -271946}
+evm_base = {"has_baseline": True, "as_of_status": "2026-11-29", "baseline_no": 1, "packages": 8, "source": "demo", "unit": "uah", "notes": []}
+write("evm.owner", env("evm", "owner", {**evm_base, "values": evm_vals}, "DEMO-07", as_of="2026-12-03"))
+write("evm.executor", env("evm", "executor", {**evm_base, "values": {k: evm_vals[k] for k in ("cpi", "spi", "tcpi")}}, "DEMO-07", as_of="2026-12-03"))
+P_ROWS = [("DEMO-07", .687, .564, -271946), ("DEMO-06", .692, .580, -102507), ("DEMO-05", .858, .225, -145700), ("DEMO-08", 1.024, 1.0, 18059), ("DEMO-01", 1.237, 1.0, 105101)]
+pv = {"cpi": 0.964, "spi": 0.667, "tcpi": 1.072, "bac": 5544353, "pv": 5313903, "ev": 3546230, "ac": 3679730,
+      "cv": -133500, "sv": -1767672, "eac": 5999802, "etc": 2320072, "vac": -455450}
+pbase = {"has_baseline": True, "as_of_status": "2026-11-29", "projects_total": 6, "projects_counted": 5, "unit": "uah", "notes": []}
+plist_o = [{"id": i, "has_baseline": True, "cpi": c, "spi": s, "vac": v} for i, c, s, v in P_ROWS] + [{"id": "DEMO-11", "has_baseline": False, "cpi": None, "spi": None, "vac": None}]
+plist_e = [{"id": i, "has_baseline": True, "cpi": c, "spi": s} for i, c, s, v in P_ROWS] + [{"id": "DEMO-11", "has_baseline": False, "cpi": None, "spi": None}]
+write("evm_portfolio.owner", env("evm_portfolio", "owner", {**pbase, "values": pv, "projects": plist_o}, None, as_of="2026-12-03"))
+write("evm_portfolio.executor", env("evm_portfolio", "executor", {**pbase, "values": {k: pv[k] for k in ("cpi", "spi", "tcpi")}, "projects": plist_e}, None, as_of="2026-12-03"))
+write("evm.owner.DEMO-10", env("evm", "owner", {"has_baseline": False, "as_of_status": "2026-11-29", "note": "Базовий план не заданий"}, "DEMO-10", as_of="2026-12-03"))

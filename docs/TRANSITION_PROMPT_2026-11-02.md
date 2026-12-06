@@ -5,6 +5,16 @@
 
 ## 1. Живий стан (02.11.2026)
 
+> **Оновлення 06.12.2026:** шлюз Mini App `JvJkgUArCzHO9pY4` — `activeVersionId 252050d6-ed42-4bd7-ab2e-8ab9375c4a04` (містить сторінку `raci` з версії 4ec87904 і evm з W6.4); Supabase: таблиці `raci_*`, `miniapp_project` оновлено (RELEASE_PLAN §272–§274). Core `CKwCsGIwyw9feCY5` не змінювався.
+>
+> **Оновлення 06.12.2026 (Вик-4.1):** Supabase: функція `miniapp_project_documents`, `miniapp_project` повертає `documents.{contract, addenda}` (RELEASE_PLAN §276); демо-документи DEMO-01…10 (10 договорів, 5 ДУ). Шлюз і core без змін.
+
+**Доповнення 17 05.12.2026 (`RELEASE_PLAN` §268):** core `CKwCsGIwyw9feCY5` — `activeVersionId e779e43b-3c7a-4d0d-acdd-627cda2616e1` (відкат `2c269e07-e5f8-447b-a314-7b8cefc9ad08`, раніше `9d5c163d-3399-4d6f-92f5-340205cf6b55`), 202 вузли; Morning Brief `J3Oqcaa2YBEsVSng` — `3e5d061f-d397-4f41-9253-f066da9461dd` (відкат `bd06b70c-47aa-42d9-97c3-a92d02f71294`, `Array.isArray`); нові `Is Q1 Brief?`, `Render Q1 Brief`, `Send Q1 Brief`; чат Q1 читає `archi_brief_doc`.
+
+**Доповнення 17 06.12.2026 (`RELEASE_PLAN` §262–§264):** Supabase `bxawceksdkqlbkdgjvyz` — нові функції `miniapp_evm`, `miniapp_evm_portfolio` (EVM класичний, проєкт і портфель; відкат `sql/2026-12-05_w7_4_miniapp_evm_rollback.sql`, `sql/2026-12-06_w7_4_miniapp_evm_portfolio_rollback.sql`); в'ю `evm_classic_today` — статусна дата «остання завершена неділя»; 54 демо-факти `evm_package_done` DEMO-01…10 (відкат `sql/2026-12-05_w7_4_evm_demo_done_rollback.sql`); n8n не змінювався; шлюз і фронтенд сторінок `evm`, `evm_portfolio` ще немає (W6.6).
+
+**Доповнення 16 05.12.2026 (`RELEASE_PLAN` §258, §259):** Morning Brief `J3Oqcaa2YBEsVSng` — `activeVersionId bd06b70c-47aa-42d9-97c3-a92d02f71294` (відкат `f5897802-10d2-4f10-825c-b4d3c73672c3`, раніше `8d397667-25d5-4cd8-a4c7-dddc6b190939`), 16 вузлів; змінено лише `Validate And Render` і `Build Repair Request` (`retry_prompt`) (валідатор W15.8: критерії 1–13, `validateRender`, до 2 повторів, запасний текст із позначкою; сповіщення оператору — вузол `Alert Operator`); Supabase без змін; перевірено на живому `archi_brief_doc(DEMO)` 05.12.2026 (0 помилок), живе виконання 08:30 не перевірено; дірки — §259.
+
 **Доповнення 11 29.11.2026 (`RELEASE_PLAN` §229):** Supabase — функція `archi_morning_brief(uuid,date)` замінена на v3 (нові ключі `deviations[].rows`, `rework[]`, `portfolio.rework`, `facts.comment`); попередня збережена як `archi_morning_brief_pre_v3`; схема таблиць без змін; n8n без змін.
 
 **Доповнення 10 28.11.2026 (`RELEASE_PLAN` §225, §226):** n8n `ARCHI: Morning Brief` `J3Oqcaa2YBEsVSng` — `activeVersionId c6737c47-00eb-4822-abb8-fba77fda752e` (відкат `9606e98e-a014-4c54-ac8f-8b0808be5059`), 11 вузлів; Supabase — `company_thresholds` DEMO: `plan_year_hours` 67 200, `plan_year_projects` 56, `plan_year_contract` 37 800 000, `plan_year_profit` 7 560 000 (міграція `wd12_capacity_legend`); core без змін. Відкрито: credential `Anthropic account` недійсний (`invalid x-api-key`, виконання 9778).

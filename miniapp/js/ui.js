@@ -1,7 +1,7 @@
 import { h } from './dom.js';
 import { icon, SIZE } from './icons.js';
 import { D } from './dict.js';
-import { unitValue, toneClass, isoDate } from './fmt.js';
+import { num, unitValue, toneClass, isoDate } from './fmt.js';
 
 export function pageHead(title, asOf, prefix = D.appAsOf) {
   return h('header', { class: 'head' },
@@ -25,8 +25,11 @@ export function foot(lines) {
 export function cellSpans(cell, { scale = null, signDiff = true } = {}) {
   const c = cell || {};
   const t = c.tone || {};
-  const mk = (k, sign) => h('span', { class: 'r ' + toneClass(t[k]) },
-    unitValue(c[k], c.unit, { sign, scale }));
+  // Рентабельність (pct): значення з одним знаком після коми, різниця — у п.п. (дошки Main.dc.html, Project.dc.html)
+  const val = (k, sign) => (c.unit === 'pct'
+    ? (k === 'diff' ? unitValue(c[k], 'pp', { sign }) : (c[k] === null || c[k] === undefined ? '—' : num(c[k], { min: 1, max: 1, sign }) + '%'))
+    : unitValue(c[k], c.unit, { sign, scale }));
+  const mk = (k, sign) => h('span', { class: 'r ' + toneClass(t[k]) }, val(k, sign));
   return [mk('plan', false), mk('fact', false), mk('forecast', false), mk('diff', signDiff)];
 }
 
@@ -68,8 +71,8 @@ export function stateBox(title, text, retry) {
     retry ? h('button', { class: 'btn', type: 'button', onclick: retry }, D.retry) : null);
 }
 
-export function externalLink(label, url) {
+export function externalLink(label, url, sub) {
   if (!url || !/^https:\/\//.test(url)) return null;
   return h('a', { class: 'link', href: url, target: '_blank', rel: 'noopener noreferrer' },
-    h('span', { class: 'grow' }, h('span', null, label)), h('span', { class: 'mut' }, D.open));
+    h('span', { class: 'grow' }, h('span', null, label), sub ? h('small', null, sub) : null), h('span', { class: 'mut' }, D.open));
 }

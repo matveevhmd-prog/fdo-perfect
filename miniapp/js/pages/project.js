@@ -1,9 +1,11 @@
 import { h } from '../dom.js';
 import { D } from '../dict.js';
 import { num, unitValue, toneClass, shortDate, isoDate } from '../fmt.js';
-import { pageHead, section, cellRow, table, kv, linkRow, foot } from '../ui.js';
+import { lineChart } from '../icons.js';
+import { pageHead, section, cellRow, table, kv, linkRow, externalLink, foot } from '../ui.js';
+import { evmSlot } from './evm.js';
 
-const MONEY_SCALE = { profit: 'k', cost: 'k' }; // макет: «тис. грн»
+const MONEY_SCALE = { profit: 'k', cost: 'k', team: 'k', sub: 'k' }; // макет: «тис. грн»
 
 export function renderProject(env, { navigate }) {
   const d = env.data;
@@ -29,13 +31,17 @@ export function renderProject(env, { navigate }) {
   if (d.header && d.header.money_hidden_note) head.push(h('div', { class: 'note' }, d.header.money_hidden_note));
   if (head.length) out.push(section(null, null, ...head));
 
-  if (d.spent_ready) out.push(section(Pj.spentReady, null, meter(Pj.spent, d.spent_ready.spent_pct), meter(Pj.ready, d.spent_ready.ready_pm_pct)));
+  if (d.spent_ready) {
+    const wk = Array.isArray(d.spent_ready.weeks) ? d.spent_ready.weeks.filter((x) => typeof x.spent_pct === 'number' && typeof x.ready_pm_pct === 'number') : [];
+    out.push(section(Pj.spentReady, null, wk.length >= 2 ? weeklyChart(wk) : [meter(Pj.spent, d.spent_ready.spent_pct), meter(Pj.ready, d.spent_ready.ready_pm_pct)]));
+  }
 
   if (d.etc) out.push(etcBlock(d.etc));
   if (d.deadlines) out.push(deadlinesBlock(d.deadlines));
   if (d.owner_money) out.push(ownerMoneyBlock(d.owner_money));
   if (d.acts) out.push(actsBlock(d.acts));
   out.push(blockerBlock(d));
+  out.push(evmSlot(pid)); // EVM (класичний): окремий запит page=evm; після «Акти й оплати» і блокера, перед RACI
 
   const links = [];
   links.push(linkRow(Pj.raci, null, () => navigate(`#/raci/${encodeURIComponent(pid)}`)));
@@ -43,7 +49,56 @@ export function renderProject(env, { navigate }) {
   if (d.koshtorys_link || env.role === 'executor') {
     out.push(h('section', { class: 'card-row' }, linkRow(Pj.koshtorys, null, () => navigate(`#/koshtorys/${encodeURIComponent(pid)}`))));
   }
+  if (d.documents) out.push(h('section', { class: 'card-row' }, documentRows(d.documents)));
   return out;
+}
+
+// «Договір» і «Додаткові угоди, N» під «Кошторис проєкту» (п. 41, 53): посилання на першоджерело або «не додано».
+function docRow(title, sub, url) {
+  const Pj = D.project;
+  if (url && /^https:\/\//.test(url)) return externalLink(title, url, sub);
+  return h('div', { class: 'link' },
+    h('span', { class: 'grow' }, h('span', null, title), sub ? h('small', null, sub) : null),
+    h('span', { class: 'mut' }, Pj.notAdded));
+}
+
+function documentRows(docs) {
+  const Pj = D.project;
+  const c = docs.contract || null;
+  const add = docs.addenda || { count: 0, items: [] };
+  const items = Array.isArray(add.items) ? add.items : [];
+  const rows = [docRow(Pj.contractLink, c && c.signed_date ? isoDate(c.signed_date) : null, c && c.url)];
+  if (!add.count) {
+    rows.push(docRow(Pj.addendaLink, null, null));
+  } else {
+    rows.push(h('div', { class: 'link' }, h('span', { class: 'grow' }, h('span', null, `${Pj.addendaLink}, ${add.count}`))));
+    items.forEach((a) => rows.push(docRow(
+      `${Pj.addendumNo} ${a.number}`,
+      [a.agreement_date ? isoDate(a.agreement_date) : null, Pj.addendumStatus[a.status] || a.status].filter(Boolean).join(' · '),
+      a.url)));
+  }
+  return rows;
+}
+
+const MONTHS = ['січ', 'лют', 'бер', 'кві', 'тра', 'чер', 'лип', 'серп', 'вер', 'жов', 'лис', 'гру'];
+function dayMonth(v) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || ''));
+  return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]}` : '';
+}
+
+// Графік за дошкою Project.dc.html: лінії «Витрачено» (E-01) і «Готовність ПМа» (E-02) по тижнях знімків; геометрія — у icons.js.
+function weeklyChart(wk) {
+  const Pj = D.project;
+  const last = wk[wk.length - 1];
+  const pc = (v) => `${num(v, { max: 1 })}%`;
+  const label = `${Pj.chartAria}: ${Pj.spent.toLowerCase()} ${pc(wk[0].spent_pct)} → ${pc(last.spent_pct)}, ${Pj.ready.toLowerCase()} ${pc(wk[0].ready_pm_pct)} → ${pc(last.ready_pm_pct)}`;
+  return [
+    lineChart(wk.map((x) => [x.spent_pct, x.ready_pm_pct]), label, pc),
+    h('div', { class: 'chart-axis' }, h('span', null, dayMonth(wk[0].week_start)), h('span', null, dayMonth(last.week_start))),
+    h('div', { class: 'chart-legend' },
+      h('span', null, h('i', { class: 'sw sw-ink' }), Pj.spent),
+      h('span', null, h('i', { class: 'sw sw-blue' }), Pj.ready)),
+  ];
 }
 
 function meter(label, pct) {
@@ -70,17 +125,12 @@ function etcBlock(etc) {
     if (b.overrun) segs.push({ cls: 'over', v: b.overrun, cap: Pj.overCap });
     const sum = segs.reduce((s, x) => s + x.v, 0) || 1;
     const widthPct = ((b.total || sum) / maxTotal) * 100;
-    const basis = (x) => `${(x.v / sum) * 100}%`;
     kids.push(h('div', { class: 'bar-block' },
       h('div', { class: 'bar-title' }, label),
       b.kind === 'plan' ? h('div', { class: 'bar-end', style: `width:${widthPct}%` }, h('span', null, `${num(b.total, { max: 1 })} ${Pj.hoursUnit}`)) : null,
-      h('div', { class: 'bar', style: `width:${widthPct}%` }, segs.map((x) => h('div', { class: 'seg ' + x.cls, style: `flex-grow:${x.v}` }, num(x.v, { max: 1 })))),
-      h('div', { class: 'bar-caps', style: `width:${widthPct}%` }, segs.map((x) => h('span', { style: `flex-grow:${x.v}` }, x.cap)))));
-    if (b.kind !== 'plan' && etc.forecast_hours !== null && etc.forecast_hours !== undefined) {
-      const parts = [num(b.left, { max: 1 })];
-      if (b.overrun) parts.push(num(b.overrun, { max: 1 }));
-      kids.push(h('div', { class: 'bar-sum' }, `${Pj.forecastLeft}: ${num(etc.forecast_hours, { max: 1 })} = ${parts.join(' + ')}`));
-    }
+      h('div', { class: 'bar', style: `width:${widthPct}%` }, segs.map((x) => h('div', { class: 'seg-col', style: `flex-grow:${x.v}` },
+        h('div', { class: 'seg ' + x.cls }, num(x.v, { max: 1 })),
+        h('div', { class: 'seg-cap' }, x.cap))))));
   });
 
   if (Array.isArray(etc.stages) && etc.stages.length) {

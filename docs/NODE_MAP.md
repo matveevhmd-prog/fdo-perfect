@@ -1,16 +1,16 @@
 # ARCHI — карта вузлів core workflow (згенеровано)
 
 > **Не редагувати руками.** Джерело — `workflows/DEMO_Archi_Agent_Core.json`; генератор — `scripts/gen_node_map.py` (`CLAUDE.md` п. 14, рішення 6).
-> Workflow `CKwCsGIwyw9feCY5`, `versionId 1e4459ea-caca-4bdf-83f2-e2cd3a8cbaa5`, вузлів: 199, груп за префіксом: 11.
+> Workflow `CKwCsGIwyw9feCY5`, `versionId e779e43b-3c7a-4d0d-acdd-627cda2616e1`, вузлів: 202, груп за префіксом: 11.
 
 ## Типи вузлів
 
 | Тип | Кількість |
 |---|---|
 | `postgres` | 52 |
-| `telegram` | 43 |
-| `code` | 41 |
-| `if` | 24 |
+| `telegram` | 44 |
+| `code` | 42 |
+| `if` | 25 |
 | `respondToWebhook` | 8 |
 | `webhook` | 5 |
 | `set` | 4 |
@@ -214,16 +214,16 @@
 | Xlsx: Is Valid InitData | `if` | Xlsx: Validate InitData | [0] Resolve Company (Xlsx), [1] Respond Xlsx Unauthorized |
 | Xlsx: Validate InitData | `code` | Xlsx Export Webhook | Xlsx: Is Valid InitData |
 
-## (без префікса) (61)
+## (без префікса) (64)
 
 | Вузол | Тип | Звідки | Куди |
 |---|---|---|---|
 | Attach Company (Telegram) | `code` | Has Access (Telegram) | WR: Ensure Mode Table, Doc Intake: Is Set Command?, Doc Intake: Is Contract Content?, KP Log: Is Count Command? |
 | Attach Koshtorys Block | `code` | AN: Attach Block | Is Chat Request? |
-| Attach Meeting Log | `code` | Fetch Meeting Log (Chat) | Build Request Body |
+| Attach Meeting Log | `code` | Fetch Meeting Log (Chat) | Is Q1 Brief? |
 | Build MiniApp Data | `code` | AN: Split Stage Rows | AN: Attach Block |
 | Build MiniApp HTML | `code` | MiniApp Page Webhook | AN: Patch HTML |
-| Build Request Body | `code` | Attach Meeting Log | Send Thinking Ack, Call Anthropic |
+| Build Request Body | `code` | Is Q1 Brief? | Send Thinking Ack, Call Anthropic |
 | Build Status Text | `code` | Fetch Status Metrics | Send Status Reply |
 | Build Weekly Render Data | `code` | Fetch Weekly Snapshots For Grid | Respond Weekly Render Data |
 | Build Weekly Render HTML | `code` | Weekly Render Page Webhook | Respond Weekly Render HTML |
@@ -246,12 +246,14 @@
 | Is Fixed Question? | `if` | Sanitize Reply | [0] Send Reply (Questions), [1] Send Reply |
 | Is Owner View Request? | `if` | Is Questions Menu? | [0] Send MiniApp Open Button, [1] Fetch KP Log Sum (Chat) |
 | Is Parallel Cmd? | `if` | WR: Determine Route | [1] WR: Is WR Flow? |
+| Is Q1 Brief? | `if` | Attach Meeting Log | [0] Render Q1 Brief, [1] Build Request Body |
 | Is Questions Menu? | `if` | Is Weekly Render Request? | [0] Send Questions Menu, [1] Is Owner View Request? |
 | Is Status Command? | `if` | WR: Is WR Flow? | [0] Fetch Status Metrics, [1] Is Weekly Render Request? |
 | Is Valid InitData | `if` | Validate InitData | [0] Resolve Company (Owner View), [1] Respond Unauthorized |
 | Is Weekly Render Request? | `if` | Is Status Command? | [0] Send Weekly Render Button, [1] Is Questions Menu? |
 | MiniApp Data Webhook | `webhook` | — | Validate InitData |
 | MiniApp Page Webhook | `webhook` | — | Build MiniApp HTML |
+| Render Q1 Brief | `code` | Is Q1 Brief? | Send Q1 Brief |
 | Resolve Company (Owner View) | `postgres` | Is Valid InitData | Has Access (Owner View) |
 | Resolve Company (Telegram) | `postgres` | Telegram Trigger | Has Access (Telegram) |
 | Resolve Company (Weekly Render) | `postgres` | WR-Render: Is Valid InitData | Has Access (Weekly Render) |
@@ -268,6 +270,7 @@
 | Send Access Denied | `telegram` | Has Access (Telegram) | — |
 | Send LLM Fallback | `telegram` | Call Anthropic | — |
 | Send MiniApp Open Button | `telegram` | Is Owner View Request? | — |
+| Send Q1 Brief | `telegram` | Render Q1 Brief | — |
 | Send Questions Menu | `telegram` | Is Questions Menu? | — |
 | Send Reply | `telegram` | Is Fixed Question? | — |
 | Send Reply (Questions) | `telegram` | Is Fixed Question? | — |

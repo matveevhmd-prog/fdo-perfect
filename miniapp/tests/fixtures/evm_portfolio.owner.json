@@ -1,0 +1,75 @@
+{
+ "schema": "miniapp/1",
+ "page": "evm_portfolio",
+ "role": "owner",
+ "company_id": "00000000-0000-4000-8000-000000000001",
+ "project_id": null,
+ "as_of": "2026-12-03",
+ "ok": true,
+ "data": {
+  "has_baseline": true,
+  "as_of_status": "2026-11-29",
+  "projects_total": 6,
+  "projects_counted": 5,
+  "unit": "uah",
+  "notes": [],
+  "values": {
+   "cpi": 0.964,
+   "spi": 0.667,
+   "tcpi": 1.072,
+   "bac": 5544353,
+   "pv": 5313903,
+   "ev": 3546230,
+   "ac": 3679730,
+   "cv": -133500,
+   "sv": -1767672,
+   "eac": 5999802,
+   "etc": 2320072,
+   "vac": -455450
+  },
+  "projects": [
+   {
+    "id": "DEMO-07",
+    "has_baseline": true,
+    "cpi": 0.687,
+    "spi": 0.564,
+    "vac": -271946
+   },
+   {
+    "id": "DEMO-06",
+    "has_baseline": true,
+    "cpi": 0.692,
+    "spi": 0.58,
+    "vac": -102507
+   },
+   {
+    "id": "DEMO-05",
+    "has_baseline": true,
+    "cpi": 0.858,
+    "spi": 0.225,
+    "vac": -145700
+   },
+   {
+    "id": "DEMO-08",
+    "has_baseline": true,
+    "cpi": 1.024,
+    "spi": 1.0,
+    "vac": 18059
+   },
+   {
+    "id": "DEMO-01",
+    "has_baseline": true,
+    "cpi": 1.237,
+    "spi": 1.0,
+    "vac": 105101
+   },
+   {
+    "id": "DEMO-11",
+    "has_baseline": false,
+    "cpi": null,
+    "spi": null,
+    "vac": null
+   }
+  ]
+ }
+}
