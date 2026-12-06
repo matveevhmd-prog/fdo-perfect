@@ -25,6 +25,7 @@
 | W15.4 | `session_01RSwaMQMaC6pPzA84AoMUdy` | `node/W15.4-m4` | в роботі (Штаб-3 · Вик-3.8 M4; до «так» власника в його сесії лише офлайн) | 05.12.2026 | очікуються PR [W15.4] і звіт |
 | W6.4 | `session_01RSwaMScwDZycVLASYct8Qf` | `node/W6.4-evm-tab` | в роботі (Штаб-3 · Вик-3.10: сторінки evm і evm_portfolio у шлюзі й фронтенді; живі зміни лише за «так» власника) | 06.12.2026 | очікуються PR [W6.4] і звіт |
 | W6.2 | `session_01RSwaMUAG9w5rfXtCyBPep9` | `node/W6.2-board-parity` | в роботі (Штаб-3 · Вик-3.11: аудит дошок, графік тижнів, RACI; живі зміни лише за «так» власника) | 06.12.2026 | очікуються PR [W6.2] і звіт |
+| W15.9 | `session_01RSwaMTkySbSkTHqqWZ4mQm` | `node/W15.9-reviewer-measure` | на перевірці (Штаб-3 · Вик-3.7; офлайн) | 05.12.2026 | вимір за рубрикою, вартість ревізора, пропозиція порогів; `RELEASE_PLAN` §277 |
 
 Не відображено (потребує окремої звірки, `START_PROMPT_HQ` «Звірка з живим станом»):
 - `session_01RSwaMPiLpJWCgLwo3rzBkb` (W2, «продовження після вкладки в Owner View»; питання власнику «Архівувати 11 сесій?»), `session_01RSwaMRKArRtN22nRCXt8cR` (відео), `session_01RSwaMThbnTPb5nenAdYGFa` (Фаза 3) — вузол карти не підтверджено.
@@ -54,5 +55,7 @@
 | Штаб-3 · Вик-3.9 | `session_01RSwaMU1HR3wcn5H6E7UMKs` (W6.2 верстка ETC і підписів: PR #235 злито 06.12.2026) | Штаб-3 | закрито |
 | Штаб-3 · Вик-3.11 | `session_01RSwaMUAG9w5rfXtCyBPep9` (W6.2 відповідність погодженим дошкам: графік тижнів, RACI) | Штаб-3 | в роботі |
 | Штаб-4 · Вик-4.1 | `session_01RSwaMQFFCEFT6S82jSFsAH` (W6.2/W2: «Договір» і «Додаткові угоди, N» у картці проєкту) | Штаб-4 (`session_01RSwaMSQ6oU5mvVfarj3Fyz`) | в роботі: код, SQL-файл і тести готові; жива міграція — після «так» власника |
+
+| Штаб-3 · Вик-3.7 | `session_01RSwaMTkySbSkTHqqWZ4mQm` (W15.9 вимір) | Штаб-3 | на перевірці |
 
 Сесії `session_01RSwaMQbSN83se7TtMgySaq` («Креслення квартири») і `session_01RSwaMRKArRtN22nRCXt8cR` («Відео») — не штаб ARCHI, номерів не мають.

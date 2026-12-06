@@ -1,0 +1,405 @@
+{
+ "rows": [
+  {
+   "resp": "9661_q1_sonnet46",
+   "unit": "portfolio",
+   "items": [
+    2.6,
+    2,
+    3,
+    2,
+    3,
+    2,
+    3
+   ],
+   "total": 48.8,
+   "gate": false
+  },
+  {
+   "resp": "9661_q1_sonnet46",
+   "unit": "24-11",
+   "items": [
+    2.6,
+    4,
+    4,
+    3,
+    2,
+    1,
+    3
+   ],
+   "total": 58.8,
+   "gate": true
+  },
+  {
+   "resp": "9661_q1_sonnet46",
+   "unit": "DEMO-05",
+   "items": [
+    2.6,
+    2,
+    2,
+    2,
+    1,
+    2,
+    3
+   ],
+   "total": 39.8,
+   "gate": false
+  },
+  {
+   "resp": "9661_q1_sonnet46",
+   "unit": "DEMO-07",
+   "items": [
+    2.6,
+    0,
+    1,
+    0,
+    1,
+    1,
+    3
+   ],
+   "total": 18.8,
+   "gate": false
+  },
+  {
+   "resp": "9666_p2f_sonnet46",
+   "unit": "portfolio",
+   "items": [
+    4.2,
+    2,
+    3,
+    2,
+    3,
+    2,
+    3
+   ],
+   "total": 53.6,
+   "gate": false
+  },
+  {
+   "resp": "9666_p2f_sonnet46",
+   "unit": "24-11",
+   "items": [
+    4.2,
+    3,
+    4,
+    3,
+    1,
+    1,
+    3
+   ],
+   "total": 56.6,
+   "gate": true
+  },
+  {
+   "resp": "9666_p2f_sonnet46",
+   "unit": "DEMO-05",
+   "items": [
+    4.2,
+    3,
+    2,
+    3,
+    1,
+    1,
+    3
+   ],
+   "total": 50.6,
+   "gate": true
+  },
+  {
+   "resp": "9666_p2f_sonnet46",
+   "unit": "DEMO-07",
+   "items": [
+    4.2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3
+   ],
+   "total": 31.6,
+   "gate": false
+  },
+  {
+   "resp": "9670_p2f_live_sonnet46",
+   "unit": "portfolio",
+   "items": [
+    3.7,
+    3,
+    3,
+    2,
+    3,
+    2,
+    4
+   ],
+   "total": 57.1,
+   "gate": false
+  },
+  {
+   "resp": "9670_p2f_live_sonnet46",
+   "unit": "24-11",
+   "items": [
+    3.7,
+    3,
+    4,
+    4,
+    1,
+    1,
+    4
+   ],
+   "total": 60.1,
+   "gate": true
+  },
+  {
+   "resp": "9670_p2f_live_sonnet46",
+   "unit": "DEMO-05",
+   "items": [
+    3.7,
+    3,
+    2,
+    3,
+    1,
+    1,
+    4
+   ],
+   "total": 50.1,
+   "gate": true
+  },
+  {
+   "resp": "9670_p2f_live_sonnet46",
+   "unit": "DEMO-07",
+   "items": [
+    3.7,
+    1,
+    1,
+    1,
+    1,
+    1,
+    4
+   ],
+   "total": 31.1,
+   "gate": false
+  },
+  {
+   "resp": "9693_p2g_live_sonnet46",
+   "unit": "portfolio",
+   "items": [
+    4.5,
+    3,
+    3,
+    2,
+    3,
+    2,
+    4
+   ],
+   "total": 59.5,
+   "gate": false
+  },
+  {
+   "resp": "9693_p2g_live_sonnet46",
+   "unit": "24-11",
+   "items": [
+    4.5,
+    3,
+    4,
+    3,
+    1,
+    1,
+    4
+   ],
+   "total": 58.5,
+   "gate": true
+  },
+  {
+   "resp": "9693_p2g_live_sonnet46",
+   "unit": "DEMO-05",
+   "items": [
+    4.5,
+    3,
+    2,
+    3,
+    1,
+    1,
+    4
+   ],
+   "total": 52.5,
+   "gate": true
+  },
+  {
+   "resp": "9693_p2g_live_sonnet46",
+   "unit": "DEMO-07",
+   "items": [
+    4.5,
+    2,
+    1,
+    1,
+    1,
+    1,
+    4
+   ],
+   "total": 37.5,
+   "gate": false
+  },
+  {
+   "resp": "brief_9823",
+   "unit": "a1_DEMO-07",
+   "items": [
+    5.0,
+    4,
+    3,
+    3,
+    3,
+    4,
+    3
+   ],
+   "total": 72.0,
+   "gate": true
+  },
+  {
+   "resp": "brief_9823",
+   "unit": "a2_DEMO-03",
+   "items": [
+    5.0,
+    4,
+    3,
+    3,
+    3,
+    4,
+    3
+   ],
+   "total": 72.0,
+   "gate": true
+  },
+  {
+   "resp": "brief_9823",
+   "unit": "a3_DEMO-06",
+   "items": [
+    5.0,
+    4,
+    3,
+    3,
+    3,
+    4,
+    3
+   ],
+   "total": 72.0,
+   "gate": true
+  },
+  {
+   "resp": "brief_9823",
+   "unit": "a4_DEMO-05",
+   "items": [
+    5.0,
+    3,
+    2,
+    3,
+    3,
+    2,
+    3
+   ],
+   "total": 61.0,
+   "gate": true
+  },
+  {
+   "resp": "brief_9823",
+   "unit": "a5_acts",
+   "items": [
+    5.0,
+    3,
+    2,
+    3,
+    2,
+    1,
+    4
+   ],
+   "total": 57.0,
+   "gate": true
+  },
+  {
+   "resp": "synthetic_good_p2f",
+   "unit": "portfolio",
+   "items": [
+    4.5,
+    3,
+    3,
+    2,
+    3,
+    2,
+    5
+   ],
+   "total": 60.5,
+   "gate": false
+  },
+  {
+   "resp": "synthetic_good_p2f",
+   "unit": "24-11",
+   "items": [
+    4.5,
+    4,
+    4,
+    3,
+    1,
+    1,
+    5
+   ],
+   "total": 63.5,
+   "gate": true
+  },
+  {
+   "resp": "synthetic_good_p2f",
+   "unit": "DEMO-05",
+   "items": [
+    4.5,
+    3,
+    2,
+    3,
+    1,
+    1,
+    5
+   ],
+   "total": 53.5,
+   "gate": true
+  },
+  {
+   "resp": "synthetic_good_p2f",
+   "unit": "DEMO-07",
+   "items": [
+    4.5,
+    1,
+    1,
+    1,
+    1,
+    1,
+    5
+   ],
+   "total": 34.5,
+   "gate": false
+  }
+ ],
+ "code": {
+  "9661_q1_sonnet46": [
+   10,
+   19
+  ],
+  "9666_p2f_sonnet46": [
+   16,
+   19
+  ],
+  "9670_p2f_live_sonnet46": [
+   14,
+   19
+  ],
+  "9693_p2g_live_sonnet46": [
+   17,
+   19
+  ],
+  "brief_9823": [
+   1,
+   1
+  ],
+  "synthetic_good_p2f": [
+   17,
+   19
+  ]
+ }
+}
