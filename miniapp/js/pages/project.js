@@ -2,7 +2,7 @@ import { h } from '../dom.js';
 import { D } from '../dict.js';
 import { num, unitValue, toneClass, shortDate, isoDate } from '../fmt.js';
 import { lineChart } from '../icons.js';
-import { pageHead, section, cellRow, table, kv, linkRow, foot } from '../ui.js';
+import { pageHead, section, cellRow, table, kv, linkRow, externalLink, foot } from '../ui.js';
 
 const MONEY_SCALE = { profit: 'k', cost: 'k', team: 'k', sub: 'k' }; // макет: «тис. грн»
 
@@ -47,6 +47,9 @@ export function renderProject(env, { navigate }) {
   if (d.koshtorys_link || env.role === 'executor') {
     out.push(h('section', { class: 'card-row' }, linkRow(Pj.koshtorys, null, () => navigate(`#/koshtorys/${encodeURIComponent(pid)}`))));
   }
+  const docs = d.documents || {};
+  const docLinks = [externalLink(Pj.contractLink, docs.contract_url), externalLink(Pj.addendaLink, docs.addenda_url)].filter(Boolean);
+  if (docLinks.length) out.push(h('section', { class: 'card-row' }, docLinks));
   return out;
 }
 

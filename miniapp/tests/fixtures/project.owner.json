@@ -360,6 +360,10 @@
     },
     "koshtorys_link": {
       "page": "koshtorys"
+    },
+    "documents": {
+      "contract_url": "https://docs.google.com/document/d/example-contract/edit",
+      "addenda_url": "https://drive.google.com/drive/folders/example-addenda"
     }
   }
 }

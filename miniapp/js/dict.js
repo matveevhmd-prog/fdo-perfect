@@ -98,6 +98,8 @@ export const D = {
     docProbability: 'Ймовірність документації',
     helpNeeded: 'Потрібна допомога',
     raci: 'RACI',
+    contractLink: 'Контракт',
+    addendaLink: 'ДУ',
     koshtorys: 'Кошторис проєкту',
     to: 'Відкрити',
   },
