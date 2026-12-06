@@ -5649,7 +5649,7 @@ Archi (основна) — формули цього довідника від �
 
 ---
 
-<!-- SOURCE SECURITY.md sha256=8863b4fbc77f4291cd0db9c3ea51ae72d8e26bebd8d2907c4bd057ac634a066e bytes=31367 -->
+<!-- SOURCE SECURITY.md sha256=ecbf64fc630c6d065431662b58d25ee04d9e916080032bd54feb6703edc52d1d bytes=31973 -->
 **Джерело: `SECURITY.md` — Відомі ризики безпеки**
 
 # Відомі проблеми безпеки — ARCHI
@@ -5853,6 +5853,10 @@ Call Anthropic → Send Reply` перевірки відправника не м
 **Функції `miniapp_evm`, `miniapp_evm_portfolio` (05–06.12.2026, RELEASE_PLAN §262, §264):** `SECURITY INVOKER`, `search_path = public`; `EXECUTE` за замовчуванням у PUBLIC (live SQL `has_function_privilege`, 06.12.2026: `anon`, `authenticated`, `service_role` — так), як у `miniapp_portfolio`, `miniapp_project`, `koshtorys_tab_data`. **Перевірено живим викликом від імені `anon` (транзакція зі скасуванням):** обидві функції повертають `denied / access`, бо `companies` закрита RLS; `evm_packages` для `anon` — 0 рядків; тобто суми EVM через публічний ключ не віддаються. Лишається відомий виняток п. 5: `project_metrics` читається `anon` (18 рядків). Параметр `p_role` передає викликач; маскування грошей для виконавця тримає шлюз, який бере роль із `user_access` (п. 39, 56). Відкликати `EXECUTE` і прив'язати роль до підпису — рішення власника перед першим платним клієнтом (п. 25, 28, 56).
 
 **Функції `miniapp_portfolio`, `miniapp_project`, `koshtorys_tab_data`, `koshtorys_tab_data_exec` — перевірка від імені `anon` (06.12.2026, RELEASE_PLAN §269):** `EXECUTE` у PUBLIC (live SQL `pg_proc`), `SECURITY INVOKER`. Метод: `DO`-блок у `execute_sql`, `set local role anon`, виклик з `p_role='owner'`, у кінці `RAISE EXCEPTION` (транзакція скасована, записів немає). Результат (live SQL): `miniapp_portfolio` — `denied=true` (довжина відповіді 49 символів); `miniapp_project('DEMO-01','owner')` — `ok=true`, 4 553 символи (дані проєкту віддаються без підпису Telegram); `koshtorys_tab_data` — `ok=true`, 59 символів, `koshtorys_tab_data_exec` — `ok=true`, 79 символів (за `koshtorys_versions` 0 видимих рядків для `anon` відповідь, ймовірно, порожня; вміст не розбирався); таблиці: `project_metrics` 18 рядків, `money_log` 160 рядків, `koshtorys_versions` 0 рядків. Висновок: роль `p_role` передає виклик, а не база, тому з публічним ключем Supabase можна викликати `miniapp_project` з `owner`; це наслідок рішення п. 28 (RLS не вмикати до першого платного клієнта) і п. 39; нового рішення тут немає. Повернення — перед першим платним клієнтом (п. 56).
+
+
+## 13. Нові таблиці `raci_project_roles`, `raci_matrix` і функції `miniapp_raci`, `miniapp_spent_ready_weeks` (06.12.2026) — без RLS
+RLS не вмикався (п. 28). Дані — демо-розстановка RACI (п. 18), грошей немає. Функції створені як `SECURITY INVOKER`; `anon` має право виконання за замовчуванням, як у решти `miniapp_*` (див. п. 12). Наслідок тих самих рішень п. 28 і 56; повернення — перед першим платним клієнтом.
 
 
 # ЧАСТИНА IV — Додаткові специфікації й методологія
@@ -7665,7 +7669,7 @@ release-плані).
 
 ---
 
-<!-- SOURCE docs/README.md sha256=1793a925afe61906e90b3450da49e3f1224a1b8684ba278154a6abd4eceaf0e0 bytes=21597 -->
+<!-- SOURCE docs/README.md sha256=072a3f2a5dc039a2e2cda30ec78b1274646c9a591d7b584eb10f65203854897b bytes=21776 -->
 **Джерело: `docs/README.md` — Індекс документації**
 
 # ARCHI — індекс документів
@@ -7757,6 +7761,7 @@ release-плані).
 | `START_PROMPT_MINIAPP_DESIGN.md` | стартовий промпт сесії «Дизайн Mini App» (W6.5, `CLAUDE.md` п. 50), 25.11.2026 | нова сесія |
 | `W6_2_IMPLEMENTATION_PLAN.md` | план реалізації Mini App W6.2 (статичний фронтенд, n8n віддає JSON), 02.12.2026 | перед кодом W6.2 |
 | `W6_2_JSON_CONTRACT.md` | JSON-контракт сторінок Mini App W6.2 (крок 1): поля, джерела, тон, маскування для виконавця, приклади з live SQL, аудит, відкриті пункти для кроку 2; 04.12.2026 | перед кроком 2 (SQL `miniapp_*`) і кодом W6.2 |
+| `W6_2_BOARD_PARITY_AUDIT.md` | Аудит дошок W6.2 проти Mini App (графік тижнів, RACI); 06.12.2026 | перед змінами шлюзу й SQL W6.2 |
 | `../miniapp/README.md` | Статичний фронтенд Mini App (W6.2 крок 4): структура, конфіг, тести | перед змінами фронтенду |
 | `W6_5_MINIAPP_DESIGN_FINAL.md` | остаточний дизайн Mini App (сторінки, токени, виконавець, аудит правила 18), 03.12.2026 | перед кодом W6.2 |
 | `START_PROMPT_P2C.md` | стартовий промпт сесії П2 решта + П3 показ (Owner View), 15.11.2026 | замінює START_PROMPT_P2B |
@@ -7790,7 +7795,7 @@ release-плані).
 
 ---
 
-<!-- SOURCE docs/RELEASE_PLAN.md sha256=6dace7b385b968d224bf52ff732ffe20d7bd17f5828fc6aa5454fe61949b1510 bytes=878985 -->
+<!-- SOURCE docs/RELEASE_PLAN.md sha256=c99b7bd90cdd6f2fdb14fd7e053feec53ac39e2ab2f54cef575c5baf1b7e9c25 bytes=881931 -->
 **Джерело: `docs/RELEASE_PLAN.md` — Журнал усіх робіт і перевірок (розділи 1–199, найновіше в кінці)**
 
 # ARCHI — план від релізу назад до сьогодні (13.09.2026)
@@ -11181,10 +11186,18 @@ P0 1 · P1 5 · P2 11; інваріанти 3/5. Живий `27350d38` = реп�
 **Не перевірено (відкрито):** (а) вузол n8n `Validate And Render` (M3, `8d397667`) ще містить попередню версію коду між `<validate>`; заміна — окремий пакет після «так» власника й розрахунку виконань (правило 14: нових вузлів немає, виконань не додається); (б) `validateChat` не підключено до чату — чат читає документ у M4 (критерій 12 у SQL ще не виконано); (в) кількість повторів `maxRepairs = 2` — **рішення власника 05.12.2026 («1.2»)**; M3 зараз робить 1 повтор, вирівняти при заміні коду вузла; (г) адресат сповіщення оператору — **рішення власника 05.12.2026: «у цей бот»** (той самий Telegram-чат ARCHI, що й брифінг; окремого каналу немає); текст сповіщення готовий; (д) перевірка по всіх живих проєктах за межами DEMO — немає (у `archi_brief_doc` лише DEMO).
 **Checkpoint:** код і тести прийнято (13/13, 0 хибних відмов); публікація в n8n — відкрито.
 
+## 271. W6.2: паритет погоджених дошок — тижневий графік і RACI (06.12.2026, Штаб-3 · Вик-3.11)
+**Причина:** скарга власника: у Mini App немає графіка «Витрачено й готовність ПМа» і сторінки RACI з дошок. Аудит — `docs/W6_2_BOARD_PARITY_AUDIT.md` (усі дошки, світлі). Режим — лише «максимальний доступ (власник)»; ролі виконавця й ПМа — беклог до першого платного клієнта.
+**Блок «місце, вплив, борг, масштаб»:** місце — W6.2; зачіпає `miniapp_project` (споживачі: шлюз `JvJkgUArCzHO9pY4`, фронтенд; інших у БД немає), Weekly Render не зачеплено (`archi_snapshot_history` не змінювалась); борг — демо-RACI однакова для DEMO-01…10, редагування й W13 відкриті; масштаб — таблиці з `company_id`.
+**Зроблено (за прямим «так» власника 06.12.2026):** (1) міграція `w6_2_board_parity` (`sql/2026-12-06_w6_2_board_parity.sql`, відкат — `…_rollback.sql`): таблиці `raci_project_roles`, `raci_matrix`, функції `miniapp_raci`, `miniapp_spent_ready_weeks`, `miniapp_project` (+ `spent_ready.weeks`, `raci` з даних; тіло взято з живого, не з файлу); (2) шлюз `JvJkgUArCzHO9pY4`: гілка `raci` у запиті, версія `4ec87904-085a-413d-ab41-b464f0dcb4d7` (відкат `a94e74e7-e5bc-47a9-8db1-de484a96ea68`); diff — лише вузол `Resolve Access And Fetch`, дві додані гілки, `connections` без змін (`get_workflow_versions_diff`); побайтової звірки із файлом немає (правило 13: порівняння n8n diff); нових розкладів немає, виконань на відкриття RACI +1; (3) фронтенд: графік SVG у картці проєкту (`icons.js lineChart`), RACI з даних; фікстури RACI (7 дій) і ряд тижнів з live SQL.
+**Перевірка:** live SQL по DEMO-01…10 (без АН): останній тиждень ряду = `spent_pct`/`ready_pm_pct` у `archi_report_today` для 10 з 10; DEMO-07 точка 26.10 = 69,0 / 49,6 як на дошці; roles 7, activities 7 для 10 проєктів; e2e (3 ширини × 2 ролі × 2 теми) і lint — 0 зауважень.
+**Не перевірено:** відкриття сторінки RACI в Telegram на телефоні (потрібна підписана initData); вигляд на пристрої власника.
+**Checkpoint:** код і дані прийнято; приймання власником на телефоні — відкрито.
+
 
 ---
 
-<!-- SOURCE docs/TRANSITION_PROMPT_2026-11-02.md sha256=47fa2926ef7e64d6b2a8e4d5ec6eb583bce24bf9183c11dbf13b6b202f7324bc bytes=20302 -->
+<!-- SOURCE docs/TRANSITION_PROMPT_2026-11-02.md sha256=d90297ab88a4a7c34fefea8970d78639a96f34c3cdbf0a88fb0b968550f3b820 bytes=20619 -->
 **Джерело: `docs/TRANSITION_PROMPT_2026-11-02.md` — Перехідний промпт v5: живий стан**
 
 # ARCHI — перехідний промпт v5
@@ -11193,6 +11206,8 @@ P0 1 · P1 5 · P2 11; інваріанти 3/5. Живий `27350d38` = реп�
 > **Як читати.** `CLAUDE.md` → `docs/DECISIONS_REGISTER.md` → `docs/ROADMAP_TO_RELEASE.md` → цей файл → `docs/RELEASE_PLAN.md` з кінця. Позначки: **Факт** (перевірено), **[Припущення]**, **Потребує перевірки**. Індекс усіх документів — `docs/README.md`. Перед комітом документації: `python3 scripts/check_docs.py`.
 
 ## 1. Живий стан (02.11.2026)
+
+> **Оновлення 06.12.2026:** шлюз Mini App `JvJkgUArCzHO9pY4` — `activeVersionId 4ec87904-085a-413d-ab41-b464f0dcb4d7` (додано сторінку `raci`); Supabase: таблиці `raci_*`, `miniapp_project` оновлено (RELEASE_PLAN §271). Core `CKwCsGIwyw9feCY5` не змінювався.
 
 **Доповнення 17 05.12.2026 (`RELEASE_PLAN` §268):** core `CKwCsGIwyw9feCY5` — `activeVersionId e779e43b-3c7a-4d0d-acdd-627cda2616e1` (відкат `2c269e07-e5f8-447b-a314-7b8cefc9ad08`, раніше `9d5c163d-3399-4d6f-92f5-340205cf6b55`), 202 вузли; Morning Brief `J3Oqcaa2YBEsVSng` — `3e5d061f-d397-4f41-9253-f066da9461dd` (відкат `bd06b70c-47aa-42d9-97c3-a92d02f71294`, `Array.isArray`); нові `Is Q1 Brief?`, `Render Q1 Brief`, `Send Q1 Brief`; чат Q1 читає `archi_brief_doc`.
 

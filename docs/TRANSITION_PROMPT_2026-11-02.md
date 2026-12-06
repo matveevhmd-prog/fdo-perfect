@@ -5,6 +5,8 @@
 
 ## 1. Живий стан (02.11.2026)
 
+> **Оновлення 06.12.2026:** шлюз Mini App `JvJkgUArCzHO9pY4` — `activeVersionId 4ec87904-085a-413d-ab41-b464f0dcb4d7` (додано сторінку `raci`); Supabase: таблиці `raci_*`, `miniapp_project` оновлено (RELEASE_PLAN §271). Core `CKwCsGIwyw9feCY5` не змінювався.
+
 **Доповнення 17 05.12.2026 (`RELEASE_PLAN` §268):** core `CKwCsGIwyw9feCY5` — `activeVersionId e779e43b-3c7a-4d0d-acdd-627cda2616e1` (відкат `2c269e07-e5f8-447b-a314-7b8cefc9ad08`, раніше `9d5c163d-3399-4d6f-92f5-340205cf6b55`), 202 вузли; Morning Brief `J3Oqcaa2YBEsVSng` — `3e5d061f-d397-4f41-9253-f066da9461dd` (відкат `bd06b70c-47aa-42d9-97c3-a92d02f71294`, `Array.isArray`); нові `Is Q1 Brief?`, `Render Q1 Brief`, `Send Q1 Brief`; чат Q1 читає `archi_brief_doc`.
 
 **Доповнення 17 06.12.2026 (`RELEASE_PLAN` §262–§264):** Supabase `bxawceksdkqlbkdgjvyz` — нові функції `miniapp_evm`, `miniapp_evm_portfolio` (EVM класичний, проєкт і портфель; відкат `sql/2026-12-05_w7_4_miniapp_evm_rollback.sql`, `sql/2026-12-06_w7_4_miniapp_evm_portfolio_rollback.sql`); в'ю `evm_classic_today` — статусна дата «остання завершена неділя»; 54 демо-факти `evm_package_done` DEMO-01…10 (відкат `sql/2026-12-05_w7_4_evm_demo_done_rollback.sql`); n8n не змінювався; шлюз і фронтенд сторінок `evm`, `evm_portfolio` ще немає (W6.6).
