@@ -5654,7 +5654,7 @@ Archi (основна) — формули цього довідника від �
 
 ---
 
-<!-- SOURCE SECURITY.md sha256=ecbf64fc630c6d065431662b58d25ee04d9e916080032bd54feb6703edc52d1d bytes=31973 -->
+<!-- SOURCE SECURITY.md sha256=ce7c083e420f4ed75e3b77c6c0a01a459ee49a2c9c334106c3282d8661047732 bytes=32511 -->
 **Джерело: `SECURITY.md` — Відомі ризики безпеки**
 
 # Відомі проблеми безпеки — ARCHI
@@ -5858,6 +5858,7 @@ Call Anthropic → Send Reply` перевірки відправника не м
 **Функції `miniapp_evm`, `miniapp_evm_portfolio` (05–06.12.2026, RELEASE_PLAN §262, §264):** `SECURITY INVOKER`, `search_path = public`; `EXECUTE` за замовчуванням у PUBLIC (live SQL `has_function_privilege`, 06.12.2026: `anon`, `authenticated`, `service_role` — так), як у `miniapp_portfolio`, `miniapp_project`, `koshtorys_tab_data`. **Перевірено живим викликом від імені `anon` (транзакція зі скасуванням):** обидві функції повертають `denied / access`, бо `companies` закрита RLS; `evm_packages` для `anon` — 0 рядків; тобто суми EVM через публічний ключ не віддаються. Лишається відомий виняток п. 5: `project_metrics` читається `anon` (18 рядків). Параметр `p_role` передає викликач; маскування грошей для виконавця тримає шлюз, який бере роль із `user_access` (п. 39, 56). Відкликати `EXECUTE` і прив'язати роль до підпису — рішення власника перед першим платним клієнтом (п. 25, 28, 56).
 
 **Функції `miniapp_portfolio`, `miniapp_project`, `koshtorys_tab_data`, `koshtorys_tab_data_exec` — перевірка від імені `anon` (06.12.2026, RELEASE_PLAN §269):** `EXECUTE` у PUBLIC (live SQL `pg_proc`), `SECURITY INVOKER`. Метод: `DO`-блок у `execute_sql`, `set local role anon`, виклик з `p_role='owner'`, у кінці `RAISE EXCEPTION` (транзакція скасована, записів немає). Результат (live SQL): `miniapp_portfolio` — `denied=true` (довжина відповіді 49 символів); `miniapp_project('DEMO-01','owner')` — `ok=true`, 4 553 символи (дані проєкту віддаються без підпису Telegram); `koshtorys_tab_data` — `ok=true`, 59 символів, `koshtorys_tab_data_exec` — `ok=true`, 79 символів (за `koshtorys_versions` 0 видимих рядків для `anon` відповідь, ймовірно, порожня; вміст не розбирався); таблиці: `project_metrics` 18 рядків, `money_log` 160 рядків, `koshtorys_versions` 0 рядків. Висновок: роль `p_role` передає виклик, а не база, тому з публічним ключем Supabase можна викликати `miniapp_project` з `owner`; це наслідок рішення п. 28 (RLS не вмикати до першого платного клієнта) і п. 39; нового рішення тут немає. Повернення — перед першим платним клієнтом (п. 56).
+**Функція `miniapp_project_documents` (06.12.2026, RELEASE_PLAN §276):** `SECURITY INVOKER`, `EXECUTE` у PUBLIC. Перевірено від імені `anon` (транзакція скасована): `project_documents` і `contract_addenda` закриті RLS, відповідь порожня (`contract=null`, `count=0`); посилань на договір і ДУ публічний ключ не віддає. Роль `p_role` передає викликач (як у `miniapp_project`) — рішення п. 28, 56.
 
 
 ## 13. Нові таблиці `raci_project_roles`, `raci_matrix` і функції `miniapp_raci`, `miniapp_spent_ready_weeks` (06.12.2026) — без RLS
@@ -7801,7 +7802,7 @@ release-плані).
 
 ---
 
-<!-- SOURCE docs/RELEASE_PLAN.md sha256=5532f0b1662908c7f26ff4742b99d4787e04066e93e85835f038ff658dffbaa5 bytes=897834 -->
+<!-- SOURCE docs/RELEASE_PLAN.md sha256=d08396be4faeee269d28e2a15ab761516f708d68149075b60f5402654594efe6 bytes=899451 -->
 **Джерело: `docs/RELEASE_PLAN.md` — Журнал усіх робіт і перевірок (розділи 1–199, найновіше в кінці)**
 
 # ARCHI — план від релізу назад до сьогодні (13.09.2026)
@@ -11235,17 +11236,18 @@ P0 1 · P1 5 · P2 11; інваріанти 3/5. Живий `27350d38` = реп�
 
 ## 276. W6.2 / W2: «Договір» і «Додаткові угоди, N» у картці проєкту (06.12.2026, Штаб-4 · Вик-4.1)
 **Рішення власника (п. 41, 53, 57; 06.12.2026):** під «Кошторис проєкту» — два рядки: «Договір» (посилання) і «Додаткові угоди, N» (список); немає даних — «не додано»; рядок «Контракт» не повертати; режим лише owner (п. 60), посилання виконавцю — беклог.
-**Зроблено (код і SQL-файл; живу міграцію НЕ застосовано — чекає «так» власника):** `sql/2026-12-06_w2_project_docs_rows.sql` (відкат — `…_rollback.sql`): функція `miniapp_project_documents(company, project, contract_fallback)` і заміна фрагмента `documents` у `miniapp_project` через `pg_get_functiondef` + `replace` з перевіркою якоря. Фронтенд: `miniapp/js/pages/project.js` (`documentRows`), `ui.js` (`externalLink` з підзаголовком), `dict.js`; фікстури й e2e (заповнений і порожній стан). Контракт `W6_2_JSON_CONTRACT.md` оновлено. Шлюз n8n `JvJkgUArCzHO9pY4` не змінювався: у `workflows/DEMO_Archi_MiniApp_API.sdk.ts` ключів `documents` немає, відповідь SQL проходить як є.
+**Зроблено (код і SQL-файл; живу міграцію застосовано 06.12.2026 за «так» власника, див. нижче):** `sql/2026-12-06_w2_project_docs_rows.sql` (відкат — `…_rollback.sql`): функція `miniapp_project_documents(company, project, contract_fallback)` і заміна фрагмента `documents` у `miniapp_project` через `pg_get_functiondef` + `replace` з перевіркою якоря. Фронтенд: `miniapp/js/pages/project.js` (`documentRows`), `ui.js` (`externalLink` з підзаголовком), `dict.js`; фікстури й e2e (заповнений і порожній стан). Контракт `W6_2_JSON_CONTRACT.md` оновлено. Шлюз n8n `JvJkgUArCzHO9pY4` не змінювався: у `workflows/DEMO_Archi_MiniApp_API.sdk.ts` ключів `documents` немає, відповідь SQL проходить як є.
 **Споживачі `miniapp_project.documents` (правило 23б):** лише `miniapp/js/pages/project.js` (grep по `miniapp/`, `workflows/`, `sql/`); `koshtorys_tab_data.documents` — окрема функція, не змінена.
 **Перевірка (live SQL у транзакції зі скасуванням, DEMO-01; нічого не збережено):** порожній стан — `contract=null`, `addenda={count:0, items:[]}` (в `contract_addenda` і `project_documents` — 0 рядків, live SQL); запасний договір із `contract_file_url` повертається; з тестовими даними (договір, ДУ з `file_url`, ДУ без `file_url` зі скан-документом) — `count=2`, порядок за датою, `url` підставляється з `project_documents`; роль `executor` ключа `documents` не отримує. Фронтенд: `lint` — 0 зауважень, `e2e` — усі перевірки (3 ширини × light/dark × owner/executor), скрін картки перевірено.
 **Не перевірено:** `has_function_privilege` для `anon` на нову функцію (правило 23і) — функції ще немає в живій базі; перевірити одразу після міграції. Вигляд на телефоні; сторінка в Telegram.
-**Відкрито:** демо-запис 10 договорів/ДУ (DEMO-01…10) — окремий пакет за прямим «так» власника; міграція — за «так».
-**Checkpoint:** код прийнято; жива міграція й приймання на телефоні — відкрито.
+**Живі зміни (за «так» власника 06.12.2026):** (1) міграція `w2_project_docs_rows` застосована; відкат — `sql/2026-12-06_w2_project_docs_rows_rollback.sql`. Перевірка (live SQL): `miniapp_project(...,'owner')` для 14 проєктів повертає `documents.contract` і `documents.addenda`, `ok=true` 14 з 14. (2) `anon` (правило 23і, `set local role anon`, транзакція скасована): `EXECUTE` у PUBLIC (як у `miniapp_project`), але `project_documents` і `contract_addenda` закриті RLS — відповідь порожня (`contract=null`, `count=0`); сум і посилань публічний ключ не віддає. (3) Демо-пакет `sql/2026-12-06_w2_demo_docs.sql` (відкат `…_rollback.sql`; правило сесії 9, п. 18): 10 договорів (DEMO-01…10, `url` = наявний `contract_file_url`, дата = перше затвердження Кошториса 23.11.2026) і 5 ДУ: DEMO-02 підписана, DEMO-05 підписана + надіслана на підпис, DEMO-07 готується, DEMO-09 відхилена, решта без ДУ. Файлів ДУ немає, `file_url = NULL` — вигаданих посилань нема. Підрахунок (live SQL): `project_documents` 10, `contract_addenda` 5.
+**Побічний ефект, не перевірено:** `archi_morning_brief` (v3/v4) читає підписані ДУ для підпису «Хто платить за зміну» — для DEMO-02, DEMO-05 підписані ДУ тепер можуть змінити цей підпис, якщо там є Rework; брифінг не перераховувався.
+**Checkpoint:** SQL і демо-дані прийнято; приймання на телефоні й перерахунок брифінгу — відкрито.
 
 
 ---
 
-<!-- SOURCE docs/TRANSITION_PROMPT_2026-11-02.md sha256=50fcb2026a4222de0d27e12703233f0c1a877a95c8510e7a3a9e4fb0c4907e07 bytes=20669 -->
+<!-- SOURCE docs/TRANSITION_PROMPT_2026-11-02.md sha256=c57d3d9a654a8f05643fcaf322a1ce2a4ede820186e84afe21935595798b9702 bytes=20972 -->
 **Джерело: `docs/TRANSITION_PROMPT_2026-11-02.md` — Перехідний промпт v5: живий стан**
 
 # ARCHI — перехідний промпт v5
@@ -11256,6 +11258,8 @@ P0 1 · P1 5 · P2 11; інваріанти 3/5. Живий `27350d38` = реп�
 ## 1. Живий стан (02.11.2026)
 
 > **Оновлення 06.12.2026:** шлюз Mini App `JvJkgUArCzHO9pY4` — `activeVersionId 252050d6-ed42-4bd7-ab2e-8ab9375c4a04` (містить сторінку `raci` з версії 4ec87904 і evm з W6.4); Supabase: таблиці `raci_*`, `miniapp_project` оновлено (RELEASE_PLAN §272–§274). Core `CKwCsGIwyw9feCY5` не змінювався.
+>
+> **Оновлення 06.12.2026 (Вик-4.1):** Supabase: функція `miniapp_project_documents`, `miniapp_project` повертає `documents.{contract, addenda}` (RELEASE_PLAN §276); демо-документи DEMO-01…10 (10 договорів, 5 ДУ). Шлюз і core без змін.
 
 **Доповнення 17 05.12.2026 (`RELEASE_PLAN` §268):** core `CKwCsGIwyw9feCY5` — `activeVersionId e779e43b-3c7a-4d0d-acdd-627cda2616e1` (відкат `2c269e07-e5f8-447b-a314-7b8cefc9ad08`, раніше `9d5c163d-3399-4d6f-92f5-340205cf6b55`), 202 вузли; Morning Brief `J3Oqcaa2YBEsVSng` — `3e5d061f-d397-4f41-9253-f066da9461dd` (відкат `bd06b70c-47aa-42d9-97c3-a92d02f71294`, `Array.isArray`); нові `Is Q1 Brief?`, `Render Q1 Brief`, `Send Q1 Brief`; чат Q1 читає `archi_brief_doc`.
 
