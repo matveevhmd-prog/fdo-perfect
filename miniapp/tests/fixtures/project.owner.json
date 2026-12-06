@@ -362,8 +362,33 @@
       "page": "koshtorys"
     },
     "documents": {
-      "contract_url": "https://docs.google.com/document/d/example-contract/edit",
-      "addenda_url": "https://drive.google.com/drive/folders/example-addenda"
+      "contract": {
+        "title": "Договір",
+        "url": "https://example.invalid/contract",
+        "signed_date": "2026-01-10",
+        "status": "signed"
+      },
+      "addenda": {
+        "count": 2,
+        "items": [
+          {
+            "id": 2,
+            "number": "ДУ-2",
+            "agreement_date": "2026-05-01",
+            "description": "тест",
+            "status": "preparing",
+            "url": null
+          },
+          {
+            "id": 1,
+            "number": "ДУ-1",
+            "agreement_date": "2026-03-01",
+            "description": "тест",
+            "status": "signed",
+            "url": "https://example.invalid/addendum-1"
+          }
+        ]
+      }
     }
   }
 }

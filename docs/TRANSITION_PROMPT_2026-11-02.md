@@ -6,6 +6,8 @@
 ## 1. Живий стан (02.11.2026)
 
 > **Оновлення 06.12.2026:** шлюз Mini App `JvJkgUArCzHO9pY4` — `activeVersionId 252050d6-ed42-4bd7-ab2e-8ab9375c4a04` (містить сторінку `raci` з версії 4ec87904 і evm з W6.4); Supabase: таблиці `raci_*`, `miniapp_project` оновлено (RELEASE_PLAN §272–§274). Core `CKwCsGIwyw9feCY5` не змінювався.
+>
+> **Оновлення 06.12.2026 (Вик-4.1):** Supabase: функція `miniapp_project_documents`, `miniapp_project` повертає `documents.{contract, addenda}` (RELEASE_PLAN §276); демо-документи DEMO-01…10 (10 договорів, 5 ДУ). Шлюз і core без змін.
 
 **Доповнення 17 05.12.2026 (`RELEASE_PLAN` §268):** core `CKwCsGIwyw9feCY5` — `activeVersionId e779e43b-3c7a-4d0d-acdd-627cda2616e1` (відкат `2c269e07-e5f8-447b-a314-7b8cefc9ad08`, раніше `9d5c163d-3399-4d6f-92f5-340205cf6b55`), 202 вузли; Morning Brief `J3Oqcaa2YBEsVSng` — `3e5d061f-d397-4f41-9253-f066da9461dd` (відкат `bd06b70c-47aa-42d9-97c3-a92d02f71294`, `Array.isArray`); нові `Is Q1 Brief?`, `Render Q1 Brief`, `Send Q1 Brief`; чат Q1 читає `archi_brief_doc`.
 

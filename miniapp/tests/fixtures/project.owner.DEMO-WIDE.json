@@ -1,231 +1,260 @@
 {
- "schema": "miniapp/1",
- "page": "project",
- "role": "owner",
- "company_id": "00000000-0000-4000-8000-000000000001",
- "project_id": "DEMO-WIDE",
- "as_of": "2026-11-25",
- "ok": true,
- "data": {
-  "spent_ready": {
-   "spent_pct": 69.0,
-   "ready_pm_pct": 49.6
-  },
-  "etc": {
-   "plan_hours": 592,
-   "fact_hours": 40,
-   "forecast_hours": 40,
-   "gap_hours": 0,
-   "tone": {
-    "plan": "green",
-    "fact": "neutral",
-    "forecast": "neutral",
-    "gap": "green"
-   },
-   "bars": [
-    {
-     "kind": "plan",
-     "label": "За планом",
-     "spent": 552,
-     "left": 40,
-     "overrun": 0,
-     "total": 592
+  "schema": "miniapp/1",
+  "page": "project",
+  "role": "owner",
+  "company_id": "00000000-0000-4000-8000-000000000001",
+  "project_id": "DEMO-WIDE",
+  "as_of": "2026-11-25",
+  "ok": true,
+  "data": {
+    "spent_ready": {
+      "spent_pct": 69.0,
+      "ready_pm_pct": 49.6
     },
-    {
-     "kind": "forecast",
-     "label": "За прогнозом ПМа",
-     "spent": 552,
-     "left": 40,
-     "overrun": 0,
-     "total": 592
-    }
-   ],
-   "stages": [
-    {
-     "stage": "Р",
-     "plan": 592,
-     "fact": 40,
-     "forecast": 40,
-     "diff": 0,
-     "unit": "hours",
-     "tone": {
-      "plan": "green",
-      "fact": "neutral",
-      "forecast": "green",
-      "diff": "green"
-     }
-    }
-   ],
-   "total": {
-    "plan": 592,
-    "fact": 40,
-    "forecast": 40,
-    "diff": 0,
-    "unit": "hours",
-    "tone": {
-     "plan": "green",
-     "fact": "neutral",
-     "forecast": "green",
-     "diff": "green"
-    }
-   }
-  },
-  "deadlines": {
-   "stages": [
-    {
-     "stage": "МБР",
-     "plan_date": null,
-     "forecast_date": null,
-     "diff_days": null,
-     "ready_pct": 100
+    "etc": {
+      "plan_hours": 592,
+      "fact_hours": 40,
+      "forecast_hours": 40,
+      "gap_hours": 0,
+      "tone": {
+        "plan": "green",
+        "fact": "neutral",
+        "forecast": "neutral",
+        "gap": "green"
+      },
+      "bars": [
+        {
+          "kind": "plan",
+          "label": "За планом",
+          "spent": 552,
+          "left": 40,
+          "overrun": 0,
+          "total": 592
+        },
+        {
+          "kind": "forecast",
+          "label": "За прогнозом ПМа",
+          "spent": 552,
+          "left": 40,
+          "overrun": 0,
+          "total": 592
+        }
+      ],
+      "stages": [
+        {
+          "stage": "Р",
+          "plan": 592,
+          "fact": 40,
+          "forecast": 40,
+          "diff": 0,
+          "unit": "hours",
+          "tone": {
+            "plan": "green",
+            "fact": "neutral",
+            "forecast": "green",
+            "diff": "green"
+          }
+        }
+      ],
+      "total": {
+        "plan": 592,
+        "fact": 40,
+        "forecast": 40,
+        "diff": 0,
+        "unit": "hours",
+        "tone": {
+          "plan": "green",
+          "fact": "neutral",
+          "forecast": "green",
+          "diff": "green"
+        }
+      }
     },
-    {
-     "stage": "ЕП",
-     "plan_date": null,
-     "forecast_date": null,
-     "diff_days": null,
-     "ready_pct": 100
+    "deadlines": {
+      "stages": [
+        {
+          "stage": "МБР",
+          "plan_date": null,
+          "forecast_date": null,
+          "diff_days": null,
+          "ready_pct": 100
+        },
+        {
+          "stage": "ЕП",
+          "plan_date": null,
+          "forecast_date": null,
+          "diff_days": null,
+          "ready_pct": 100
+        },
+        {
+          "stage": "П",
+          "plan_date": "2026-10-23",
+          "forecast_date": "2026-11-20",
+          "diff_days": -28,
+          "ready_pct": 64
+        },
+        {
+          "stage": "Р",
+          "plan_date": "2026-12-11",
+          "forecast_date": "2027-01-15",
+          "diff_days": -35,
+          "ready_pct": 10
+        }
+      ]
     },
-    {
-     "stage": "П",
-     "plan_date": "2026-10-23",
-     "forecast_date": "2026-11-20",
-     "diff_days": -28,
-     "ready_pct": 64
+    "acts": {
+      "acts_to_plan": {
+        "plan": 1.0,
+        "fact": null,
+        "diff": null,
+        "unit": "index",
+        "tone": {
+          "plan": "green",
+          "fact": "neutral",
+          "diff": "neutral"
+        }
+      },
+      "paid_to_acts": {
+        "plan": 1.0,
+        "fact": 1.53,
+        "forecast": null,
+        "diff": 0.53,
+        "unit": "index",
+        "tone": {
+          "plan": "green",
+          "fact": "neutral",
+          "forecast": "neutral",
+          "diff": "green"
+        }
+      },
+      "nearest": {
+        "stage": "П",
+        "date": "2026-11-06",
+        "probability_of_10": 4
+      }
     },
-    {
-     "stage": "Р",
-     "plan_date": "2026-12-11",
-     "forecast_date": "2027-01-15",
-     "diff_days": -35,
-     "ready_pct": 10
-    }
-   ]
-  },
-  "acts": {
-   "acts_to_plan": {
-    "plan": 1.0,
-    "fact": null,
-    "diff": null,
-    "unit": "index",
-    "tone": {
-     "plan": "green",
-     "fact": "neutral",
-     "diff": "neutral"
-    }
-   },
-   "paid_to_acts": {
-    "plan": 1.0,
-    "fact": 1.53,
-    "forecast": null,
-    "diff": 0.53,
-    "unit": "index",
-    "tone": {
-     "plan": "green",
-     "fact": "neutral",
-     "forecast": "neutral",
-     "diff": "green"
-    }
-   },
-   "nearest": {
-    "stage": "П",
-    "date": "2026-11-06",
-    "probability_of_10": 4
-   }
-  },
-  "blocker": {
-   "none": true,
-   "types": [],
-   "since": null,
-   "days": null,
-   "need": null
-  },
-  "doc_probability": {
-   "value": 4
-  },
-  "help_text": "Прошу обговорити із замовником оплату додаткових змін",
-  "header": {
-   "profit_forecast": {
-    "value": -112637,
-    "to_plan": -217360,
-    "unit": "uah",
-    "tone": {
-     "value": "red",
-     "to_plan": "red"
-    }
-   },
-   "money_table": [
-    {
-     "row": "profit",
-     "plan": 104700,
-     "fact": -256700,
-     "forecast": -112600,
-     "diff": -217400,
-     "unit": "uah",
-     "tone": {
-      "plan": "green",
-      "fact": "neutral",
-      "forecast": "red",
-      "diff": "red"
-     }
+    "blocker": {
+      "none": true,
+      "types": [],
+      "since": null,
+      "days": null,
+      "need": null
     },
-    {
-     "row": "rent",
-     "plan": 14.9,
-     "fact": null,
-     "forecast": -16.0,
-     "diff": -30.9,
-     "unit": "pct",
-     "tone": {
-      "plan": "green",
-      "fact": "neutral",
-      "forecast": "red",
-      "diff": "red"
-     }
+    "doc_probability": {
+      "value": 4
     },
-    {
-     "row": "cost",
-     "plan": 597300,
-     "fact": 412700,
-     "forecast": 814600,
-     "diff": -217400,
-     "unit": "uah",
-     "tone": {
-      "plan": "green",
-      "fact": "neutral",
-      "forecast": "red",
-      "diff": "red"
-     }
+    "help_text": "Прошу обговорити із замовником оплату додаткових змін",
+    "header": {
+      "profit_forecast": {
+        "value": -112637,
+        "to_plan": -217360,
+        "unit": "uah",
+        "tone": {
+          "value": "red",
+          "to_plan": "red"
+        }
+      },
+      "money_table": [
+        {
+          "row": "profit",
+          "plan": 104700,
+          "fact": -256700,
+          "forecast": -112600,
+          "diff": -217400,
+          "unit": "uah",
+          "tone": {
+            "plan": "green",
+            "fact": "neutral",
+            "forecast": "red",
+            "diff": "red"
+          }
+        },
+        {
+          "row": "rent",
+          "plan": 14.9,
+          "fact": null,
+          "forecast": -16.0,
+          "diff": -30.9,
+          "unit": "pct",
+          "tone": {
+            "plan": "green",
+            "fact": "neutral",
+            "forecast": "red",
+            "diff": "red"
+          }
+        },
+        {
+          "row": "cost",
+          "plan": 597300,
+          "fact": 412700,
+          "forecast": 814600,
+          "diff": -217400,
+          "unit": "uah",
+          "tone": {
+            "plan": "green",
+            "fact": "neutral",
+            "forecast": "red",
+            "diff": "red"
+          }
+        }
+      ]
+    },
+    "owner_money": {
+      "weeks": [
+        {
+          "week_start": "2026-10-26",
+          "budget_uah": 45630,
+          "owner_money_uah": 33377,
+          "idx": 0.58,
+          "tone_idx": "red"
+        },
+        {
+          "week_start": "2026-10-12",
+          "budget_uah": 28080,
+          "owner_money_uah": 0,
+          "idx": 1.15,
+          "tone_idx": "green"
+        },
+        {
+          "week_start": "2026-10-05",
+          "budget_uah": 16848,
+          "owner_money_uah": 0,
+          "idx": 1.13,
+          "tone_idx": "green"
+        }
+      ]
+    },
+    "koshtorys_link": {
+      "page": "koshtorys"
+    },
+    "documents": {
+      "contract": {
+        "title": "Договір",
+        "url": "https://example.invalid/contract",
+        "signed_date": "2026-01-10",
+        "status": "signed"
+      },
+      "addenda": {
+        "count": 2,
+        "items": [
+          {
+            "id": 2,
+            "number": "ДУ-2",
+            "agreement_date": "2026-05-01",
+            "description": "тест",
+            "status": "preparing",
+            "url": null
+          },
+          {
+            "id": 1,
+            "number": "ДУ-1",
+            "agreement_date": "2026-03-01",
+            "description": "тест",
+            "status": "signed",
+            "url": "https://example.invalid/addendum-1"
+          }
+        ]
+      }
     }
-   ]
-  },
-  "owner_money": {
-   "weeks": [
-    {
-     "week_start": "2026-10-26",
-     "budget_uah": 45630,
-     "owner_money_uah": 33377,
-     "idx": 0.58,
-     "tone_idx": "red"
-    },
-    {
-     "week_start": "2026-10-12",
-     "budget_uah": 28080,
-     "owner_money_uah": 0,
-     "idx": 1.15,
-     "tone_idx": "green"
-    },
-    {
-     "week_start": "2026-10-05",
-     "budget_uah": 16848,
-     "owner_money_uah": 0,
-     "idx": 1.13,
-     "tone_idx": "green"
-    }
-   ]
-  },
-  "koshtorys_link": {
-   "page": "koshtorys"
   }
- }
 }
