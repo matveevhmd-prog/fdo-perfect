@@ -29,7 +29,7 @@ export function renderPortfolio(env, { navigate, openProjects }) {
         h('span', null, W.week), h('span', { class: 'r' }, W.budget), h('span', { class: 'r' }, W.owner), h('span', { class: 'r' }, W.idx)),
       rows,
       d.weekly_progress_note ? h('div', { class: 'note' }, d.weekly_progress_note) : null,
-      foot(P.ownerMoneyNotes)));
+      foot([...P.ownerMoneyNotes, P.ownerMoneyPortfolioNote])));
   }
 
   if (d.projects_summary) out.push(projectsBlock(d, navigate, openProjects));

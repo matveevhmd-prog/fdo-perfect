@@ -21,3 +21,24 @@ export function icon(name, size = SIZE.row) {
   const f = MAP[name];
   return f ? svg(f(size)) : document.createTextNode('');
 }
+
+// Двосерійний лінійний графік (шкала кроком 15, 12 точок максимум; viewBox як у дошці Project.dc.html). series: [[a, b], …]
+export function lineChart(series, ariaLabel, fmt) {
+  const flat = series.flat();
+  const lo = Math.floor(Math.min(...flat) / 15) * 15;
+  const hi = Math.max(lo + 15, Math.ceil(Math.max(...flat) / 15) * 15);
+  const X0 = 12; const X1 = 338;
+  const px = (i) => (X0 + (i * (X1 - X0)) / (series.length - 1)).toFixed(1);
+  const py = (v) => 130 - ((v - lo) / (hi - lo)) * 110;
+  const pts = (k) => series.map((x, i) => `${px(i)},${py(x[k]).toFixed(1)}`).join(' ');
+  const end = series[series.length - 1];
+  const f = 'font-family="Inter, sans-serif"';
+  return svg(`<svg viewBox="0 0 350 150" width="100%" height="150" role="img" aria-label="${ariaLabel}" style="display:block">
+<line x1="0" y1="130" x2="350" y2="130" stroke="var(--line)" stroke-width="1"/><line x1="0" y1="75" x2="350" y2="75" stroke="var(--line)" stroke-width="1"/><line x1="0" y1="20" x2="350" y2="20" stroke="var(--line)" stroke-width="1"/>
+<polyline points="${pts(0)}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="${pts(1)}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="${X1}" cy="${py(end[0]).toFixed(1)}" r="5" fill="var(--ink)"/><circle cx="${X1}" cy="${py(end[1]).toFixed(1)}" r="5" fill="var(--blue)"/>
+<text x="326" y="${(py(end[0]) - 9).toFixed(1)}" font-size="12" fill="var(--mut)" ${f} text-anchor="end">${fmt(end[0])}</text>
+<text x="326" y="${(py(end[1]) + 21).toFixed(1)}" font-size="12" fill="var(--mut)" ${f} text-anchor="end">${fmt(end[1])}</text>
+<text x="0" y="14" font-size="11" fill="var(--mut)" ${f}>${hi}%</text><text x="0" y="124" font-size="11" fill="var(--mut)" ${f}>${lo}%</text></svg>`);
+}

@@ -85,6 +85,12 @@ const PAGES = [
           check(navN === 4, `${tag}: панель власника має ${navN} пунктів`);
         }
         if (key === 'chat' && role === 'executor') check(!/грошей на ЗП|касового розриву|річний план по прибутку/.test(text), `${tag}: питання про гроші`);
+        if (name === 'project' && role === 'owner') {
+          check((await page.locator('#app svg[role="img"][aria-label^="Тижневий графік"]').count()) === 1, `${tag}: немає тижневого графіка`);
+          check((await page.locator('#app svg polyline').count()) === 2, `${tag}: графік без двох ліній`);
+        }
+        if (name === 'project' && role === 'owner') check((await page.locator('#app a.link').count()) === 2, `${tag}: немає посилань «Контракт» і «ДУ»`);
+        if (name === 'raci' && role === 'owner') check((await page.locator('#app .raci-row').count()) === 7, `${tag}: RACI без 7 рядків`);
         if (name === 'projects') check((await page.locator('#app button.kv').count()) > 0, `${tag}: порожній список проєктів`);
         // тон: план зелений, мінус червоний
         if (key === 'portfolio' && role === 'owner') {
