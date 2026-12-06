@@ -32,6 +32,7 @@ const PAGES = [
   ['#/brief', 'brief', 'brief'],
   ['#/chat', 'chat', 'chat'],
   ['#/raci/DEMO-07', 'raci', 'raci'],
+  ['#/evm', 'evm_portfolio', 'evm_portfolio'],
 ];
 
 (async () => {
@@ -92,6 +93,22 @@ const PAGES = [
           check(planGreen, `${tag}: плановий показник не зелений`);
           check(minusRed, `${tag}: мінус не червоний`);
         }
+        if (name === 'project' || name === 'evm_portfolio') {
+          await page.waitForTimeout(150);
+          const body = await page.evaluate(() => document.body.innerText);
+          check(/EVM \(класичний\)/.test(body), `${tag}: немає розділу «EVM (класичний)»`);
+          check(/CPI/.test(body) && /SPI/.test(body) && /TCPI/.test(body), `${tag}: немає CPI/SPI/TCPI`);
+          check(!/Готовність ПМа|Ефективність|Зроблено ÷/.test(body.split('EVM (класичний)').slice(1).join('')), `${tag}: назви Archi в розділі EVM`);
+          check(/Станом на \d{2}\.\d{2}\.\d{4}/.test(body), `${tag}: немає «Станом на»`);
+          const evmText = body.split('EVM (класичний)').slice(1).join('');
+          if (role === 'executor') check(!/BAC|PV\b|\bEV\b|\bAC\b|CV|SV|EAC|ETC|VAC|грн/.test(evmText), `${tag}: грошові показники EVM у виконавця`);
+          else check(/BAC/.test(evmText) && /VAC/.test(evmText), `${tag}: немає сум EVM у власника`);
+          check((await page.locator('.evm-idx .v').first().textContent()).replace(/\s/g, '') .includes(','), `${tag}: індекс без десяткової частини`);
+          const evmBlock = await page.evaluate(() => (document.querySelector('.evm-idx') ? document.querySelector('.evm-idx').closest('section').innerHTML : ''));
+          check(!/t-red|t-green/.test(evmBlock), `${tag}: колір за порогами в розділі EVM`);
+          const order = await page.evaluate(() => Array.from(document.querySelectorAll('section.sec h2')).map((e) => e.textContent));
+          if (name === 'project') check(order.indexOf('EVM (класичний)') > order.indexOf('Акти й оплати'), `${tag}: EVM не після «Акти й оплати»`);
+        }
         // верстка: слова не рвуться посеред слова; підписи смуг ETC не обрізані; контент не під нижньою панеллю
         const broken = await page.evaluate(() => {
           const bad = [];
@@ -139,6 +156,30 @@ const PAGES = [
       await ctx.close();
     }
   }
+  }
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, locale: 'uk-UA' });
+    await ctx.route('**/*', (route) => {
+      const u = route.request().url();
+      if (u.startsWith(base)) {
+        if (u.endsWith('/config.json')) return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ gateway_url: GW, bot_username: '' }) });
+        return route.continue();
+      }
+      if (u === GW) {
+        const body = JSON.parse(route.request().postData() || '{}');
+        const f = path.join(FIX, body.page === 'evm' ? 'evm.owner.DEMO-10.json' : `${body.page}.owner.json`);
+        return route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: fs.readFileSync(f) });
+      }
+      return route.abort();
+    });
+    const page = await ctx.newPage();
+    await page.goto(base + '#/project/DEMO-10');
+    await page.waitForSelector('.evm-empty', { timeout: 5000 });
+    const t = await page.evaluate(() => document.body.innerText);
+    check(/Базовий план не заданий/.test(t), 'noplan: немає «Базовий план не заданий»');
+    check(!/CPI/.test(t), 'noplan: показані індекси без плану');
+    await page.screenshot({ path: path.join(OUT, 'project.noplan.owner.light.png'), fullPage: true });
+    await ctx.close();
   }
   await browser.close();
   server.close();
