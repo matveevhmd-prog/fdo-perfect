@@ -206,4 +206,24 @@ export const D = {
     order: ['A', 'R', 'C', 'I'],
     empty: 'RACI для проєкту ще не налаштовано',
   },
+  // «EVM (класичний)»: лише класичні назви без суфіксів і назв Archi (п. 8, 13, 14). Колір за порогами не застосовується (D8).
+  evm: {
+    title: 'EVM (класичний)',
+    portfolioHead: 'Портфель',
+    baselineMissing: 'Базовий план не заданий',
+    noPlanHint: 'Показники з’являться, коли для проєкту буде розписано пакети робіт.',
+    unitMoney: 'грн',
+    cols: ['Проєкт', 'CPI', 'SPI', 'VAC'],
+    groups: [['Бюджет і план', ['bac', 'pv']], ['Факт', ['ev', 'ac', 'cv', 'sv']], ['Прогноз', ['eac', 'etc', 'vac', 'tcpi']]], // макет погоджено власником 06.12.2026
+    order: ['bac', 'pv', 'ev', 'ac', 'cv', 'sv', 'eac', 'etc', 'vac', 'tcpi'],
+    names: { bac: 'BAC', pv: 'PV', ev: 'EV', ac: 'AC', cv: 'CV', sv: 'SV', eac: 'EAC', etc: 'ETC', vac: 'VAC', tcpi: 'TCPI', cpi: 'CPI', spi: 'SPI' },
+    sources: { demo: 'демо', koshtorys: 'Кошторис' },
+    packagesWord: 'пакетів',
+    baselineWord: 'базовий план',
+    projectsWord: 'проєктів',
+    counted: 'враховано',
+    of: 'з',
+    link: 'EVM (класичний)',
+    linkSub: 'Портфель: індекси, суми, проєкти',
+  },
 };

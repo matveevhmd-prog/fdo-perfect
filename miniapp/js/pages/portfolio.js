@@ -2,7 +2,7 @@ import { h } from '../dom.js';
 import { D } from '../dict.js';
 import { icon, SIZE } from '../icons.js';
 import { num, unitValue, toneClass, shortDate } from '../fmt.js';
-import { pageHead, section, cellHeader, cellRow, foot } from '../ui.js';
+import { pageHead, section, cellHeader, cellRow, foot, linkRow } from '../ui.js';
 
 const ROWS = ['projects', 'workload', 'done_to_spent', 'profit', 'rent_contract', 'kp_sent', 'contracts_signed'];
 const SCALE = { profit: 'mln' }; // подання: «Прибуток, млн» (макет)
@@ -33,6 +33,7 @@ export function renderPortfolio(env, { navigate, openProjects }) {
   }
 
   if (d.projects_summary) out.push(projectsBlock(d, navigate, openProjects));
+  out.push(h('section', { class: 'card-row' }, linkRow(D.evm.link, D.evm.linkSub, () => navigate('#/evm'))));
   return out;
 }
 
