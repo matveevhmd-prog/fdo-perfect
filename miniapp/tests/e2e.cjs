@@ -27,6 +27,7 @@ const PAGES = [
   ['#/portfolio', 'portfolio', 'portfolio'],
   ['#/projects', 'portfolio', 'projects'],
   ['#/project/DEMO-07', 'project', 'project'],
+  ['#/project/DEMO-WIDE', 'project', 'project-wide', ['owner']], // смуга плану на всю ширину
   ['#/koshtorys/DEMO-06', 'koshtorys', 'koshtorys'],
   ['#/brief', 'brief', 'brief'],
   ['#/chat', 'chat', 'chat'],
@@ -40,9 +41,10 @@ const PAGES = [
   const failures = [];
   const check = (cond, msg) => { if (!cond) failures.push(msg); };
 
+  for (const W of [360, 390, 430]) {
   for (const role of ['owner', 'executor']) {
     for (const scheme of ['light', 'dark']) {
-      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, colorScheme: scheme, locale: 'uk-UA' });
+      const ctx = await browser.newContext({ viewport: { width: W, height: 844 }, deviceScaleFactor: 2, colorScheme: scheme, locale: 'uk-UA' });
       await ctx.route('**/*', (route) => {
         const u = route.request().url();
         if (u.startsWith(base)) {
@@ -51,7 +53,8 @@ const PAGES = [
         }
         if (u === GW) {
           const body = JSON.parse(route.request().postData() || '{}');
-          const f = path.join(FIX, `${body.page}.${role}.json`);
+          const f0 = path.join(FIX, `${body.page}.${role}.${body.project_id}.json`);
+          const f = fs.existsSync(f0) ? f0 : path.join(FIX, `${body.page}.${role}.json`);
           if (!fs.existsSync(f)) return route.fulfill({ status: 404, body: '{}' });
           return route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: fs.readFileSync(f) });
         }
@@ -60,14 +63,15 @@ const PAGES = [
       const page = await ctx.newPage();
       const errors = [];
       page.on('pageerror', (e) => errors.push(String(e)));
-      for (const [hash, key, name] of PAGES) {
+      for (const [hash, key, name, onlyRoles] of PAGES) {
+        if (onlyRoles && !onlyRoles.includes(role)) continue;
         await page.goto(base + hash);
         await page.waitForSelector('#app .head, #app .state', { timeout: 5000 });
         await page.waitForTimeout(150);
-        const tag = `${name}.${role}.${scheme}`;
+        const tag = `${name}.${role}.${scheme}.${W}`;
         const text = await page.evaluate(() => document.body.innerText);
         const sw = await page.evaluate(() => document.documentElement.scrollWidth);
-        check(sw <= 390, `${tag}: горизонтальний скрол (${sw})`);
+        check(sw <= W, `${tag}: горизонтальний скрол (${sw})`);
         check(!EMOJI.test(text), `${tag}: емодзі на екрані`);
         check(!/жовт|yellow/i.test(await page.content()), `${tag}: yellow у розмітці`);
         if (role === 'executor' && key !== 'brief') check(!MONEY_WORDS.test(text.replace(/Рентабельність від контракту|Рентабельність від собівартості|Рентабельність/g, '')), `${tag}: гроші на екрані виконавця: ${(text.match(MONEY_WORDS) || [])[0]}`);
@@ -88,11 +92,53 @@ const PAGES = [
           check(planGreen, `${tag}: плановий показник не зелений`);
           check(minusRed, `${tag}: мінус не червоний`);
         }
+        // верстка: слова не рвуться посеред слова; підписи смуг ETC не обрізані; контент не під нижньою панеллю
+        const broken = await page.evaluate(() => {
+          const bad = [];
+          const walker = document.createTreeWalker(document.getElementById('app'), NodeFilter.SHOW_TEXT);
+          for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+            const re = /[^\s]+/g; let m;
+            while ((m = re.exec(n.data))) {
+              if (m[0].length < 4) continue;
+              const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+              const rects = Array.from(r.getClientRects()).filter((x) => x.width > 0);
+              if (rects.length > 1 && new Set(rects.map((x) => Math.round(x.top))).size > 1) bad.push(m[0]);
+            }
+          }
+          return bad;
+        });
+        check(broken.length === 0, `${tag}: слово розірване посеред слова: ${broken.slice(0, 3).join(', ')}`);
+        const clipped = await page.$$eval('.seg-cap, .seg, .bar-end span', (els) => els.filter((e) => getComputedStyle(e).textOverflow === 'ellipsis' || e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
+        check(clipped.length === 0, `${tag}: обрізаний підпис у смугах ETC: ${clipped.join(', ')}`);
+        const barsOk = await page.$$eval('.bar-block', (bs) => bs.every((b) => b.getBoundingClientRect().right <= document.documentElement.clientWidth));
+        check(barsOk, `${tag}: смуга ETC виходить за екран`);
+        const endLbl = await page.$$eval('.bar-end span', (els) => els.every((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= document.documentElement.clientWidth; }));
+        check(endLbl, `${tag}: підпис над кінцем плану зрізаний`);
+        // сусідні клітинки таблиць не злипаються (мін. зазор 6 px)
+        const tight = await page.$$eval('.grid.row, .grid.hd', (rows) => rows.flatMap((r) => {
+          const cells = Array.from(r.children).filter((c) => c.textContent.trim());
+          const bad = [];
+          for (let i = 1; i < cells.length; i++) {
+            const a = cells[i - 1], b = cells[i];
+            const ra = a.classList.contains('lbl') ? null : a.getBoundingClientRect();
+            if (!ra) continue;
+            const ta = document.createRange(); ta.selectNodeContents(a);
+            const tb = document.createRange(); tb.selectNodeContents(b);
+            const ea = ta.getBoundingClientRect(), eb = tb.getBoundingClientRect();
+            if (eb.left - ea.right < 6 && eb.left >= ea.left) bad.push(`${a.textContent}|${b.textContent}`);
+          }
+          return bad;
+        }));
+        check(tight.length === 0, `${tag}: клітинки таблиці злипаються: ${tight.slice(0, 3).join(', ')}`);
+        await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+        const gap = await page.evaluate(() => { const nav = document.getElementById('nav'); const app = document.getElementById('app'); const last = app.lastElementChild; return nav.getBoundingClientRect().top - last.getBoundingClientRect().bottom; });
+        check(gap >= 0, `${tag}: останній елемент під нижньою панеллю (${gap})`);
         await page.screenshot({ path: path.join(OUT, `${tag}.png`), fullPage: true });
       }
-      check(errors.length === 0, `${role}/${scheme}: помилки JS: ${errors.join('; ')}`);
+      check(errors.length === 0, `${role}/${scheme}/${W}: помилки JS: ${errors.join('; ')}`);
       await ctx.close();
     }
+  }
   }
   await browser.close();
   server.close();
