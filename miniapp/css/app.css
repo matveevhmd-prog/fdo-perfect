@@ -172,3 +172,10 @@ details > summary::-webkit-details-marker { display: none; }
   .grid.row { font-size: 13px; }
   .grid.hd { font-size: 10.5px; }
 }
+
+.chart-axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--mut); padding-top: 6px; }
+.chart-legend { display: flex; gap: 22px; font-size: 14px; padding-top: 10px; }
+.chart-legend span { display: flex; align-items: center; gap: 7px; }
+.sw { display: inline-block; width: 16px; height: 2px; }
+.sw-ink { background: var(--ink); }
+.sw-blue { background: var(--blue); }
