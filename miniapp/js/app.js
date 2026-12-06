@@ -11,6 +11,7 @@ import { renderBrief } from './pages/brief.js';
 import { renderChat } from './pages/chat.js';
 import { renderProjects } from './pages/projects.js';
 import { renderRaci } from './pages/raci.js';
+import { renderEvmPortfolio } from './pages/evm.js';
 
 const app = document.getElementById('app');
 const nav = document.getElementById('nav');
@@ -22,6 +23,7 @@ const ROUTES = {
   project: { page: 'project', render: renderProject, tab: 'projects', needsId: true, back: true },
   koshtorys: { page: 'koshtorys', render: renderKoshtorys, tab: 'projects', needsId: true, back: true },
   raci: { page: 'raci', render: renderRaci, tab: 'projects', needsId: true, back: true },
+  evm: { page: 'evm_portfolio', render: renderEvmPortfolio, tab: 'portfolio', back: true },
   brief: { page: 'brief', render: renderBrief, tab: 'brief' },
   chat: { page: 'chat', render: renderChat, tab: 'chat' },
 };
